@@ -15,14 +15,20 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Prepare www & Capacitor
         run: |
           mkdir -p www
           cp index.html manifest.json sw.js icon-192.png icon-512.png www/
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Study" "com.study.app" --web-dir=www
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.study.app",
+            "appName": "Study",
+            "webDir": "www"
+          }
+          EOF
           npx cap add android
           npx cap sync android
       - name: Build Debug APK
