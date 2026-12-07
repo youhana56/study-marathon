@@ -31,6 +31,8 @@
         }
       }
     };
+
+
   </script>
   <style>
     body {
@@ -197,11 +199,92 @@
         display: none !important;
       }
     }
+
+    html { scroll-behavior: smooth; }
+    @keyframes tabFadeSlide {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes blockPopIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .app-section:not(.hidden) {
+      animation: tabFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #active-blocks-list > div {
+      animation: blockPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    #active-blocks-list > div:hover {
+      transform: translateY(-2px);
+    }
+    #active-blocks-list > div:nth-child(1) { animation-delay: 0.02s; }
+    #active-blocks-list > div:nth-child(2) { animation-delay: 0.05s; }
+    #active-blocks-list > div:nth-child(3) { animation-delay: 0.08s; }
+    #active-blocks-list > div:nth-child(4) { animation-delay: 0.11s; }
+    #active-blocks-list > div:nth-child(5) { animation-delay: 0.14s; }
+    #active-blocks-list > div:nth-child(6) { animation-delay: 0.17s; }
+    button, .app-tab-btn, .stat-card-polish {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .stat-card-polish:hover { transform: translateY(-2px); }
+
+    @keyframes auroraShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes progressShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes resultReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    #daily-quote-banner {
+      background-size: 200% 200%;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    #daily-quote-banner:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 107, 0, 0.45);
+      box-shadow: 0 10px 30px -12px rgba(255, 107, 0, 0.25);
+    }
+    #active-day-progress-bar {
+      background-size: 200% 100%;
+      animation: progressShimmer 2.8s linear infinite;
+    }
+    #outing-decision-result:not(.hidden), #location-decision-result:not(.hidden) {
+      animation: resultReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .stat-card-polish {
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card-polish:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 107, 0, 0.35);
+      box-shadow: 0 12px 28px -14px rgba(255, 107, 0, 0.28);
+    }
+    .app-tab-btn:hover {
+      transform: translateY(-1px);
+    }
+    #outing-gap-coach-card, #study-location-coach-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    #outing-gap-coach-card:hover, #study-location-coach-card:hover {
+      box-shadow: 0 10px 28px -14px rgba(99, 102, 241, 0.25);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
-  <meta name="theme-color" content="#FF6B00" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#060911] dark:text-slate-100 min-h-screen transition-colors duration-200">
 
@@ -457,6 +540,19 @@
           </div>
         </div>
 
+        <!-- Display / No Display Toggle for Schedule Editing Controls -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] px-3.5 py-2">
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#FF6B00]"></i>
+            <span id="schedule-controls-status-label">أدوات تظبيط الجدول ظاهرة دلوقتي</span>
+          </div>
+          <button type="button" id="btn-toggle-schedule-controls" class="px-3.5 py-1.5 rounded-xl bg-[#FF6B00] hover:bg-orange-500 text-black text-xs font-black transition flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5" id="icon-toggle-controls"></i>
+            <span id="text-toggle-controls">إخفاء التعديل (عرض الجدول فقط)</span>
+          </button>
+        </div>
+
+        <div id="schedule-controls-drawer" class="transition-all duration-300">
         <!-- Live Connected Sync Bar (Reflects Exam Planner, Shift & Backlog instantly) -->
         <div id="today-connected-sync-bar" class="mt-3 rounded-2xl border border-indigo-500/25 bg-indigo-500/8 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 flex-wrap">
@@ -466,10 +562,16 @@
             </span>
             <span id="today-sync-summary" class="font-bold text-slate-700 dark:text-slate-200">جاري المزامنة...</span>
           </div>
-          <button type="button" id="btn-jump-backlog-planner" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition flex items-center gap-1">
-            <i data-lucide="layers" class="w-3 h-3"></i>
-            <span>تعديل المتراكم والامتحانات</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="select-practical-parity-today" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/30 text-[11px] font-extrabold text-indigo-400 outline-none">
+              <option value="odd">عملي: فردي (Odd • 12–14/12)</option>
+              <option value="even">عملي: زوجي (Even • 19–21/12)</option>
+            </select>
+            <button type="button" id="btn-jump-backlog-planner" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition flex items-center gap-1">
+              <i data-lucide="layers" class="w-3 h-3"></i>
+              <span>تعديل المتراكم والامتحانات</span>
+            </button>
+          </div>
         </div>
 
         <!-- Smart Timing Generator: Wakeup + Uni Return + End/12AM + Generate Today's Plan -->
@@ -492,9 +594,25 @@
                 <span class="font-bold">رجعت من الجامعة:</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <input id="input-uni-return-time" type="time" value="15:30" class="num-font px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
+                <input id="input-uni-return-time" type="time" value="12:30" class="num-font px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold" />
                 <button type="button" id="btn-apply-uni-return" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">Generate</button>
               </div>
+            </div>
+          </div>
+          <!-- University Hours Today Selector (Right inside Today & Focus) -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#161a24] rounded-xl p-2.5 border border-indigo-500/25">
+            <div class="flex items-center gap-1.5 text-xs">
+              <i data-lucide="school" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+              <span class="font-bold">هتنزل الجامعة النهاردة قد إيه؟</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <select id="select-today-uni-hours" class="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-bold outline-none">
+                <option value="0">مفيش جامعة النهاردة (0 س)</option>
+                <option value="3">سكشن/امتحان سريع (3 ساعات)</option>
+                <option value="5" selected>نص يوم جامعة (5 ساعات)</option>
+                <option value="7">يوم جامعة كامل (7 ساعات)</option>
+              </select>
+              <button type="button" id="btn-apply-uni-hours-today" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">ظبّط اليوم</button>
             </div>
           </div>
           <!-- App-Calculated Auto Sleep & Wake-Up Recommendation (Set by the App) -->
@@ -570,6 +688,7 @@
               <div class="flex items-center justify-between gap-2 bg-white dark:bg-[#161a24] rounded-xl px-2.5 py-1.5 border border-slate-200 dark:border-white/[0.07]">
                 <span class="text-[11px] font-bold text-slate-500 dark:text-slate-300">الشيفت:</span>
                 <select id="today-select-work-shift" class="bg-transparent text-xs font-bold outline-none">
+                  <option value="shift_1_12">شيفت 1م – 12ص (1:00م–12:00ص)</option>
                   <option value="morning">صباحي (8ص–4م)</option>
                   <option value="afternoon">مسائي (2م–10م)</option>
                   <option value="overnight">ليلي (8م–7ص)</option>
@@ -606,6 +725,84 @@
             <i data-lucide="sunrise" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
             <span>المفروض تصحى بكرة الساعة <strong>08:30 ص</strong> عشان تبدأ أول بلوك مذاكرة وتنام 12:00 ص.</span>
           </div>
+        </div>
+
+        <!-- Outing / Errand / Gap Time Decision Coach -->
+        <div id="outing-gap-coach-card" class="mt-3 rounded-2xl border border-amber-500/30 bg-gradient-to-l from-amber-500/10 via-orange-500/5 to-white dark:to-[#161a24] p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-black text-amber-500">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>مستشار الخروجات والمشاوير والـ Gap (أنزل ولا أذاكر؟)</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/25">يعيد ترتيب جدولك فوراً</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+            <div class="sm:col-span-12">
+              <label for="input-outing-reason" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">اكتب إيه هي الخروجة أو المشوار؟ (عشان أقولك تنزل ولا لا على أساسها):</label>
+              <input id="input-outing-reason" type="text" placeholder="مثلاً: خروجة صحاب في كافيه / جيم / دكتور / مشوار ورق مهم / عيد ميلاد / قعدة عيلة..." class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="input-outing-from" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">من الساعة:</label>
+              <input id="input-outing-from" type="time" value="09:30" class="num-font w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="input-outing-to" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">للساعة:</label>
+              <input id="input-outing-to" type="time" value="11:30" class="num-font w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="select-outing-type" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">النوع:</label>
+              <select id="select-outing-type" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="outing">خروجة / فسحة</option>
+                <option value="errand">مشوار ضروري</option>
+                <option value="gap">Gap فاضي (جامعة/شغل)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3 flex items-center gap-1.5">
+              <button type="button" id="btn-evaluate-outing" class="flex-1 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black transition shadow-sm">أنزل ولا لا؟</button>
+              <button type="button" id="btn-clear-outing" class="hidden px-2.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold transition" title="إلغاء الخروجة">✕</button>
+            </div>
+          </div>
+          <div id="outing-decision-result" class="hidden rounded-xl p-3 text-xs space-y-2 border"></div>
+        </div>
+
+        <!-- Study Location Coach: Home vs Outside (Cafe / Workspace / Library) -->
+        <div id="study-location-coach-card" class="mt-3 rounded-2xl border border-emerald-500/30 bg-gradient-to-l from-emerald-500/10 via-cyan-500/5 to-white dark:to-[#161a24] p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-black text-emerald-400">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+              <span>أذاكر برة (كافيه / Workspace / مكتبة) ولا في البيت أحسن؟</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">حسب مودك ووقتك والمادة</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+            <div class="sm:col-span-4">
+              <label for="select-loc-mood" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">حالتك دلوقتي:</label>
+              <select id="select-loc-mood" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="sleepy">مكسل / نعسان في البيت</option>
+                <option value="distracted">البيت دوشة / فيه تشتيت</option>
+                <option value="focused">فايق وتركيزي كويس</option>
+                <option value="rushed">وقتي ضيق قبل الشيفت / الجامعة</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label for="select-loc-task" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">هتذاكر إيه؟</label>
+              <select id="select-loc-task" class="w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="heavy">محاضرة تقيلة / حفظ / Structures</option>
+                <option value="practical">مراجعة عملي وسكاشن</option>
+                <option value="light">محاضرة خفيفة / حل MCQs</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="input-loc-hours" class="block text-[10px] font-bold text-slate-500 dark:text-slate-400 mb-1">معاك كام ساعة؟</label>
+              <input id="input-loc-hours" type="number" min="0.5" max="12" step="0.5" value="3" class="num-font w-full px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-center" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" id="btn-evaluate-location" class="w-full px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black transition shadow-sm">فين أحسن؟</button>
+            </div>
+          </div>
+          <div id="location-decision-result" class="hidden rounded-xl p-3 text-xs space-y-1.5 border"></div>
+        </div>
+
         </div>
 
         <!-- Day Progress Bar -->
@@ -775,6 +972,14 @@
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ارفع جدول الامتحانات والملفات المتراكمة — التطبيق هيربط كل حاجة ببعض ويختارلك أحسن خطة لجدول النهاردة</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <select id="select-practical-parity" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-500/40 text-xs font-extrabold text-amber-500 outline-none">
+              <option value="odd">رقمي في العملي: فردي Odd (12–14/12)</option>
+              <option value="even">رقمي في العملي: زوجي Even (19–21/12)</option>
+            </select>
+            <button type="button" id="btn-load-ecu-profile" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>تحميل جدول تالتة صيدلة (B1/B2 + الـ 25 PDF)</span>
+            </button>
             <label for="input-exam-schedule-upload" class="cursor-pointer px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold transition flex items-center gap-1.5 shadow-md shadow-indigo-500/20">
               <i data-lucide="upload-cloud" class="w-4 h-4"></i>
               <span>رفع جدول الامتحانات</span>
@@ -814,65 +1019,50 @@
       </div>
 
       <div id="exam-upload-status" class="hidden rounded-2xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-xs font-bold text-indigo-400 flex items-center justify-between gap-2"></div>
-      <div id="exam-generated-plan-banner" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs space-y-1.5"></div>
+            <div id="exam-generated-plan-banner" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs space-y-1.5"></div>
 
-      <!-- 0. Weekly University Days & Work Shift Configurator -->
-      <div class="rounded-2xl border border-indigo-500/25 bg-indigo-500/5 p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-xs font-black text-indigo-400 flex items-center gap-1.5">
-            <i data-lucide="briefcase" class="w-4 h-4"></i>
-            0️⃣ ظروفك الأسبوعية (أيام الجامعة + نوع الشيفت) عشان الجدول يتظبط على مقاسك
-          </h3>
-          <span id="uni-shift-summary-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400">3 أيام جامعة • شيفت ليلي</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          <div class="md:col-span-7 space-y-1.5">
-            <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">الأيام اللي بتنزل فيها الجامعة:</label>
-            <div id="uni-days-pills" class="flex flex-wrap gap-1.5"></div>
-          </div>
-          <div class="md:col-span-5 space-y-1.5">
-            <label for="select-work-shift" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">نظام الشيفت بتاعك:</label>
-            <select id="select-work-shift" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
-              <option value="morning">شيفت صباحي (Morning: 08:00 ص – 04:00 م)</option>
-              <option value="afternoon">شيفت عصر / مسائي (02:00 م – 10:00 م)</option>
-              <option value="overnight">شيفت ليلي (Overnight: 08:00 م – 07:00 ص)</option>
-              <option value="none">بدون شيفت (متفرغ للمذاكرة)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- 0.5 Backlog & Overdue PDFs / Topics (Connected directly to Today & Focus) -->
-      <div class="rounded-2xl border border-rose-500/25 bg-rose-500/5 p-4 space-y-3">
+      <!-- Official Exam Schedule Viewer & File Upload Preview -->
+      <div id="exam-schedule-viewer-card" class="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-xs font-black text-rose-400 flex items-center gap-1.5">
-              <i data-lucide="folder-clock" class="w-4 h-4"></i>
-              المتراكم عليّا (ارفع الـ PDFs المتراكمة أو اكتب المحاضرات اللي عليك)
+            <h3 class="text-xs sm:text-sm font-black text-cyan-400 flex items-center gap-1.5">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              عارض جدول الامتحانات الرسمي (تبص عليه وتشوفه في أي وقت)
             </h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">أي PDF أو محاضرة تضيفها هنا بتتوزع أوتوماتيك على جدول النهاردة والتركيز حسب وقتك والشيفت</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">جدول العملي بتاعك (فردي Odd • B1/B2) + ميعاد الفاينال 28/12، وتقدر ترفع صورة أو PDF جدولك عشان يفضل محفوظ وتفتحه هنا</p>
           </div>
-          <label for="input-backlog-pdfs" class="cursor-pointer px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold transition flex items-center gap-1.5 shadow-sm">
-            <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
-            <span>رفع PDFs متراكمة</span>
-          </label>
-          <input id="input-backlog-pdfs" type="file" accept=".pdf" multiple class="hidden" />
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="input-viewer-exam-file" class="cursor-pointer px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-extrabold transition flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>ارفع ملف الجدول (صورة / PDF)</span>
+            </label>
+            <input id="input-viewer-exam-file" type="file" accept=".pdf,image/*" class="hidden" />
+            <button type="button" id="btn-clear-viewer-file" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-[11px] font-bold hover:bg-rose-500/25 transition">مسح الملف المرفوع</button>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <input id="input-backlog-text" type="text" placeholder="اكتب المتراكم: مثلاً Biochem Lec 4 + PT505 Lec 7..." class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-white dark:bg-[#161a24] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold" />
-          <select id="select-backlog-priority" class="px-2.5 py-2 rounded-xl bg-white dark:bg-[#161a24] border border-slate-200 dark:border-white/[0.08] text-xs font-bold">
-            <option value="urgent">عاجل (أولوية النهاردة)</option>
-            <option value="normal">متوسط</option>
-            <option value="later">مؤجل لبعدين</option>
-          </select>
-          <button type="button" id="btn-add-backlog-item" class="px-3.5 py-2 rounded-xl bg-[#FF6B00] hover:bg-orange-500 text-black text-xs font-black transition flex items-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span>إضافة للمتراكم</span>
-          </button>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#121622]">
+          <table class="w-full text-right text-[11px]">
+            <thead class="bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 font-black">
+              <tr>
+                <th class="px-3 py-2">المادة</th>
+                <th class="px-3 py-2">الجروب</th>
+                <th class="px-3 py-2">ميعاد العملي</th>
+                <th class="px-3 py-2">الساعة</th>
+                <th class="px-3 py-2">المتبقي</th>
+              </tr>
+            </thead>
+            <tbody id="official-exam-table-body" class="divide-y divide-slate-200 dark:divide-white/[0.06] font-semibold"></tbody>
+          </table>
         </div>
 
-        <div id="backlog-items-list" class="space-y-2"></div>
+        <div id="exam-file-preview-container" class="hidden rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0d111a] p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span id="exam-file-preview-name" class="font-extrabold text-cyan-400"></span>
+            <a id="exam-file-open-newtab" href="#" target="_blank" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[10px] font-bold">فتح بحجم كامل ↗</a>
+          </div>
+          <div id="exam-file-preview-body" class="w-full overflow-hidden rounded-lg"></div>
+        </div>
       </div>
 
       <!-- Course Load & Exam Dates Table -->
@@ -901,39 +1091,12 @@
         </div>
       </div>
 
-      <!-- 3. Target Finish Deadline + ONE Unified Generate Button -->
-      <div class="rounded-2xl border-2 border-[#FF6B00]/40 bg-gradient-to-l from-[#FF6B00]/12 via-[#FF6B00]/5 to-transparent p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-xs font-black text-[#FF6B00] flex items-center gap-1.5">
-              <i data-lucide="gauge" class="w-4 h-4"></i>
-              3️⃣ عايز تخلّص كل المحاضرات والمتراكم في قد إيه؟ (تحديد المدة وتوليد الجدول)
-            </h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">اختار تخلّص على حسب مواعيد الامتحانات أو اضغط مدة محددة (مثلاً أسبوع) وبعدها اضغط <strong>Generate</strong></p>
-          </div>
-          <span id="target-finish-pace-badge" class="text-[11px] font-black px-2.5 py-1 rounded-full bg-[#FF6B00]/15 text-[#FF6B00]">المعدل المطلوب: --</span>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2 flex-1">
-            <select id="select-target-finish-mode" class="px-3 py-2 rounded-xl bg-white dark:bg-[#161a24] border border-slate-200 dark:border-white/[0.1] text-xs font-bold">
-              <option value="exams">حسب مواعيد الامتحانات تلقائياً</option>
-              <option value="7">أخلّص كل ده في أسبوع (7 أيام) 🔥</option>
-              <option value="10">أخلّص كل ده في 10 أيام</option>
-              <option value="14">أخلّص كل ده في أسبوعين (14 يوم)</option>
-              <option value="custom">عدد أيام مخصص</option>
-            </select>
-            <div id="custom-finish-days-wrap" class="hidden flex items-center gap-1.5">
-              <input id="input-custom-finish-days" type="number" min="2" max="45" value="7" class="num-font w-16 px-2 py-2 rounded-xl bg-white dark:bg-[#161a24] border border-slate-200 dark:border-white/[0.1] text-xs font-bold text-center" />
-              <span class="text-xs font-bold text-slate-400">يوم</span>
-            </div>
-          </div>
-
-          <button type="button" id="btn-rebuild-schedule-from-exams" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-orange-500 text-black text-sm font-black transition flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Generate</span>
-          </button>
-        </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FF6B00]/30 bg-[#FF6B00]/8 px-4 py-3">
+        <span class="text-xs font-bold text-slate-600 dark:text-slate-300">خلّصت تعديل تواريخ الامتحانات؟ طبّقهم على جدولك مباشرة:</span>
+        <button type="button" id="btn-rebuild-schedule-from-exams" class="px-5 py-2 rounded-xl bg-[#FF6B00] hover:bg-orange-500 text-black text-xs font-black transition flex items-center gap-1.5 shadow-md shadow-orange-500/20">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>تطبيق الأولويات على الجدول</span>
+        </button>
       </div>
 
       <!-- AI Schedule Advisor Chat (Works Offline + Optional Gemini API) -->
@@ -1626,12 +1789,12 @@
     ];
 
     const SUBJECTS_CONFIG = [
-      { id: 'medicinal', name: 'Medicinal Chemistry', ar: 'كيمياء دوائية', color: 'violet', items: ['عملي', 'م5', 'م6', 'م7', 'م8', 'م9', 'م10', 'م11', 'م12'] },
-      { id: 'phyto', name: 'Phytochemistry', ar: 'كيمياء عقاقير', color: 'amber', items: ['عملي', 'م5', 'م6', 'م7', 'م8', 'م9', 'م10', 'م11', 'م12'] },
-      { id: 'pharma', name: 'Pharmacology', ar: 'أدوية', color: 'rose', items: ['عملي', 'م5', 'م6', 'م7', 'م8', 'م9', 'م10', 'م11', 'م12'] },
-      { id: 'ceutics', name: 'Pharmaceutics', ar: 'صيدلانيات', color: 'sky', items: ['عملي', 'م5', 'م6', 'م7', 'م8', 'م9', 'م10', 'م11', 'م12'] },
-      { id: 'analytical', name: 'Analytical', ar: 'تحليلية / أجهزة', color: 'emerald', items: ['عملي', 'م5', 'م6', 'م7', 'م8', 'م9', 'م10', 'م11', 'م12'] },
-      { id: 'tox', name: 'Toxicology', ar: 'سموم', color: 'rose', items: ['عملي', 'م5', 'م6', 'م7', 'م8', 'م9', 'م10', 'م11', 'م12'] }
+      { id: 'phyto', name: 'Phytochemistry I (PG504)', ar: 'عقاقير • جروب B2', color: 'amber', items: ['5 سكاشن عملي', 'Lec 5 (30ص)', 'Lec 6 (32ص)', 'Lec 7 (38ص)', 'Lec 8 (33ص)', 'Lec 9 (37ص)', 'Lec 10 (40ص)'] },
+      { id: 'pharma', name: 'Pharmacology I (PO502)', ar: 'أدوية • جروب B2', color: 'rose', items: ['5 سكاشن عملي', 'Lec 6-7 (15ص)', 'Lec 8-9 (23ص)', 'Skeletal MR (23ص)', 'Parasympatholytics (11ص)'] },
+      { id: 'biochem', name: 'Biochemistry II (PB503)', ar: 'كيمياء حيوية • جروب B2', color: 'emerald', items: ['5 سكاشن عملي', 'Protein/AA (47ص)', 'Dietary Lipid (23ص)', 'Lipoprotein (28ص)', 'FA Synth (22ص)', 'Ketone Bodies (21ص)', 'HMP Shunt (21ص)'] },
+      { id: 'ceutics', name: 'Pharmaceutics III (PT505)', ar: 'صيدلانيات • جروب B2', color: 'sky', items: ['5 سكاشن عملي', 'Lec 5 Tables (41ص)', 'Lec 6 (31ص)', 'Lec 7 (32ص)', 'Lec 8 (37ص)'] },
+      { id: 'micro', name: 'Pharm. Microbiology (PM502)', ar: 'ميكروبيولوجي • جروب B1', color: 'indigo', items: ['5 سكاشن عملي', 'Lec 5', 'Lec 6', 'Lec 7', 'Lec 8', 'Lec 9', 'Lec 10'] },
+      { id: 'medicinal', name: 'Medicinal Chemistry I (PC508)', ar: 'كيمياء دوائية • جروب B1', color: 'violet', items: ['5 سكاشن عملي', 'Lec 5 (12ص)', 'Lec 9 (49ص)', 'Lec 10 (49ص)', 'Lec 11 (11ص)', 'Lec 12 (40ص)'] }
     ];
 
     const REWARDS_CONFIG = [
@@ -1673,30 +1836,287 @@
       activeAppTab: 'today',
       dailyStudyHours: 5,
       uniDays: ['الأحد', 'الإثنين', 'الثلاثاء'],
-      workShift: 'overnight',
+      workShift: 'shift_1_12',
       examScheduleOverrides: {},
       examFullDayOverrides: {},
       backlogItems: [],
       targetFinishMode: 'exams',
       customFinishDays: 7,
-      targetWakeTime: '07:30',
+      targetWakeTime: '08:00',
       targetSleepTime: '00:00',
+      practicalParity: 'odd',
+      ecuProfileVersion: 'fall2026_odd_v3',
       examPlannerSubjects: [
-        { id: 'ex-med', name: 'Medicinal Chemistry', examDate: '2026-12-22', lecturesLeft: 4, sectionsLeft: 1, difficulty: 'high' },
-        { id: 'ex-phyto', name: 'Phytochemistry', examDate: '2026-12-24', lecturesLeft: 6, sectionsLeft: 2, difficulty: 'high' },
-        { id: 'ex-pharma', name: 'Pharmacology', examDate: '2026-12-27', lecturesLeft: 5, sectionsLeft: 1, difficulty: 'medium' },
-        { id: 'ex-ceutics', name: 'Pharmaceutics', examDate: '2026-12-29', lecturesLeft: 4, sectionsLeft: 1, difficulty: 'medium' },
-        { id: 'ex-analyt', name: 'Analytical / Instrumental', examDate: '2027-01-02', lecturesLeft: 4, sectionsLeft: 1, difficulty: 'medium' },
-        { id: 'ex-tox', name: 'Toxicology', examDate: '2027-01-05', lecturesLeft: 3, sectionsLeft: 1, difficulty: 'low' }
+        { id: 'ex-phyto', code: 'PG504', group: 'B2', name: 'Phytochemistry I (PG504)', examDate: '2026-12-12', oddDate: '2026-12-12', evenDate: '2026-12-19', slotTime: '8:30–10:30 ص', finalDate: '2026-12-28', lecturesLeft: 6, sectionsLeft: 5, difficulty: 'high' },
+        { id: 'ex-pharma', code: 'PO502', group: 'B2', name: 'Pharmacology I (PO502)', examDate: '2026-12-19', oddDate: '2026-12-19', evenDate: '2026-12-12', slotTime: '12:30–2:30 م', finalDate: '2026-12-28', lecturesLeft: 4, sectionsLeft: 5, difficulty: 'medium' },
+        { id: 'ex-biochem', code: 'PB503', group: 'B2', name: 'Biochemistry II (PB503)', examDate: '2026-12-20', oddDate: '2026-12-20', evenDate: '2026-12-13', slotTime: '10:30 ص–12:30 م', finalDate: '2026-12-28', lecturesLeft: 6, sectionsLeft: 5, difficulty: 'high' },
+        { id: 'ex-ceutics', code: 'PT505', group: 'B2', name: 'Pharmaceutics III (PT505)', examDate: '2026-12-13', oddDate: '2026-12-13', evenDate: '2026-12-20', slotTime: '2:30–4:30 م', finalDate: '2026-12-28', lecturesLeft: 4, sectionsLeft: 5, difficulty: 'high' },
+        { id: 'ex-micro', code: 'PM502', group: 'B1', name: 'Pharmaceutical Microbiology (PM502)', examDate: '2026-12-14', oddDate: '2026-12-14', evenDate: '2026-12-21', slotTime: '10:30 ص–12:30 م', finalDate: '2026-12-28', lecturesLeft: 5, sectionsLeft: 5, difficulty: 'medium' },
+        { id: 'ex-med', code: 'PC508', group: 'B1', name: 'Medicinal Chemistry I (PC508)', examDate: '2026-12-21', oddDate: '2026-12-21', evenDate: '2026-12-14', slotTime: '2:30–4:30 م', finalDate: '2026-12-28', lecturesLeft: 5, sectionsLeft: 5, difficulty: 'high' }
       ]
     };
+
+    const ECU_REAL_BACKLOG_SEED = [
+      // Phytochemistry I (PG504) - 211 pp.
+      { id: 'ecu-phyto-10', title: 'Phytochemistry - phyto lect 10', itemType: 'lecture', pages: 40, priority: 'urgent', done: false },
+      { id: 'ecu-phyto-7', title: 'Phytochemistry - phyto lect 7', itemType: 'lecture', pages: 38, priority: 'urgent', done: false },
+      { id: 'ecu-phyto-9', title: 'Phytochemistry - phyto lect 9', itemType: 'lecture', pages: 37, priority: 'urgent', done: false },
+      { id: 'ecu-phyto-8', title: 'Phytochemistry - phyto lect 8', itemType: 'lecture', pages: 33, priority: 'normal', done: false },
+      { id: 'ecu-phyto-6', title: 'Phytochemistry - phyto lect 6', itemType: 'lecture', pages: 32, priority: 'normal', done: false },
+      { id: 'ecu-phyto-5', title: 'Phytochemistry - phyto lect 5', itemType: 'lecture', pages: 30, priority: 'normal', done: false },
+      { id: 'ecu-phyto-sec', title: 'Phytochemistry (B2) - 5 سكاشن عملي', itemType: 'section', pages: 0, priority: 'urgent', done: false },
+      // Pharmaceutics III (PT505) - 141 pp.
+      { id: 'ecu-pt-5', title: 'Pharmaceutics PT505 - Lecture 5 Tables', itemType: 'lecture', pages: 41, priority: 'urgent', done: false },
+      { id: 'ecu-pt-8', title: 'Pharmaceutics PT505 - Lecture 8', itemType: 'lecture', pages: 37, priority: 'urgent', done: false },
+      { id: 'ecu-pt-7', title: 'Pharmaceutics PT505 - Lecture 7', itemType: 'lecture', pages: 32, priority: 'normal', done: false },
+      { id: 'ecu-pt-6', title: 'Pharmaceutics PT505 - Lecture 6', itemType: 'lecture', pages: 31, priority: 'normal', done: false },
+      { id: 'ecu-pt-sec', title: 'Pharmaceutics PT505 (B2) - 5 سكاشن عملي', itemType: 'section', pages: 0, priority: 'urgent', done: false },
+      // Biochemistry II (PB503) - 162 pp.
+      { id: 'ecu-bio-1', title: 'Biochemistry - Protein & Amino Acid Metabolism', itemType: 'lecture', pages: 47, priority: 'urgent', done: false },
+      { id: 'ecu-bio-2', title: 'Biochemistry - Lipoprotein & Cholesterol', itemType: 'lecture', pages: 28, priority: 'normal', done: false },
+      { id: 'ecu-bio-3', title: 'Biochemistry - Dietary Lipid Metabolism', itemType: 'lecture', pages: 23, priority: 'normal', done: false },
+      { id: 'ecu-bio-4', title: 'Biochemistry - Fatty Acid Synthesis', itemType: 'lecture', pages: 22, priority: 'normal', done: false },
+      { id: 'ecu-bio-5', title: 'Biochemistry - TAG & Ketone Bodies', itemType: 'lecture', pages: 21, priority: 'normal', done: false },
+      { id: 'ecu-bio-6', title: 'Biochemistry - HMP Shunt, Fructose & Galactose', itemType: 'lecture', pages: 21, priority: 'normal', done: false },
+      { id: 'ecu-bio-sec', title: 'Biochemistry II (B2) - 5 سكاشن عملي', itemType: 'section', pages: 0, priority: 'urgent', done: false },
+      // Pharmacology I (PO502) - 72 pp. (lightest!)
+      { id: 'ecu-ph-1', title: 'Pharmacology - Lecture 8-9 Compressed', itemType: 'lecture', pages: 23, priority: 'normal', done: false },
+      { id: 'ecu-ph-2', title: 'Pharmacology - Skeletal Muscle Relaxants', itemType: 'lecture', pages: 23, priority: 'normal', done: false },
+      { id: 'ecu-ph-3', title: 'Pharmacology - Lec 6-7', itemType: 'lecture', pages: 15, priority: 'normal', done: false },
+      { id: 'ecu-ph-4', title: 'Pharmacology - Parasympatholytics (Lec 9)', itemType: 'lecture', pages: 11, priority: 'normal', done: false },
+      { id: 'ecu-ph-sec', title: 'Pharmacology I (B2) - 5 سكاشن عملي', itemType: 'section', pages: 0, priority: 'urgent', done: false },
+      // Medicinal Chemistry I (PC508) - 161 pp.
+      { id: 'ecu-mc-9', title: 'Medicinal Chemistry - Lec 9', itemType: 'lecture', pages: 49, priority: 'urgent', done: false },
+      { id: 'ecu-mc-10', title: 'Medicinal Chemistry - Lec 10', itemType: 'lecture', pages: 49, priority: 'urgent', done: false },
+      { id: 'ecu-mc-12', title: 'Medicinal Chemistry - Lec 12', itemType: 'lecture', pages: 40, priority: 'normal', done: false },
+      { id: 'ecu-mc-5', title: 'Medicinal Chemistry - Lec 5 Organized', itemType: 'lecture', pages: 12, priority: 'normal', done: false },
+      { id: 'ecu-mc-11', title: 'Medicinal Chemistry - Lec 11', itemType: 'lecture', pages: 11, priority: 'normal', done: false },
+      { id: 'ecu-mc-sec', title: 'Medicinal Chemistry I (B1) - 5 سكاشن عملي', itemType: 'section', pages: 0, priority: 'urgent', done: false },
+      // Pharmaceutical Microbiology (PM502)
+      { id: 'ecu-mic-sec', title: 'Microbiology PM502 (B1) - 5 سكاشن عملي + 5 محاضرات', itemType: 'section', pages: 0, priority: 'urgent', done: false }
+    ];
+
+    defaultState.backlogItems = structuredClone(ECU_REAL_BACKLOG_SEED);
+    defaultState.activeDayId = 'day-4';
+    defaultState.examFullDayOverrides = buildEcuOddMasterPlan();
+
+
+    // ==================== ECU ODD MASTER PLAN (DEC 7 -> DEC 28) & EXAM VIEWER ====================
+    function buildEcuOddMasterPlan() {
+      return {
+        'day-4': [
+          { id: 'odd-d4-1', time: '08:00 ص – 12:30 م', start24: 8.0, end24: 12.5, duration: '4.5 ساعات جامعة', kind: 'uni', subjects: [], text: 'الجامعة (صباحاً): حضور المحاضرات وتجميع أسئلة عملي Phytochemistry.' },
+          { id: 'odd-d4-2', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Pharmacology'], text: 'الشيفت (1م–12ص): في البريك اقرأ ملف خفيف Parasympatholytics (11 ص فقط) + 20 MCQ، وبعدها نوم 12:30 ص – 07:30 ص.' }
+        ],
+        'day-5': [
+          { id: 'odd-d5-1', time: '08:00 ص – 12:30 م', start24: 8.0, end24: 12.5, duration: '4.5 ساعات جامعة/مذاكرة', kind: 'uni', subjects: ['Phytochemistry'], text: 'الجامعة أو الصبح: مراجعة سكشن 1 + 2 عملي Phytochemistry (B2).' },
+          { id: 'odd-d5-2', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Pharmacology'], text: 'الشيفت (1م–12ص): في البريك Pharmacology Lec 6-7 (15 ص فقط) + نوم 12:30 ص – 07:30 ص.' }
+        ],
+        'day-6': [
+          { id: 'odd-d6-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Phytochemistry'], text: '🔥 الصبح بدري (قبل الشيفت): عملي Phytochemistry (B2 — امتحان 12/12): سكشن 1 + 2 + 3.' },
+          { id: 'odd-d6-brk', time: '10:15 ص – 10:30 ص', start24: 10.25, end24: 10.5, duration: 'بريك 15 دقيقة', kind: 'break', subjects: [], text: 'بريك فطار وقهوة.' },
+          { id: 'odd-d6-2', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'ساعتين', kind: 'study', subjects: ['Pharmaceutics'], text: '⚡ قبل الشيفت: عملي Pharmaceutics PT505 (B2 — امتحان 13/12): سكشن 1 + 2 + 3.' },
+          { id: 'odd-d6-3', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Microbiology'], text: 'الشيفت (1م–12ص): مراجعة سكشن 1 Microbiology (B1) في البريك + نوم 12:30 ص.' }
+        ],
+        'day-7': [
+          { id: 'odd-d7-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Phytochemistry'], text: '🔥 قفل عملي Phytochemistry (B2): سكشن 4 + 5 + حل شيتات العملي.' },
+          { id: 'odd-d7-brk', time: '10:15 ص – 10:30 ص', start24: 10.25, end24: 10.5, duration: 'بريك 15 دقيقة', kind: 'break', subjects: [], text: 'بريك فطار وقهوة.' },
+          { id: 'odd-d7-2', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'ساعتين', kind: 'study', subjects: ['Pharmaceutics'], text: '⚡ قفل عملي PT505 (B2): سكشن 4 + 5 + مسائل العملي.' },
+          { id: 'odd-d7-3', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Microbiology'], text: 'الشيفت (1م–12ص): مراجعة سكشن 2 + 3 Microbiology (B1) في البريك.' }
+        ],
+        'day-8': [
+          { id: 'odd-d8-1', time: '09:30 ص – 11:30 ص', start24: 9.5, end24: 11.5, duration: 'ساعتين', kind: 'study', subjects: ['Microbiology'], text: '🔥 عملي Microbiology (B1 — امتحان 14/12): سكشن 4 + 5 + مراجعة البكتيريا.' },
+          { id: 'odd-d8-brk1', time: '11:30 ص – 11:45 ص', start24: 11.5, end24: 11.75, duration: 'بريك 15 دقيقة', kind: 'break', subjects: [], text: 'بريك فطار وقهوة.' },
+          { id: 'odd-d8-2', time: '11:45 ص – 01:45 م', start24: 11.75, end24: 13.75, duration: 'ساعتين', kind: 'study', subjects: ['Phytochemistry'], text: '📚 نظري Phyto: phyto lect 10 (40 ص — محاضرة تقيلة واحدة فقط).' },
+          { id: 'odd-d8-rest', time: '01:45 م – 04:00 م', start24: 13.75, end24: 16.0, duration: 'غداء + قيلولة 45 د', kind: 'rest', subjects: [], text: 'غداء + قيلولة 45 دقيقة.' },
+          { id: 'odd-d8-3', time: '04:00 م – 06:30 م', start24: 16.0, end24: 18.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Phytochemistry'], text: '🎯 ليلة امتحان عملي Phytochemistry (بكرة 8:30 ص!): مراجعة كل التجارب والـ Unknowns.' },
+          { id: 'odd-d8-4', time: '07:00 م – 09:00 م', start24: 19.0, end24: 21.0, duration: 'ساعتين', kind: 'study', subjects: ['Pharmaceutics'], text: '⚡ مراجعة سريعة على عملي PT505 عشان الأحد يكون خفيف.' },
+          { id: 'odd-d8-5', time: '09:30 م – 11:30 م', start24: 21.5, end24: 23.5, duration: 'تجهيز ونوم', kind: 'rest', subjects: [], text: 'تجهيز البالطو والأدوات + نوم بدري عشان امتحان 8:30 ص!' }
+        ],
+        'day-9': [
+          { id: 'odd-d9-1', time: '08:30 ص – 10:30 ص', start24: 8.5, end24: 10.5, duration: 'امتحان عملي', kind: 'uni', subjects: ['Phytochemistry'], text: '📝 امتحان عملي Phytochemistry I (B2) — بالتوفيق!' },
+          { id: 'odd-d9-2', time: '12:00 م – 02:30 م', start24: 12.0, end24: 14.5, duration: 'غداء + راحة', kind: 'rest', subjects: [], text: 'غداء + راحة ساعة ونص بعد الامتحان.' },
+          { id: 'odd-d9-3', time: '03:00 م – 06:00 م', start24: 15.0, end24: 18.0, duration: '3 ساعات', kind: 'study', subjects: ['Pharmaceutics'], text: '🔥 ليلة امتحان عملي PT505 (بكرة 2:30 م): مراجعة الـ 5 سكاشن + الحسابات كاملة.' },
+          { id: 'odd-d9-4', time: '06:30 م – 08:30 م', start24: 18.5, end24: 20.5, duration: 'ساعتين', kind: 'study', subjects: ['Phytochemistry'], text: '📚 نظري Phyto: phyto lect 7 (38 ص — محاضرة واحدة تقيلة).' }
+        ],
+        'day-10': [
+          { id: 'odd-d10-1', time: '09:00 ص – 12:00 م', start24: 9.0, end24: 12.0, duration: '3 ساعات', kind: 'study', subjects: ['Pharmaceutics'], text: '🔥 مراجعة نهائية عملي PT505 قبل النزول.' },
+          { id: 'odd-d10-2', time: '02:30 م – 04:30 م', start24: 14.5, end24: 16.5, duration: 'امتحان عملي', kind: 'uni', subjects: ['Pharmaceutics'], text: '📝 امتحان عملي Pharmaceutics III / PT505 (B2) — بالتوفيق!' },
+          { id: 'odd-d10-3', time: '06:00 م – 09:00 م', start24: 18.0, end24: 21.0, duration: '3 ساعات', kind: 'study', subjects: ['Microbiology'], text: '⚡ مراجعة ليلة امتحان عملي Microbiology (بكرة 10:30 ص).' }
+        ],
+        'day-11': [
+          { id: 'odd-d11-1', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'امتحان عملي', kind: 'uni', subjects: ['Microbiology'], text: '📝 امتحان عملي Pharmaceutical Microbiology (B1) — بالتوفيق!' },
+          { id: 'odd-d11-2', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Pharmacology'], text: 'الشيفت (1م–12ص): في البريك قراءة Pharmacology Lec 8-9 Compressed (23 ص).' }
+        ],
+        'day-12': [
+          { id: 'odd-d12-1', time: '08:00 ص – 12:30 م', start24: 8.0, end24: 12.5, duration: '4.5 ساعات صباحاً', kind: 'study', subjects: ['Pharmacology'], text: '🔥 الصبح بدري (قبل الشيفت): عملي Pharmacology (B2 — السبت 19/12) الـ 5 سكاشن.' },
+          { id: 'odd-d12-2', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Pharmacology'], text: 'الشيفت (1م–12ص): Skeletal Muscle Relaxants (23 ص) في البريك.' }
+        ],
+        'day-13': [
+          { id: 'odd-d13-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Biochemistry'], text: '🔥 الصبح بدري: عملي Biochemistry II (B2 — الأحد 20/12): سكشن 1 + 2 + 3.' },
+          { id: 'odd-d13-2', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'ساعتين', kind: 'study', subjects: ['Medicinal Chemistry'], text: '⚡ قبل الشيفت: Med Chem Lec 5 (12 ص) + Lec 11 (11 ص).' },
+          { id: 'odd-d13-3', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Biochemistry'], text: 'الشيفت (1م–12ص): Dietary Lipid Metabolism (23 ص) في البريك.' }
+        ],
+        'day-14': [
+          { id: 'odd-d14-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Biochemistry'], text: '🔥 الصبح بدري: قفل عملي Biochemistry II (B2): سكشن 4 + 5 + المعادلات.' },
+          { id: 'odd-d14-2', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'ساعتين', kind: 'study', subjects: ['Medicinal Chemistry'], text: '⚡ عملي Medicinal Chemistry I (B1 — الإثنين 21/12): سكشن 1 + 2 + 3.' },
+          { id: 'odd-d14-3', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Biochemistry'], text: 'الشيفت (1م–12ص): Lipoprotein & Cholesterol (28 ص).' }
+        ],
+        'day-15': [
+          { id: 'odd-d15-1', time: '09:30 ص – 11:30 ص', start24: 9.5, end24: 11.5, duration: 'ساعتين', kind: 'study', subjects: ['Medicinal Chemistry'], text: '🔥 قفل عملي Medicinal Chemistry (B1): سكشن 4 + 5 + Unknowns.' },
+          { id: 'odd-d15-2', time: '11:45 ص – 01:45 م', start24: 11.75, end24: 13.75, duration: 'ساعتين', kind: 'study', subjects: ['Biochemistry'], text: '📚 Biochem: Protein & Amino Acid Metabolism (47 ص — محاضرة واحدة تقيلة).' },
+          { id: 'odd-d15-rest', time: '01:45 م – 04:00 م', start24: 13.75, end24: 16.0, duration: 'غداء + قيلولة', kind: 'rest', subjects: [], text: 'غداء + قيلولة 45 د.' },
+          { id: 'odd-d15-3', time: '04:00 م – 06:30 م', start24: 16.0, end24: 18.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Pharmacology'], text: '🎯 مراجعة عملي Pharmacology (امتحان بكرة 12:30 م) + حل أسئلة.' },
+          { id: 'odd-d15-4', time: '07:00 م – 09:30 م', start24: 19.0, end24: 21.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Phytochemistry'], text: '📚 Phyto: phyto lect 9 (37 ص) + phyto lect 8 (33 ص).' }
+        ],
+        'day-16': [
+          { id: 'odd-d16-1', time: '12:30 م – 02:30 م', start24: 12.5, end24: 14.5, duration: 'امتحان عملي', kind: 'uni', subjects: ['Pharmacology'], text: '📝 امتحان عملي Pharmacology I (B2) — بالتوفيق!' },
+          { id: 'odd-d16-2', time: '04:30 م – 07:30 م', start24: 16.5, end24: 19.5, duration: '3 ساعات', kind: 'study', subjects: ['Biochemistry'], text: '🔥 ليلة امتحان عملي Biochemistry II (بكرة 10:30 ص).' }
+        ],
+        'day-17': [
+          { id: 'odd-d17-1', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'امتحان عملي', kind: 'uni', subjects: ['Biochemistry'], text: '📝 امتحان عملي Biochemistry II (B2) — بالتوفيق!' },
+          { id: 'odd-d17-2', time: '03:00 م – 06:30 م', start24: 15.0, end24: 18.5, duration: '3.5 ساعات', kind: 'study', subjects: ['Medicinal Chemistry'], text: '🔥 ليلة امتحان عملي Medicinal Chemistry I (بكرة 2:30 م).' },
+          { id: 'odd-d17-3', time: '07:00 م – 09:30 م', start24: 19.0, end24: 21.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Biochemistry'], text: '📚 Fatty Acid Synthesis (22 ص) + Ketone Bodies (21 ص).' }
+        ],
+        'day-18': [
+          { id: 'odd-d18-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Biochemistry'], text: '📚 الصبح بدري: HMP Shunt, Fructose & Galactose (21 ص) — قفلت Biochem 100%!' },
+          { id: 'odd-d18-2', time: '02:30 م – 04:30 م', start24: 14.5, end24: 16.5, duration: 'امتحان عملي', kind: 'uni', subjects: ['Medicinal Chemistry'], text: '📝 امتحان عملي Medicinal Chemistry I (B1) — ختام العملي بالكامل!' }
+        ],
+        'day-19': [
+          { id: 'odd-d19-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Pharmaceutics'], text: '🔥 الصبح بدري: PT505 Lecture 5 Tables (41 ص — محاضرة واحدة تقيلة).' },
+          { id: 'odd-d19-2', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'ساعتين', kind: 'study', subjects: ['Phytochemistry'], text: '⚡ phyto lect 6 (32 ص).' },
+          { id: 'odd-d19-3', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: ['Pharmacology'], text: 'الشيفت (1م–12ص): مراجعة MCQs Pharmacology.' }
+        ],
+        'day-20': [
+          { id: 'odd-d20-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Pharmaceutics'], text: '🔥 الصبح بدري: PT505 Lecture 8 (37 ص) + جداولها.' },
+          { id: 'odd-d20-2', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'ساعتين', kind: 'study', subjects: ['Phytochemistry'], text: '⚡ phyto lect 5 (30 ص) — قفلت Phytochemistry 100%!' },
+          { id: 'odd-d20-3', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: [], text: 'الشيفت (1م–12ص): مراجعة خفيفة في البريك.' }
+        ],
+        'day-21': [
+          { id: 'odd-d21-1', time: '08:00 ص – 10:15 ص', start24: 8.0, end24: 10.25, duration: 'ساعتين و15 د', kind: 'study', subjects: ['Pharmaceutics'], text: '🔥 الصبح بدري: PT505 Lecture 7 (32 ص) + Lecture 6 (31 ص) — قفلت PT505 100%!' },
+          { id: 'odd-d21-2', time: '10:30 ص – 12:30 م', start24: 10.5, end24: 12.5, duration: 'ساعتين', kind: 'study', subjects: ['Medicinal Chemistry'], text: '🔥 Med Chem Lec 9 (49 ص — الجزء الأول + رسم الـ SAR).' },
+          { id: 'odd-d21-3', time: '01:00 م – 12:00 ص', start24: 13.0, end24: 24.0, duration: '11 ساعة شيفت (1م–12ص)', kind: 'work', subjects: [], text: 'الشيفت (1م–12ص): مراجعة خفيفة في البريك.' }
+        ],
+        'day-22': [
+          { id: 'odd-d22-1', time: '09:30 ص – 12:00 م', start24: 9.5, end24: 12.0, duration: 'ساعتين ونص', kind: 'study', subjects: ['Medicinal Chemistry'], text: '🔥 تقفيل Med Chem Lec 9 (49 ص) + Lec 10 (49 ص).' },
+          { id: 'odd-d22-2', time: '04:00 م – 06:30 م', start24: 16.0, end24: 18.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Medicinal Chemistry'], text: '🔥 Med Chem Lec 12 (40 ص) — قفلت Med Chem 100%!' },
+          { id: 'odd-d22-3', time: '07:00 م – 09:30 م', start24: 19.0, end24: 21.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Microbiology'], text: '📚 تجميع محاضرات Microbiology + حل امتحانات سابقة.' }
+        ],
+        'day-23': [
+          { id: 'odd-d23-1', time: '09:30 ص – 12:00 م', start24: 9.5, end24: 12.0, duration: 'ساعتين ونص', kind: 'study', subjects: ['Phytochemistry', 'Biochemistry'], text: '🎯 مراجعة شاملة: Phytochemistry + Biochemistry + حل امتحانين سابقين.' },
+          { id: 'odd-d23-2', time: '04:00 م – 06:30 م', start24: 16.0, end24: 18.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Pharmacology', 'Pharmaceutics'], text: '🎯 مراجعة شاملة: Pharmacology + PT505 + حل امتحانين سابقين.' }
+        ],
+        'day-24': [
+          { id: 'odd-d24-1', time: '09:30 ص – 12:30 م', start24: 9.5, end24: 12.5, duration: '3 ساعات', kind: 'study', subjects: ['Medicinal Chemistry', 'Microbiology'], text: '🔥 مراجعة نهائية ليلة بداية الفاينال: Med Chem + Microbiology.' },
+          { id: 'odd-d24-2', time: '04:00 م – 06:00 م', start24: 16.0, end24: 18.0, duration: 'ساعتين', kind: 'study', subjects: ['Pharmacology'], text: '🎯 حل 100 MCQ شامل + نوم بدري 10:30 م!' }
+        ],
+        'day-25': [
+          { id: 'odd-d25-1', time: '08:00 ص – 12:00 م', start24: 8.0, end24: 12.0, duration: 'بداية الفاينال', kind: 'uni', subjects: [], text: '🎓 بداية امتحانات الفاينال (28/12/2026) — ربنا يوفقك وتقفل كل المواد!' }
+        ]
+      };
+    }
+
+    function renderOfficialExamViewer() {
+      const tbody = document.getElementById('official-exam-table-body');
+      if (tbody) {
+        const subs = state.examPlannerSubjects || [];
+        tbody.innerHTML = subs.map(s => {
+          const dl = daysUntilExam(s.examDate);
+          const badge = dl <= 7 ? 'bg-rose-500/15 text-rose-400' : dl <= 14 ? 'bg-amber-500/15 text-amber-400' : 'bg-emerald-500/15 text-emerald-400';
+          return `
+            <tr>
+              <td class="px-3 py-2 font-extrabold">${escapeHtmlSafe(s.name)}</td>
+              <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 font-black">${escapeHtmlSafe(s.group || 'B2')}</span></td>
+              <td class="px-3 py-2 num-font">${escapeHtmlSafe(s.examDate)}</td>
+              <td class="px-3 py-2 num-font text-slate-500 dark:text-slate-400">${escapeHtmlSafe(s.slotTime || '—')}</td>
+              <td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full font-black ${badge}">باقي ${dl} يوم</span></td>
+            </tr>
+          `;
+        }).join('') + `
+          <tr class="bg-[#FF6B00]/10">
+            <td class="px-3 py-2 font-black text-[#FF6B00]">بداية امتحانات الفاينال (Finals)</td>
+            <td class="px-3 py-2 font-bold">كل المواد</td>
+            <td class="px-3 py-2 num-font font-black">2026-12-28</td>
+            <td class="px-3 py-2">—</td>
+            <td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#FF6B00]/20 text-[#FF6B00] font-black">باقي ${daysUntilExam('2026-12-28')} يوم</span></td>
+          </tr>
+        `;
+      }
+
+      const prevCont = document.getElementById('exam-file-preview-container');
+      const prevBody = document.getElementById('exam-file-preview-body');
+      const prevName = document.getElementById('exam-file-preview-name');
+      const openLink = document.getElementById('exam-file-open-newtab');
+      const clearBtn = document.getElementById('btn-clear-viewer-file');
+      if (prevCont && prevBody && state.uploadedExamViewerFile) {
+        const f = state.uploadedExamViewerFile;
+        prevCont.classList.remove('hidden');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        if (prevName) prevName.textContent = `📄 ${f.name}`;
+        if (openLink) openLink.href = f.dataUrl;
+        if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
+          prevBody.innerHTML = `<iframe src="${f.dataUrl}" class="w-full h-[460px] rounded-lg border border-slate-700 bg-white"></iframe>`;
+        } else {
+          prevBody.innerHTML = `<img src="${f.dataUrl}" alt="${escapeHtmlSafe(f.name)}" class="w-full max-h-[540px] object-contain rounded-lg mx-auto" />`;
+        }
+      } else if (prevCont) {
+        prevCont.classList.add('hidden');
+        if (clearBtn) clearBtn.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('input-viewer-exam-file')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.uploadedExamViewerFile = {
+          name: file.name,
+          type: file.type,
+          dataUrl: reader.result
+        };
+        try {
+          saveState();
+        } catch {
+          showToast('الملف كبير شوية للذاكرة الدائمة — هيفضل مفتوح في الجلسة الحالية!');
+        }
+        renderOfficialExamViewer();
+        showToast(`تم رفع جدول الامتحانات "${file.name}" وتقدر تشوفه جوه التطبيق دلوقتي!`);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btn-clear-viewer-file')?.addEventListener('click', () => {
+      delete state.uploadedExamViewerFile;
+      saveState();
+      renderOfficialExamViewer();
+      showToast('تم مسح ملف الجدول المرفوع.');
+    });
 
     let state = loadState();
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        const merged = { ...structuredClone(defaultState), ...parsed };
+        if (merged.ecuProfileVersion !== 'fall2026_odd_v3') {
+          merged.ecuProfileVersion = 'fall2026_odd_v3';
+          merged.workShift = 'shift_1_12';
+          merged.practicalParity = 'odd';
+          merged.examFullDayOverrides = buildEcuOddMasterPlan();
+          merged.examPlannerSubjects = structuredClone(defaultState.examPlannerSubjects);
+          if (!merged.backlogItems || merged.backlogItems.length === 0) {
+            merged.backlogItems = structuredClone(ECU_REAL_BACKLOG_SEED);
+          } else {
+            const existingTitles = new Set(merged.backlogItems.map(x => (x.title || '').toLowerCase()));
+            ECU_REAL_BACKLOG_SEED.forEach(s => {
+              if (!existingTitles.has(s.title.toLowerCase())) merged.backlogItems.push(structuredClone(s));
+            });
+          }
+          merged.activeDayId = 'day-4';
+        }
+        return merged;
       } catch {
         return structuredClone(defaultState);
       }
@@ -3939,7 +4359,11 @@ ${buildFullAppContext()}
           ? pendingBacklog.filter(bk => (bk.title || '').toLowerCase().includes(key))
           : [];
         const backlogCount = matchedBacklog.length;
-        const estHours = Math.round((lecs * 1.15 * diffMult + secs * 0.75 + backlogCount * 1.1) * 10) / 10;
+        const totalPages = matchedBacklog.reduce((s, bk) => s + (Number(bk.pages) || 0), 0);
+        const pageBasedHours = totalPages > 0 ? +(totalPages / 22).toFixed(1) : lecs * 1.15 * diffMult;
+        const estHours = Math.round((Math.max(lecs * 1.0, pageBasedHours) + secs * 0.75) * 10) / 10;
+        const heavyCount = matchedBacklog.filter(bk => (Number(bk.pages) || 0) >= 38).length;
+        const lightCount = matchedBacklog.filter(bk => (Number(bk.pages) || 0) > 0 && (Number(bk.pages) || 0) <= 24).length;
         const hrsPerDayNeeded = +(estHours / Math.max(1, daysLeft - 1)).toFixed(1);
         const proximityBoost = daysLeft <= 3 ? 2.5 : daysLeft <= 7 ? 1.6 : daysLeft <= 12 ? 1.2 : 0.9;
         const urgencyScore = (((lecs * 1.2 + secs * 0.8 + backlogCount * 1.5) * diffMult) * proximityBoost) / Math.max(1, daysLeft);
@@ -3953,9 +4377,10 @@ ${buildFullAppContext()}
         const reasons = [];
         if (daysLeft <= 5) reasons.push(`الامتحان قريب جداً (باقي ${daysLeft} يوم بس)`);
         else reasons.push(`باقي ${daysLeft} يوم على الامتحان`);
-        if (backlogCount > 0) reasons.push(`عليها ${backlogCount} ملفات/متراكمات مرفوعة`);
-        if (sub.difficulty === 'high') reasons.push('مادة تقيلة ومحتاجة تثبيت');
-        reasons.push(`محتاجة ~${hrsPerDayNeeded} س/يوم عشان تخلص في الميعاد`);
+        if (sub.group) reasons.push(`جروب ${sub.group}${sub.slotTime ? ` (${sub.slotTime})` : ''}`);
+        if (totalPages > 0) reasons.push(`${totalPages} صفحة PDF (${heavyCount ? `${heavyCount} تقال ≥38ص = 1/يوم` : lightCount ? 'خفيفة ≤23ص = 2–3/يوم' : 'متوسطة = 1.5–2/يوم'})`);
+        else if (backlogCount > 0) reasons.push(`عليها ${backlogCount} ملفات/متراكمات`);
+        reasons.push(`محتاجة ~${hrsPerDayNeeded} س/يوم`);
 
         return {
           ...sub,
@@ -3976,6 +4401,7 @@ ${buildFullAppContext()}
     }
 
     function renderExamPlanner() {
+      if (typeof renderOfficialExamViewer === 'function') renderOfficialExamViewer();
       const container = document.getElementById('exam-subjects-list');
       const quotaEl = document.getElementById('exam-daily-quota-summary');
       const adviceEl = document.getElementById('exam-priority-advice');
@@ -4004,7 +4430,7 @@ ${buildFullAppContext()}
         });
       }
       const sumBadge = document.getElementById('uni-shift-summary-badge');
-      const shiftLabels = { morning: 'شيفت صباحي', afternoon: 'شيفت مسائي', overnight: 'شيفت ليلي', none: 'بدون شيفت' };
+      const shiftLabels = { shift_1_12: 'شيفت 1م–12ص', morning: 'شيفت صباحي', afternoon: 'شيفت مسائي', overnight: 'شيفت ليلي', none: 'بدون شيفت' };
       if (sumBadge) sumBadge.textContent = `${selectedUni.length} أيام جامعة • ${shiftLabels[state.workShift || 'overnight']}`;
       const prioritized = computeExamPriorities();
 
@@ -4901,7 +5327,7 @@ ${buildFullAppContext()}
     function updateTodayConnectedSyncBar() {
       const el = document.getElementById('today-sync-summary');
       if (!el) return;
-      const shiftMap = { morning: 'شيفت صباحي', afternoon: 'شيفت مسائي', overnight: 'شيفت ليلي', none: 'بدون شيفت' };
+      const shiftMap = { shift_1_12: 'شيفت 1م–12ص', morning: 'شيفت صباحي', afternoon: 'شيفت مسائي', overnight: 'شيفت ليلي', none: 'بدون شيفت' };
       const shiftTxt = shiftMap[state.workShift || 'overnight'] || 'شيفت ليلي';
       const pendingBacklog = (state.backlogItems || []).filter(x => !x.done).length;
       const prioritized = typeof computeExamPriorities === 'function' ? computeExamPriorities() : [];
@@ -5145,13 +5571,302 @@ ${buildFullAppContext()}
     renderExamPlanner();
     if (typeof chooseBestSmartPlan === 'function') chooseBestSmartPlan(false);
     switchAppSection(state.activeAppTab || 'today');
-  </script>
-  <script>
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+  
+    // ==================== ECU B1/B2 PARITY & AUTO-EXTEND TO DEC 28 ====================
+    function applyPracticalParity(parity) {
+      state.practicalParity = parity === 'even' ? 'even' : 'odd';
+      (state.examPlannerSubjects || []).forEach(sub => {
+        if (state.practicalParity === 'even' && sub.evenDate) sub.examDate = sub.evenDate;
+        else if (state.practicalParity === 'odd' && sub.oddDate) sub.examDate = sub.oddDate;
       });
+      saveState();
+      const s1 = document.getElementById('select-practical-parity');
+      const s2 = document.getElementById('select-practical-parity-today');
+      if (s1) s1.value = state.practicalParity;
+      if (s2) s2.value = state.practicalParity;
+      renderAll();
+      showToast(state.practicalParity === 'odd' ? 'تم ضبط مواعيد العملي على رقم فردي (Odd: 12–14/12)' : 'تم ضبط مواعيد العملي على رقم زوجي (Even: 19–21/12)');
     }
+
+    document.getElementById('select-practical-parity')?.addEventListener('change', (e) => applyPracticalParity(e.target.value));
+    document.getElementById('select-practical-parity-today')?.addEventListener('change', (e) => applyPracticalParity(e.target.value));
+
+    document.getElementById('btn-load-ecu-profile')?.addEventListener('click', () => {
+      state.examPlannerSubjects = structuredClone(defaultState.examPlannerSubjects);
+      state.backlogItems = structuredClone(ECU_REAL_BACKLOG_SEED);
+      applyPracticalParity(state.practicalParity || 'odd');
+      applyExamScheduleToTimetable();
+      showToast('تم تحميل جدول تالتة صيدلة (B1/B2) والـ 25 PDF بأعداد الصفحات الحقيقية!');
+    });
+
+    // Ensure schedule spans at least through 2026-12-28 (Finals start)
+    (function ensureEcuScheduleToDec28() {
+      const all = getAllDays();
+      const lastIso = all[all.length - 1]?.isoDate || '2026-12-17';
+      if (lastIso < '2026-12-28') {
+        const d1 = new Date(lastIso + 'T12:00:00');
+        const d2 = new Date('2026-12-28T12:00:00');
+        const diffDays = Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+        if (diffDays > 0 && typeof extendScheduleDays === 'function') {
+          extendScheduleDays(diffDays);
+        }
+        if (typeof renderOfficialExamViewer === 'function') renderOfficialExamViewer();
+      }
+      const p1 = document.getElementById('select-practical-parity');
+      const p2 = document.getElementById('select-practical-parity-today');
+      if (p1) p1.value = state.practicalParity || 'odd';
+      if (p2) p2.value = state.practicalParity || 'odd';
+    })();
+
+    // ==================== OUTING / ERRAND / GAP TIME DECISION COACH ====================
+    function parseTimeTo24(val) {
+      const [h, m] = (val || '16:00').split(':').map(Number);
+      return (h || 0) + (m || 0) / 60;
+    }
+
+    document.getElementById('btn-apply-uni-hours-today')?.addEventListener('click', () => {
+      const uniHrs = parseInt(document.getElementById('select-today-uni-hours')?.value || '0', 10);
+      const day = getAllDays().find(d => d.id === state.activeDayId) || getAllDays()[0];
+      if (!state.examFullDayOverrides) state.examFullDayOverrides = {};
+      if (uniHrs === 0) {
+        generateSmartDayFromTiming(8.0);
+        showToast('تمام! مفيش جامعة النهاردة — جدولك اتولد من 8:00 ص لحد قبل الشيفت!');
+      } else {
+        const ret24 = Math.min(12.5, 8.0 + uniHrs);
+        generateSmartDayFromTiming(ret24);
+        showToast(`تم تعديل جدول النهاردة على ${uniHrs} ساعات جامعة!`);
+      }
+    });
+
+    function evaluateOutingOrGap(forceApply = false) {
+      const reasonTxt = (document.getElementById('input-outing-reason')?.value || '').trim();
+      const fromVal = document.getElementById('input-outing-from')?.value || '09:30';
+      const toVal = document.getElementById('input-outing-to')?.value || '11:30';
+      const type = document.getElementById('select-outing-type')?.value || 'outing';
+      const resBox = document.getElementById('outing-decision-result');
+      const clearBtn = document.getElementById('btn-clear-outing');
+      if (!resBox) return;
+
+      let from24 = parseTimeTo24(fromVal);
+      let to24 = parseTimeTo24(toVal);
+      if (to24 <= from24) to24 = Math.min(24, from24 + 1.5);
+      const durHours = +(to24 - from24).toFixed(2);
+      const durMins = Math.round(durHours * 60);
+
+      const day = getAllDays().find(d => d.id === state.activeDayId) || getAllDays()[0];
+      const blocks = getDayBlocks(day);
+      const pendingStudy = blocks.filter(b => b.kind === 'study' && !state.completedBlocks[b.id]);
+      const completedToday = blocks.filter(b => state.completedBlocks[b.id]);
+      const prioritized = typeof computeExamPriorities === 'function' ? computeExamPriorities() : [];
+      const nearest = prioritized[0];
+      const nearestDays = nearest ? nearest.daysLeft : 7;
+      const pendingBacklog = (state.backlogItems || []).filter(x => !x.done);
+      const lightPdf = pendingBacklog.find(x => (x.pages || 0) > 0 && x.pages <= 24);
+      const medPdf = pendingBacklog.find(x => (x.pages || 0) >= 25 && x.pages <= 37);
+
+      let verdict = 'go';
+      let badgeHtml = '';
+      let reasonHtml = '';
+      let shouldReallocate = false;
+
+      if (type === 'gap') {
+        verdict = 'gap';
+        shouldReallocate = true;
+        const gapTask = durMins >= 75 && medPdf
+          ? `تخلص جزء كبير من <strong>${escapeHtmlSafe(medPdf.title)}</strong> (${medPdf.pages} ص)`
+          : durMins >= 45 && lightPdf
+            ? `تخلص محاضرة خفيفة كاملة: <strong>${escapeHtmlSafe(lightPdf.title)}</strong> (${lightPdf.pages} ص)`
+            : `تراجع سكشن عملي أو تحل 25–30 سؤال MCQ من الموبايل`;
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 font-black">⚡ استغل الـ Gap صح (${durMins} دقيقة)!</span>`;
+        reasonHtml = `الـ Gap من <strong>${formatHour24ToArabic(from24)}</strong> لـ <strong>${formatHour24ToArabic(to24)}</strong> فرصة ذهبية. الأحسن تستغله في: ${gapTask}، وأنا ضفتلك بلوك Gap في جدول النهاردة!`;
+        resBox.className = 'rounded-xl p-3 text-xs space-y-2 border border-cyan-500/35 bg-cyan-500/10';
+      } else if (type === 'errand') {
+        verdict = 'errand';
+        shouldReallocate = true;
+        badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-black">🟠 مشوار ضروري — تم تعديل الجدول</span>`;
+        reasonHtml = `بما إنه مشوار ضروري (${durHours} ساعة)، فضّيتلك الوقت من <strong>${formatHour24ToArabic(from24)}</strong> لـ <strong>${formatHour24ToArabic(to24)}</strong> ورحّلتلك باقي بلوكات المذاكرة (${pendingStudy.length} بلوك) قبل وبعد المشوار عشان مفيش حاجة تقع منك.`;
+        resBox.className = 'rounded-xl p-3 text-xs space-y-2 border border-amber-500/35 bg-amber-500/10';
+      } else {
+        const lowR = reasonTxt.toLowerCase();
+        const isEssential = /دكتور|مستشف|عياد|بنك|ورق|رسمي|عيل|اهل|أهل|امتحان|شغل|مصلح|ضرور|عزا|فرح/.test(lowR);
+        const isLightReset = /جيم|gym|تمشي|قهو|صلا|كنيس|جامع|حلاق/.test(lowR);
+        const reasonLabel = reasonTxt ? ` («${escapeHtmlSafe(reasonTxt)}»)` : '';
+
+        if (isEssential) {
+          verdict = 'go';
+          shouldReallocate = true;
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-black">🟢 انزل — مشوار مهم${reasonLabel}</span>`;
+          reasonHtml = `المشوار ده مهم ومينفعش يتأجل. فضّيتلك الوقت من <strong>${formatHour24ToArabic(from24)}</strong> لـ <strong>${formatHour24ToArabic(to24)}</strong> وأعدت ترتيب باقي المذاكرة حواليه.`;
+          resBox.className = 'rounded-xl p-3 text-xs space-y-2 border border-emerald-500/35 bg-emerald-500/10';
+        } else if (!forceApply && (nearestDays <= 5 && durHours >= 2.0 && !isLightReset)) {
+          verdict = 'stay';
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-400 font-black">🔴 بلاش تنزل دلوقتي${reasonLabel}!</span>`;
+          reasonHtml = `باقي <strong>${nearestDays} يوم</strong> بس على عملي <strong>${escapeHtmlSafe(nearest?.name || 'أقرب مادة')}</strong>، وعندك شيفت 1م–12ص يعني وقتك الصبح ده ذهب! خروجة ${durHours} ساعة${reasonLabel} هتضيعلك أهم وقت مذاكرة النهاردة — أجّلها لبعد امتحان السبت 12/12!`;
+          resBox.className = 'rounded-xl p-3 text-xs space-y-2 border border-rose-500/35 bg-rose-500/10';
+        } else if (!forceApply && durHours > 1.75 && pendingStudy.length >= 2) {
+          verdict = 'shorten';
+          shouldReallocate = true;
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-black">🟡 انزل بس اختصرها لـ 90 دقيقة${reasonLabel}</span>`;
+          reasonHtml = `تقدر تنزل${reasonLabel} تفصل وتفوق بس متطولش عن ساعة ونص عشان تلحق تذاكر قبل شيفت الساعة 1 ظهراً. عدّلتلك الجدول حوالين الميعاد.`;
+          resBox.className = 'rounded-xl p-3 text-xs space-y-2 border border-amber-500/35 bg-amber-500/10';
+        } else {
+          verdict = 'go';
+          shouldReallocate = true;
+          badgeHtml = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-black">🟢 انزل غيّر جو${reasonLabel} وارجع ركّز!</span>`;
+          reasonHtml = `وقتها مناسب (${durHours} ساعة) ومش هتبوظلك يومك. فضّيتلك الوقت من <strong>${formatHour24ToArabic(from24)}</strong> لـ <strong>${formatHour24ToArabic(to24)}</strong> ورتّبتلك باقي اليوم.`;
+          resBox.className = 'rounded-xl p-3 text-xs space-y-2 border border-emerald-500/35 bg-emerald-500/10';
+        }
+      }
+
+      if (shouldReallocate) {
+        const endVal = document.getElementById('input-day-end-time')?.value || '23:59';
+        const end24 = Math.max(22, parseTimeTo24(endVal) <= 4 ? 24 : parseTimeTo24(endVal));
+        const customBlocks = [];
+        if (type === 'gap') {
+          const gapTitle = durMins >= 45 && lightPdf ? `${lightPdf.title} (${lightPdf.pages} ص)` : (nearest?.name || 'مراجعة عملي + 30 MCQ');
+          customBlocks.push({
+            id: `${day.id}-gap-1`,
+            time: `${formatHour24ToArabic(from24)} – ${formatHour24ToArabic(to24)}`,
+            start24: from24,
+            end24: to24,
+            duration: `${durMins} دقيقة Gap`,
+            kind: 'study',
+            subjects: [nearest?.name?.split(' ')[0] || 'Gap'],
+            text: `⚡ استغلال الـ Gap (${durMins} د): ${gapTitle} + حل أسئلة.`
+          });
+        } else {
+          customBlocks.push({
+            id: `${day.id}-outing-1`,
+            time: `${formatHour24ToArabic(from24)} – ${formatHour24ToArabic(to24)}`,
+            start24: from24,
+            end24: to24,
+            duration: `${durMins} دقيقة`,
+            kind: 'rest',
+            subjects: [],
+            text: type === 'errand' ? '🟠 مشوار ضروري (الجدول متظبط قبله وبعده).' : '🟢 خروجة / تغيير جو (ارجع ركّز بعدها علطول!).'
+          });
+        }
+
+        // Re-pack pending study blocks into before-window and after-window slots
+        const now = new Date();
+        const wakeVal = document.getElementById('input-wakeup-time')?.value || '09:00';
+        let cursorBefore = Math.max(parseTimeTo24(wakeVal), 8.5);
+        let cursorAfter = to24 + 0.25;
+        let idx = 1;
+        pendingStudy.forEach(b => {
+          const dur = Math.max(1.0, Math.min(2.0, (b.end24 && b.start24) ? (b.end24 - b.start24) : 1.75));
+          if (cursorBefore + dur <= from24 - 0.15) {
+            const bEnd = +(cursorBefore + dur).toFixed(2);
+            customBlocks.push({ ...b, id: `${day.id}-re-${idx++}`, start24: cursorBefore, end24: bEnd, time: `${formatHour24ToArabic(cursorBefore)} – ${formatHour24ToArabic(bEnd)}` });
+            cursorBefore = bEnd + 0.25;
+          } else if (cursorAfter + 1.0 <= end24) {
+            const bEnd = Math.min(end24, +(cursorAfter + dur).toFixed(2));
+            customBlocks.push({ ...b, id: `${day.id}-re-${idx++}`, start24: cursorAfter, end24: bEnd, time: `${formatHour24ToArabic(cursorAfter)} – ${formatHour24ToArabic(bEnd)}` });
+            cursorAfter = bEnd + 0.25;
+          }
+        });
+        customBlocks.sort((a, b) => (a.start24 || 0) - (b.start24 || 0));
+        if (!state.examFullDayOverrides) state.examFullDayOverrides = {};
+        state.examFullDayOverrides[day.id] = [...completedToday, ...customBlocks];
+        saveState();
+        renderAll();
+        if (clearBtn) clearBtn.classList.remove('hidden');
+      }
+
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          ${badgeHtml}
+          ${verdict === 'stay' ? `<button type="button" id="btn-force-outing" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold transition">هضطر أنزل برضه — عدّل الجدول</button>` : ''}
+        </div>
+        <p class="text-slate-700 dark:text-slate-200 leading-relaxed">${reasonHtml}</p>
+      `;
+      document.getElementById('btn-force-outing')?.addEventListener('click', () => evaluateOutingOrGap(true));
+    }
+
+    document.getElementById('btn-evaluate-outing')?.addEventListener('click', () => evaluateOutingOrGap(false));
+    document.getElementById('btn-clear-outing')?.addEventListener('click', () => {
+      const day = getAllDays().find(d => d.id === state.activeDayId) || getAllDays()[0];
+      if (state.examFullDayOverrides) delete state.examFullDayOverrides[day.id];
+      saveState();
+      renderAll();
+      document.getElementById('outing-decision-result')?.classList.add('hidden');
+      document.getElementById('btn-clear-outing')?.classList.add('hidden');
+      showToast('تم إلغاء الخروجة واسترجاع الجدول الأساسي!');
+    });
+
+  
+
+    // ==================== STUDY LOCATION COACH (HOME VS OUTSIDE) ====================
+    function evaluateStudyLocation() {
+      const mood = document.getElementById('select-loc-mood')?.value || 'sleepy';
+      const task = document.getElementById('select-loc-task')?.value || 'heavy';
+      const hrs = parseFloat(document.getElementById('input-loc-hours')?.value || '3') || 3;
+      const resBox = document.getElementById('location-decision-result');
+      if (!resBox) return;
+
+      let title = '';
+      let body = '';
+      let cls = '';
+
+      if (mood === 'rushed' || hrs < 2) {
+        title = '🏠 ذاكر في البيت فوراً — متضيعش وقت في المواصلات!';
+        body = `معاك <strong>${hrs} ساعة</strong> بس (أو وقتك ضيق قبل الشيفت). لو نزلت برة هتضيع 45–60 دقيقة في اللبس والمواصلات. افتح تايمر الـ <strong>50 دقيقة</strong> في البيت دلوقتي وابدأ فوراً!`;
+        cls = 'rounded-xl p-3 text-xs space-y-1.5 border border-rose-500/35 bg-rose-500/10';
+      } else if (mood === 'focused' && task === 'heavy') {
+        title = '🏠 البيت أحسن بكتير للمذاكرة التقيلة!';
+        body = `إنت فايق وتركيزك كويس، والمحاضرات التقيلة (رسم Structures / حفظ / تسميع بصوت عالي) بتتعمل في البيت أسرع 2x من الكافيهات. خليك في البيت، اقفل الموبايل، واضرب بلوكين YPT!`;
+        cls = 'rounded-xl p-3 text-xs space-y-1.5 border border-emerald-500/35 bg-emerald-500/10';
+      } else if (mood === 'sleepy' || mood === 'distracted') {
+        title = '☕ انزل Workspace هادي أو مكتبة (مش كافيه دوشة)!';
+        body = `${mood === 'sleepy' ? 'البيت هيخليك تكسل وتنام على السرير' : 'الدوشة في البيت هتكسر تركيزك'}، ومعاك <strong>${hrs} ساعات</strong> كويسة. انزل أقرب Workspace هادي أو مكتبة، خد شاحنك وسماعتك، واشترط على نفسك متقومش غير لما تخلّص ${task === 'heavy' ? 'محاضرة كاملة + أسئلتها' : task === 'practical' ? '3 سكاشن عملي' : 'محاضرتين خفاف + 40 MCQ'}.`;
+        cls = 'rounded-xl p-3 text-xs space-y-1.5 border border-cyan-500/35 bg-cyan-500/10';
+      } else {
+        title = hrs >= 3 ? '☕ تقدر تنزل برة تغير جو وتنجز' : '🏠 البيت أسرع وأوفر للوقت';
+        body = hrs >= 3
+          ? `معاك ${hrs} ساعات فاضية؛ لو حاسس بملل انزل Workspace هادي عشان تكسر الروتين، بس اختار مكان قريب عشان تلحق شيفتك.`
+          : `البيت هيديك تركيز أعلى بدون تضييع وقت في النزول.`;
+        cls = 'rounded-xl p-3 text-xs space-y-1.5 border border-amber-500/35 bg-amber-500/10';
+      }
+
+      resBox.className = cls;
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = `<div class="font-black text-sm">${title}</div><p class="text-slate-700 dark:text-slate-200 leading-relaxed">${body}</p>`;
+    }
+
+    document.getElementById('btn-evaluate-location')?.addEventListener('click', evaluateStudyLocation);
+
+  
+
+    // ==================== DISPLAY / NO DISPLAY SCHEDULE CONTROLS TOGGLE ====================
+    function applyScheduleControlsVisibility() {
+      const hidden = Boolean(state.hideScheduleControls);
+      const drawer = document.getElementById('schedule-controls-drawer');
+      const txt = document.getElementById('text-toggle-controls');
+      const lbl = document.getElementById('schedule-controls-status-label');
+      const btn = document.getElementById('btn-toggle-schedule-controls');
+      if (drawer) {
+        if (hidden) drawer.classList.add('hidden');
+        else drawer.classList.remove('hidden');
+      }
+      if (txt) txt.textContent = hidden ? 'إظهار أدوات تعديل الجدول (Display)' : 'إخفاء التعديل (عرض الجدول فقط)';
+      if (lbl) lbl.textContent = hidden ? 'وضع عرض الجدول فقط (مخفي كل أدوات التعديل)' : 'أدوات تظبيط الجدول ظاهرة دلوقتي';
+      if (btn) {
+        btn.className = hidden
+          ? 'px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black transition flex items-center gap-1.5 shadow-sm'
+          : 'px-3.5 py-1.5 rounded-xl bg-[#FF6B00] hover:bg-orange-500 text-black text-xs font-black transition flex items-center gap-1.5 shadow-sm';
+      }
+    }
+
+    document.getElementById('btn-toggle-schedule-controls')?.addEventListener('click', () => {
+      state.hideScheduleControls = !state.hideScheduleControls;
+      saveState();
+      applyScheduleControlsVisibility();
+      showToast(state.hideScheduleControls ? 'تم إخفاء أدوات التعديل — قدامك الجدول صافي!' : 'تم إظهار كل أدوات تعديل وتظبيط الجدول!');
+    });
+
+    applyScheduleControlsVisibility();
+
   </script>
 </body>
 </html>
