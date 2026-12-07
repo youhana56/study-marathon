@@ -1,6 +1,6 @@
 {
-  "name": "ماراثون الصيدلة — Study Marathon",
-  "short_name": "Study Marathon",
+  "name": "Study",
+  "short_name": "Study",
   "description": "Smart Pharmacy Study Planner, Exam Priority Engine & YPT Focus Timer",
   "start_url": "./index.html",
   "scope": "./",
