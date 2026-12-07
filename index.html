@@ -374,6 +374,10 @@
         <i data-lucide="heart-pulse" class="w-4 h-4 text-emerald-500"></i>
         <span>الطوارئ والكوتش</span>
       </button>
+      <button type="button" data-app-tab="life-os" class="app-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+        <i data-lucide="rocket" class="w-4 h-4 text-cyan-400"></i>
+        <span>ما بعد الامتحانات (AI & French)</span>
+      </button>
     </div>
   </nav>
 
@@ -1038,6 +1042,7 @@
             </label>
             <input id="input-viewer-exam-file" type="file" accept=".pdf,image/*" class="hidden" />
             <button type="button" id="btn-clear-viewer-file" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-[11px] font-bold hover:bg-rose-500/25 transition">مسح الملف المرفوع</button>
+            <button type="button" data-ep-hide="viewer" class="px-2.5 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-extrabold hover:bg-slate-300 dark:hover:bg-slate-700 transition">👁️ إخفاء</button>
           </div>
         </div>
 
@@ -1070,7 +1075,10 @@
         <div class="lg:col-span-7 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-black text-slate-600 dark:text-slate-300">1️⃣ موادك ومواعيد الامتحان والكمية المتبقية</h3>
-            <button type="button" id="btn-add-exam-subject" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#FF6B00]/20 text-[11px] font-extrabold transition">+ إضافة مادة</button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-ep-hide="subjects" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-extrabold hover:bg-slate-300 dark:hover:bg-slate-700 transition">👁️ إخفاء</button>
+              <button type="button" id="btn-add-exam-subject" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-[#FF6B00]/20 text-[11px] font-extrabold transition">+ إضافة مادة</button>
+            </div>
           </div>
           <div id="exam-subjects-list" class="space-y-2.5"></div>
         </div>
@@ -1081,6 +1089,7 @@
             <div class="flex items-center justify-between">
               <h3 class="text-xs font-black text-[#FF6B00]">2️⃣ خطتك اليومية المطلوبة (أوتوماتيك)</h3>
               <div class="flex items-center gap-1.5">
+                <button type="button" data-ep-hide="quota" class="px-2 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10px] font-extrabold hover:bg-slate-300 dark:hover:bg-slate-700 transition">👁️ إخفاء</button>
                 <span class="text-[10px] text-slate-400">ساعاتك/يوم:</span>
                 <input id="input-daily-study-hours" type="number" min="2" max="14" value="5" class="num-font w-12 px-1.5 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-center" />
               </div>
@@ -1113,6 +1122,7 @@
             <button type="button" class="planner-quick-chip px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-[#FF6B00] transition" data-q="جدول الامتحانات نزل، أعمل إيه وأبدأ بإيه؟">📅 الجدول نزل</button>
             <button type="button" class="planner-quick-chip px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-[#FF6B00] transition" data-q="أذاكر كام محاضرة وكام سكشن في اليوم؟">📊 أذاكر قد إيه؟</button>
             <button type="button" class="planner-quick-chip px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold hover:border-[#FF6B00] transition" data-q="إيه اللي أركز عليه وإيه اللي أسيبه دلوقتي؟">🎯 أذاكر إيه وأسيب إيه؟</button>
+            <button type="button" data-ep-hide="chat" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-extrabold hover:bg-slate-300 dark:hover:bg-slate-700 transition">👁️ إخفاء</button>
           </div>
         </div>
         <div id="planner-chat-messages" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-xs"></div>
@@ -1502,11 +1512,112 @@
 
 
     </div>
+
+    <!-- POST-EXAM LIFE OS SECTION: PROGRAMMING, AI, FRENCH, WORK & HABITS -->
+    <div data-app-section="life-os" class="app-section hidden space-y-5">
+      <section class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-6 space-y-5">
+        <div class="rounded-2xl bg-gradient-to-l from-cyan-500/15 via-violet-500/10 to-transparent border border-cyan-500/25 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 text-[10px] font-black mb-1.5">
+              <i data-lucide="rocket" class="w-3 h-3"></i>
+              <span>نظام ما بعد الامتحانات • تطوير حياتك ومستقبلك</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-black">خطة البرمجة والـ AI + الفرنساوي + الشغل والحياة</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">بعد ما تخلص امتحانات 28/12، ده السيستم اليومي والأسبوعي اللي هيبني مهاراتك مع الشغل من غير ضغط</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="rounded-xl bg-white/90 dark:bg-[#141824] border border-slate-200 dark:border-white/[0.08] px-3 py-2 text-center">
+              <div class="text-[10px] text-slate-400 font-bold">إنجاز الكورسات</div>
+              <div id="life-courses-progress-badge" class="num-font text-sm font-black text-cyan-400">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configurator: Work Days + Shift + Tracks -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-black text-[#FF6B00] flex items-center gap-1.5">
+              <i data-lucide="sliders" class="w-4 h-4"></i>
+              ظبّط أيام شغلك وتراكاتك الأسبوعية
+            </h3>
+            <button type="button" id="btn-generate-life-week" class="px-4 py-1.5 rounded-xl bg-[#FF6B00] hover:bg-orange-500 text-black text-xs font-black transition shadow-sm">توليد جدول الأسبوع</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+            <div class="md:col-span-7 space-y-1.5">
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">أيام الشغل في الأسبوع (والباقي أيام Off للمشاريع والراحة):</label>
+              <div id="life-work-days-pills" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div class="md:col-span-5 space-y-1.5">
+              <label for="select-life-shift" class="block text-[11px] font-bold text-slate-600 dark:text-slate-300">ميعاد شيفت الشغل:</label>
+              <select id="select-life-shift" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                <option value="shift_1_12">شيفت 1م – 12ص (1:00م–12:00ص)</option>
+                <option value="morning">شيفت صباحي (8:00ص–4:00م)</option>
+                <option value="afternoon">شيفت مسائي (2:00م–10:00م)</option>
+                <option value="none">متفرغ بدون شغل حالياً</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1 text-xs font-bold">
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <input type="checkbox" class="life-track-chk accent-cyan-400" value="ai" checked />
+              <span>💻 Programming & AI</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <input type="checkbox" class="life-track-chk accent-violet-400" value="french" checked />
+              <span>🇫🇷 French (A1→B1)</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <input type="checkbox" class="life-track-chk accent-emerald-400" value="fitness" checked />
+              <span>🏋️‍♂️ Gym + قراءة + صحة</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <input type="checkbox" class="life-track-chk accent-amber-400" value="career" checked />
+              <span>💊 تطوير الصيدلة & CV</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Weekly Life Schedule Grid -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black flex items-center gap-2">
+              <i data-lucide="calendar-range" class="w-4 h-4 text-cyan-400"></i>
+              جدولك الأسبوعي الكامل (الشغل + الكورسات + الراحة)
+            </h3>
+            <span id="life-weekly-hours-summary" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400">--</span>
+          </div>
+          <div id="life-weekly-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Recommended Courses Roadmap & Tracker -->
+        <div class="rounded-2xl border border-violet-500/25 bg-violet-500/5 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-violet-400 flex items-center gap-1.5">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                خريطة الكورسات المقترحة (تاخد إيه وبالترتيب)
+              </h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">علّم صح على كل كورس تخلصه أو ضيف كورس جديد خاص بيك</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="input-life-custom-course" type="text" placeholder="أضف كورس أو هدف جديد (مثلاً: Data Analysis / German / Freelancing)..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold" />
+            <button type="button" id="btn-add-life-course" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-black transition">+ إضافة كورس</button>
+          </div>
+
+          <div id="life-courses-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- Mobile App Bottom Navigation Dock -->
   <nav id="mobile-bottom-nav" class="fixed bottom-0 inset-x-0 z-40 md:hidden backdrop-blur-2xl bg-white/92 dark:bg-[#0e1118]/92 border-t border-slate-200/80 dark:border-white/[0.08] px-2 pt-2 pb-[max(0.55rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgba(0,0,0,0.28)]">
-    <div class="max-w-[430px] mx-auto grid grid-cols-5 gap-1 text-center">
+    <div class="max-w-[430px] mx-auto grid grid-cols-6 gap-1 text-center">
       <button type="button" data-mobile-nav="today" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-[#FF6B00] font-extrabold text-[10px] gap-0.5">
         <i data-lucide="calendar-check" class="w-4 h-4"></i>
         <span>اليوم</span>
@@ -1526,6 +1637,10 @@
       <button type="button" data-mobile-nav="coach" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[10px] gap-0.5">
         <i data-lucide="heart-pulse" class="w-4 h-4"></i>
         <span>الكوتش</span>
+      </button>
+      <button type="button" data-mobile-nav="life-os" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[10px] gap-0.5">
+        <i data-lucide="rocket" class="w-4 h-4 text-cyan-400"></i>
+        <span>حياتي</span>
       </button>
     </div>
   </nav>
@@ -5867,6 +5982,239 @@ ${buildFullAppContext()}
 
     applyScheduleControlsVisibility();
 
+  
+
+    // ==================== POST-EXAM LIFE OS (PROGRAMMING, AI, FRENCH, WORK) ====================
+    const LIFE_COURSES_DEFAULT = [
+      { id: 'lc-py', track: 'Programming & AI', title: '1. CS50P — Python Programming (Harvard Free)', meta: 'مرتين/أسبوع أو ساعتين صبح أيام الشغل • أساس قوي جداً' },
+      { id: 'lc-git', track: 'Programming & AI', title: '2. Git & GitHub + Web Basics (HTML/CSS/JS)', meta: 'تتعلم تبني مواقع وتطبيقات وترفع شغلك أونلاين' },
+      { id: 'lc-ai1', track: 'Programming & AI', title: '3. AI For Everyone + Prompt Engineering (DeepLearning.AI)', meta: 'فهم الذكاء الاصطناعي وبناء أدوات ذكية عملية' },
+      { id: 'lc-ai2', track: 'Programming & AI', title: '4. Python AI Apps & Automation Project', meta: 'بناء مشروع AI حقيقي للـ Portfolio أو للصيدلة' },
+      { id: 'lc-fr1', track: 'French', title: '1. أساسيات النطق + Coffee Break French (A1)', meta: '20 دقيقة يومياً في الباص أو قبل الشغل' },
+      { id: 'lc-fr2', track: 'French', title: '2. TV5MONDE Apprendre le français (A1 → A2)', meta: 'استماع ومحادثات يومية 25 دقيقة' },
+      { id: 'lc-fr3', track: 'French', title: '3. InnerFrench Podcast + Shadowing (B1)', meta: 'تحسين الطلاقة والفهم السريع' },
+      { id: 'lc-car1', track: 'Career & Health', title: 'تحديث الـ CV + LinkedIn + روتين Gym 3 أيام/أسبوع', meta: 'صحة جسمك + جاهزية لسوق العمل والمنح' }
+    ];
+
+    function ensureLifeOsState() {
+      if (!state.lifeWorkDays) state.lifeWorkDays = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء'];
+      if (!state.lifeShift) state.lifeShift = state.workShift || 'shift_1_12';
+      if (!state.lifeTracks) state.lifeTracks = ['ai', 'french', 'fitness', 'career'];
+      if (!state.lifeCourses) state.lifeCourses = structuredClone(LIFE_COURSES_DEFAULT);
+      if (!state.lifeCoursesDone) state.lifeCoursesDone = {};
+    }
+
+    function renderLifeOs() {
+      ensureLifeOsState();
+      const daysOrder = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+      const pillsEl = document.getElementById('life-work-days-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = daysOrder.map(d => {
+          const on = state.lifeWorkDays.includes(d);
+          return `<button type="button" data-life-day="${d}" class="life-day-pill px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${on ? 'bg-cyan-600 text-white border-cyan-600' : 'bg-white dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-700'}">${on ? '💼 ' : '🌴 '}${d}</button>`;
+        }).join('');
+        pillsEl.querySelectorAll('.life-day-pill').forEach(b => {
+          b.addEventListener('click', () => {
+            const d = b.dataset.lifeDay;
+            state.lifeWorkDays = state.lifeWorkDays.includes(d)
+              ? state.lifeWorkDays.filter(x => x !== d)
+              : [...state.lifeWorkDays, d];
+            saveState();
+            renderLifeOs();
+          });
+        });
+      }
+
+      const shiftSel = document.getElementById('select-life-shift');
+      if (shiftSel) shiftSel.value = state.lifeShift || 'shift_1_12';
+
+      document.querySelectorAll('.life-track-chk').forEach(chk => {
+        chk.checked = state.lifeTracks.includes(chk.value);
+      });
+
+      // Build Weekly Schedule Cards
+      const gridEl = document.getElementById('life-weekly-grid');
+      const hasAi = state.lifeTracks.includes('ai');
+      const hasFr = state.lifeTracks.includes('french');
+      const hasFit = state.lifeTracks.includes('fitness');
+      const hasCar = state.lifeTracks.includes('career');
+      const shift = state.lifeShift || 'shift_1_12';
+
+      let totalTechHrs = 0;
+      let totalFrHrs = 0;
+
+      if (gridEl) {
+        gridEl.innerHTML = daysOrder.map(d => {
+          const isWork = state.lifeWorkDays.includes(d) && shift !== 'none';
+          const items = [];
+          if (isWork) {
+            if (shift === 'shift_1_12') {
+              if (hasAi) { items.push('08:30 – 10:30 ص: 💻 كورس Programming / AI (ساعتين تركيز)'); totalTechHrs += 2; }
+              if (hasFr) { items.push('10:45 – 11:30 ص: 🇫🇷 فرنساوي (استماع + نطق 45 د)'); totalFrHrs += 0.75; }
+              items.push('01:00 م – 12:00 ص: 💼 الشيفت (10 د كروت فرنساوي في البريك)');
+              items.push('12:30 ص – 07:30 ص: 😴 نوم 7 ساعات');
+            } else if (shift === 'morning') {
+              items.push('08:00 ص – 04:00 م: 💼 الشيفت الصباحي');
+              if (hasAi) { items.push('05:30 – 07:30 م: 💻 كورس Programming / AI (ساعتين)'); totalTechHrs += 2; }
+              if (hasFr) { items.push('08:00 – 08:45 م: 🇫🇷 فرنساوي (45 د)'); totalFrHrs += 0.75; }
+              if (hasFit) items.push('09:00 – 09:45 م: 🏋️‍♂️ تمرين / قراءة + نوم 11:30 م');
+            } else {
+              if (hasAi) { items.push('09:30 – 11:30 ص: 💻 Programming / AI (ساعتين)'); totalTechHrs += 2; }
+              if (hasFr) { items.push('11:45 – 12:30 م: 🇫🇷 فرنساوي (45 د)'); totalFrHrs += 0.75; }
+              items.push('02:00 م – 10:00 م: 💼 الشيفت المسائي');
+            }
+          } else {
+            if (hasAi) { items.push('10:00 ص – 01:00 م: 🚀 مشروع عملي Programming & AI (3 ساعات)'); totalTechHrs += 3; }
+            if (hasFr) { items.push('01:30 – 02:30 م: 🇫🇷 فرنساوي + محادثة (ساعة)'); totalFrHrs += 1; }
+            if (hasCar) items.push('04:30 – 05:30 م: 💊 تطوير الصيدلة / CV & Portfolio');
+            if (hasFit) items.push('06:00 – 07:30 م: 🏋️‍♂️ Gym + خروجة وراحة بالكامل بالليل');
+          }
+          return `
+            <div class="rounded-2xl border ${isWork ? 'border-slate-200 dark:border-white/[0.08] bg-slate-50/70 dark:bg-[#141824]' : 'border-emerald-500/35 bg-emerald-500/8'} p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-sm">${d}</span>
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isWork ? 'bg-indigo-500/15 text-indigo-400' : 'bg-emerald-500/20 text-emerald-400'}">${isWork ? 'يوم شغل' : 'Off • يوم تطوير'}</span>
+              </div>
+              <ul class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${items.map(it => `<li>• ${it}</li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const sumEl = document.getElementById('life-weekly-hours-summary');
+      if (sumEl) sumEl.textContent = `أسبوعياً: ${totalTechHrs} س برمجة و AI • ${totalFrHrs.toFixed(1)} س فرنساوي`;
+
+      // Render Courses List
+      const listEl = document.getElementById('life-courses-list');
+      const courses = state.lifeCourses || [];
+      let doneCnt = 0;
+      if (listEl) {
+        listEl.innerHTML = courses.map(c => {
+          const done = Boolean(state.lifeCoursesDone[c.id]);
+          if (done) doneCnt++;
+          return `
+            <div class="flex items-start justify-between gap-2 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#141824] p-3 text-xs">
+              <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                <input type="checkbox" ${done ? 'checked' : ''} data-lc-id="${c.id}" class="lc-chk mt-0.5 w-4 h-4 accent-cyan-400 rounded" />
+                <div>
+                  <div class="text-[10px] font-black text-cyan-400">${escapeHtmlSafe(c.track)}</div>
+                  <div class="font-extrabold ${done ? 'line-through opacity-50' : ''}">${escapeHtmlSafe(c.title)}</div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtmlSafe(c.meta || '')}</div>
+                </div>
+              </label>
+              <button type="button" data-lc-del="${c.id}" class="lc-del text-slate-400 hover:text-rose-400 text-xs px-1">✕</button>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.lc-chk').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            state.lifeCoursesDone[e.target.dataset.lcId] = e.target.checked;
+            saveState();
+            renderLifeOs();
+          });
+        });
+        listEl.querySelectorAll('.lc-del').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.lifeCourses = state.lifeCourses.filter(x => x.id !== btn.dataset.lcDel);
+            saveState();
+            renderLifeOs();
+          });
+        });
+      }
+      const progBadge = document.getElementById('life-courses-progress-badge');
+      if (progBadge) {
+        const pct = courses.length ? Math.round((doneCnt / courses.length) * 100) : 0;
+        progBadge.textContent = `${pct}% (${doneCnt}/${courses.length})`;
+      }
+    }
+
+    document.getElementById('select-life-shift')?.addEventListener('change', (e) => {
+      ensureLifeOsState();
+      state.lifeShift = e.target.value;
+      saveState();
+      renderLifeOs();
+    });
+
+    document.querySelectorAll('.life-track-chk').forEach(chk => {
+      chk.addEventListener('change', () => {
+        ensureLifeOsState();
+        state.lifeTracks = Array.from(document.querySelectorAll('.life-track-chk:checked')).map(x => x.value);
+        saveState();
+        renderLifeOs();
+      });
+    });
+
+    document.getElementById('btn-generate-life-week')?.addEventListener('click', () => {
+      renderLifeOs();
+      showToast('تم تحديث جدول حياتك الأسبوعي (AI + برمجة + فرنساوي + شغل)!');
+    });
+
+    document.getElementById('btn-add-life-course')?.addEventListener('click', () => {
+      const inp = document.getElementById('input-life-custom-course');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      ensureLifeOsState();
+      state.lifeCourses.push({ id: 'lc-' + Date.now(), track: 'هدف شخصي', title: val, meta: 'مضاف بواسطة المستخدم' });
+      if (inp) inp.value = '';
+      saveState();
+      renderLifeOs();
+      showToast('تمت إضافة الكورس لخطتك!');
+    });
+
+    renderLifeOs();
+
+  </script>
+
+  <script>
+    (function () {
+      const KEY = 'study_marathon_ep_hidden_v1';
+      let hidden = {};
+      try { hidden = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (_) {}
+
+      function applyEpHide() {
+        document.querySelectorAll('[data-ep-hide]').forEach(btn => {
+          const k = btn.dataset.epHide;
+          const isH = !!hidden[k];
+          btn.textContent = isH ? '🚫 إظهار' : '👁️ إخفاء';
+          if (k === 'viewer') {
+            const card = document.getElementById('exam-schedule-viewer-card');
+            if (card) Array.from(card.children).slice(1).forEach(el => el.classList.toggle('hidden', isH));
+          } else if (k === 'subjects') {
+            const el = document.getElementById('exam-subjects-list');
+            if (el) el.classList.toggle('hidden', isH);
+          } else if (k === 'quota') {
+            ['exam-daily-quota-summary', 'exam-priority-advice'].forEach(id => {
+              const el = document.getElementById(id);
+              if (el) el.classList.toggle('hidden', isH);
+            });
+          } else if (k === 'chat') {
+            const msg = document.getElementById('planner-chat-messages');
+            if (msg) {
+              msg.classList.toggle('hidden', isH);
+              if (msg.nextElementSibling) msg.nextElementSibling.classList.toggle('hidden', isH);
+            }
+          }
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-ep-hide]');
+        if (!btn) return;
+        const k = btn.dataset.epHide;
+        hidden[k] = !hidden[k];
+        try { localStorage.setItem(KEY, JSON.stringify(hidden)); } catch (_) {}
+        applyEpHide();
+      });
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', applyEpHide);
+      } else {
+        applyEpHide();
+      }
+    })();
   </script>
 </body>
 </html>
