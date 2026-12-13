@@ -549,6 +549,12 @@
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
     <div data-app-section="today" class="app-section space-y-4">
+    <!-- Rotating Motivation Quote at Top of Next Up -->
+    <section id="sd-top-quote-banner" class="sd-card rounded-2xl border px-4 py-2.5 shadow-sm flex items-center gap-2.5">
+      <span class="w-2 h-2 rounded-full bg-[#C2410C] shrink-0"></span>
+      <p id="sd-top-quote-text" class="text-xs sm:text-sm font-bold leading-snug line-clamp-2 opacity-90" dir="ltr">"Nothing in life is to be feared, it is only to be understood." — Marie Curie</p>
+    </section>
+
     <!-- StudyDesk "Next Up" Decision-Free Card + Streak/XP + Smart Roulette -->
     <section id="studydesk-nextup-card" class="sd-card rounded-3xl border p-4 sm:p-5 shadow-sm space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1774,30 +1780,15 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#C2410C]/15 text-[#C2410C] dark:text-[#EA580C]">Gemini App Editor</span>
-            <span id="gem-key-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFE8DC] dark:bg-[#27231F]">No API Key</span>
           </div>
           <h2 class="sd-serif text-xl font-extrabold mt-1">✨ Edit App with Gemini</h2>
-          <p class="text-xs opacity-75">Type any change in English, Arabic, or Franco — works offline instantly or via your saved Gemini API Key.</p>
+          <p class="text-xs opacity-75">Type any change in English, Arabic, or Franco — works offline instantly or paste a Gemini JSON reply.</p>
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" id="btn-gem-undo" class="hidden px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-xs font-black hover:opacity-80">↩️ Undo</button>
           <button type="button" id="btn-gem-display-tool" title="Display Tool" aria-label="Display Tool" class="p-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#C2410C] text-white hover:opacity-85 transition flex items-center justify-center">
             <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           </button>
-        </div>
-      </div>
-
-      <!-- Persistent Gemini API Key & Chat URL Setup (Save Once) -->
-      <div id="gem-key-bar" class="space-y-2 p-2.5 rounded-2xl bg-[#EFE8DC]/70 dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-black">🔑 API Key:</span>
-          <input id="gem-inline-api-key" type="password" placeholder="Paste Gemini API Key once (AIzaSy...)" class="flex-1 min-w-[170px] px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] sd-mono text-xs" />
-          <button type="button" id="btn-gem-save-key" class="px-3.5 py-1.5 rounded-xl bg-[#2F6F4E] text-white font-black">Save Key</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-black">💬 Chat URL:</span>
-          <input id="gem-chat-url-input" type="url" placeholder="Optional: paste this Gemini chat URL to open it directly" class="flex-1 min-w-[170px] px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] sd-mono text-xs" />
-          <button type="button" id="btn-gem-save-chat-url" class="px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] font-black">Save URL</button>
         </div>
       </div>
 
@@ -1810,27 +1801,31 @@
         <button type="button" data-gem-cmd="Light mode" class="gem-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] hover:border-[#C2410C]">☀️ Warm Paper</button>
       </div>
 
-      <textarea id="gem-edit-request" rows="3" placeholder="Example: Add Phyto 6 & 7 study tomorrow, set Pomodoro to 50 min, and add Chemistry exam on 2026-12-22..." class="w-full p-3.5 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] text-sm font-medium focus:outline-none focus:border-[#C2410C]" dir="ltr"></textarea>
+      <div class="space-y-2">
+        <div class="flex items-center justify-end">
+          <button type="button" id="btn-gem-clear-request" class="px-2.5 py-1 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-bold hover:border-[#C2410C] transition">🗑️ Clear</button>
+        </div>
+        <textarea id="gem-edit-request" rows="3" placeholder="Example: Add Phyto 6 & 7 study tomorrow, set Pomodoro to 50 min, and add Chemistry exam on 2026-12-22..." class="w-full p-3.5 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] text-sm font-medium focus:outline-none focus:border-[#C2410C]" dir="ltr"></textarea>
+      </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <button type="button" id="btn-gem-run-offline" class="py-2.5 px-3 rounded-2xl bg-[#2F6F4E] hover:opacity-90 text-white text-xs font-black transition flex items-center justify-center gap-1.5">
           <span>⚡</span><span>Apply Offline</span>
         </button>
-        <button type="button" id="btn-gem-open-android" class="py-2.5 px-3 rounded-2xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-black transition flex items-center justify-center gap-1.5">
-          <span>📱</span><span>Open Gemini App</span>
-        </button>
-        <button type="button" id="btn-gem-run-api" class="py-2.5 px-3 rounded-2xl border border-[#C2410C] text-[#C2410C] dark:text-[#EA580C] hover:bg-[#C2410C]/10 text-xs font-black transition flex items-center justify-center gap-1.5">
-          <span>🤖</span><span>Auto-Edit (API)</span>
+        <button type="button" id="btn-gem-apply-clipboard" class="py-2.5 px-3 rounded-2xl bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] text-xs font-black hover:border-[#C2410C] transition flex items-center justify-center gap-1.5">
+          <span>📋</span><span>Apply Gemini Reply to Next Up</span>
         </button>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <a id="gem-android-launch-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="font-bold text-[#C2410C] dark:text-[#EA580C] hover:underline">🔗 Open Gemini directly</a>
-        <button type="button" id="btn-gem-apply-clipboard" class="px-3 py-1.5 rounded-xl bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] font-black hover:border-[#C2410C] transition">📋 Apply Gemini Reply to Next Up</button>
+        <a id="gem-android-launch-link" href="PASTE_THIS_CHAT_URL_HERE" target="_blank" rel="noopener noreferrer" class="font-bold text-[#C2410C] dark:text-[#EA580C] hover:underline">🔗 Open Gemini directly</a>
       </div>
       <div id="gem-json-paste-drawer" class="hidden p-3 rounded-2xl border border-[#C2410C]/40 bg-[#EFE8DC]/75 dark:bg-[#27231F] space-y-2">
         <div class="flex items-center justify-between text-xs font-black">
           <span>📋 Paste Gemini JSON Reply</span>
-          <button type="button" id="btn-gem-close-json-box" class="px-2 py-0.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-[11px]">✕</button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-gem-clear-json-box" class="px-2 py-0.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-bold">🗑️ Clear</button>
+            <button type="button" id="btn-gem-close-json-box" class="px-2 py-0.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-[11px]">✕</button>
+          </div>
         </div>
         <textarea id="gem-json-paste-input" rows="4" placeholder='Paste { "goodtime": ..., "addTasks": ... } here' class="w-full p-2.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] sd-mono text-xs focus:outline-none focus:border-[#C2410C]" dir="ltr"></textarea>
         <button type="button" id="btn-gem-apply-json-box" class="w-full py-2.5 px-3 rounded-xl bg-[#2F6F4E] hover:opacity-90 text-white text-xs font-black transition">✅ Apply JSON Now</button>
@@ -3968,9 +3963,11 @@
             const allDone = blocks.length > 0 && blocks.every(b => state.completedBlocks[b.id]);
             if (allDone) {
               playGtaMissionPassed();
+              fireConfetti();
               showToast('كل مهام اليوم خلصت! الدائرة اتختمت ✕ أوتوماتيك — اضرب Mission Passed ★');
             } else {
               playTaskChime();
+              if (window.playTaskCelebration) window.playTaskCelebration();
               showMotivationPopup(id, blocks);
             }
           }
@@ -7038,7 +7035,32 @@ ${buildFullAppContext()}
   setTimeout(function() { if (window.applyScheduleControlsVisibility) window.applyScheduleControlsVisibility(); }, 120);
 
 
-  // ---- Microsoft To Do ("Tasks") Crisp Completion Chime ----
+  // ---- Top Next Up Rotating Motivational Quote ----
+  (function initTopNextUpQuote() {
+    var quotes = [
+      '"Nothing in life is to be feared, it is only to be understood." — Marie Curie',
+      '"Life is not easy for any of us. But what of that? We must have perseverance and above all confidence in ourselves." — Marie Curie',
+      '"Genius is 1% talent and 99% hard work." — Albert Einstein',
+      '"It is not that I am so smart, it is just that I stay with problems longer." — Albert Einstein',
+      '"The present is theirs; the future, for which I really worked, is mine." — Nikola Tesla',
+      '"If you want to find the secrets of the universe, think in terms of energy, frequency and vibration." — Nikola Tesla',
+      '"If I have seen further, it is by standing on the shoulders of giants." — Isaac Newton',
+      '"What we know is a drop, what we don\'t know is an ocean." — Isaac Newton',
+      '"Study hard what interests you the most in the most undisciplined, irreverent and original manner possible." — Richard Feynman',
+      '"The first principle is that you must not fool yourself — and you are the easiest person to fool." — Richard Feynman',
+      '"Chance favors the prepared mind." — Louis Pasteur',
+      '"Let me tell you the secret that has led me to my goal: my strength lies solely in my tenacity." — Louis Pasteur',
+      '"Science and everyday life cannot and should not be separated." — Rosalind Franklin',
+      '"Learning never exhausts the mind." — Leonardo da Vinci',
+      '"Simplicity is the ultimate sophistication." — Leonardo da Vinci'
+    ];
+    var qEl = document.getElementById('sd-top-quote-text');
+    if (qEl) {
+      qEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    }
+  })();
+
+  // ---- Microsoft To Do ("Tasks") Crisp Completion Chime & Celebration Fanfare ----
   window.playMicrosoftTasksDing = function() {
     try {
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -7063,10 +7085,41 @@ ${buildFullAppContext()}
     } catch (e) {}
   };
 
+  window.playTaskCelebration = function() {
+    try {
+      if (window.playMicrosoftTasksDing) window.playMicrosoftTasksDing();
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        var ctx = window.__msTasksAudioCtx || (window.__msTasksAudioCtx = new AudioCtx());
+        if (ctx.state === 'suspended') ctx.resume();
+        var now = ctx.currentTime;
+        var fanfare = [523.25, 659.25, 783.99, 1046.5];
+        fanfare.forEach(function(freq, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.075);
+          gain.gain.setValueAtTime(0.001, now + i * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.075 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.075 + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.075);
+          osc.stop(now + i * 0.075 + 0.34);
+        });
+      }
+    } catch (e) {}
+    try {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 45, spread: 60, origin: { y: 0.72 } });
+      }
+    } catch (e) {}
+  };
+
   document.addEventListener('change', function(e) {
     var cb = e.target;
     if (cb && cb.type === 'checkbox' && cb.checked && !cb.id.startsWith('gt-opt-') && !cb.id.startsWith('sd-opt-')) {
-      window.playMicrosoftTasksDing();
+      window.playTaskCelebration();
     }
   });
 
@@ -7271,7 +7324,7 @@ ${buildFullAppContext()}
         }
         return s;
       });
-      if (becameDone && window.playMicrosoftTasksDing) window.playMicrosoftTasksDing();
+      if (becameDone && window.playTaskCelebration) window.playTaskCelebration();
       if (becameDone && window.addStudyXP) window.addStudyXP(25);
       saveTT(ttList);
       renderTimetable();
@@ -7707,21 +7760,18 @@ ${buildFullAppContext()}
   // ---- D. Enhanced "عدّل التطبيق والجدول مع Gemini" ----
   var lastSnapshot = null;
 
-  // Sync inline Gemini API Key input
-  var inlineKeyInput = document.getElementById('gem-inline-api-key');
-  var saveKeyBtn = document.getElementById('btn-gem-save-key');
-  try {
-    var existingKey = localStorage.getItem('gemini_master_api_key') || '';
-    if (inlineKeyInput && existingKey) inlineKeyInput.value = existingKey;
-  } catch (e) {}
-  if (saveKeyBtn && inlineKeyInput) {
-    saveKeyBtn.addEventListener('click', function() {
-      var val = (inlineKeyInput.value || '').trim();
-      try {
-        if (val) localStorage.setItem('gemini_master_api_key', val);
-        else localStorage.removeItem('gemini_master_api_key');
-      } catch (e) {}
-      showGemStatus(val ? '🔑 تم حفظ Gemini API Key! تقدر تستخدم زر التعديل التلقائي دلوقتي.' : 'تم مسح المفتاح.', false);
+  var btnClearReq = document.getElementById('btn-gem-clear-request');
+  if (btnClearReq) {
+    btnClearReq.addEventListener('click', function() {
+      var inp = document.getElementById('gem-edit-request');
+      if (inp) { inp.value = ''; inp.focus(); }
+    });
+  }
+  var btnClearJsonBox = document.getElementById('btn-gem-clear-json-box');
+  if (btnClearJsonBox) {
+    btnClearJsonBox.addEventListener('click', function() {
+      var inp = document.getElementById('gem-json-paste-input');
+      if (inp) { inp.value = ''; inp.focus(); }
     });
   }
 
@@ -7769,6 +7819,34 @@ ${buildFullAppContext()}
     });
   }
 
+  function parseHHMM24(str, fallback) {
+    var m = String(str || '').match(/(\d{1,2}):(\d{2})/);
+    if (!m) return fallback;
+    return Math.min(24, Math.max(0, Number(m[1]) + Number(m[2]) / 60));
+  }
+
+  function upsertDayBlockInSchedule(dayObj, newBlock) {
+    if (!dayObj || typeof state === 'undefined') return;
+    if (!state.examFullDayOverrides) state.examFullDayOverrides = {};
+    var currentBlocks = (typeof getDayBlocks === 'function' ? getDayBlocks(dayObj) : (dayObj.blocks || [])).slice();
+    var replaced = false;
+    currentBlocks = currentBlocks.map(function(b) {
+      if (!replaced && (b.kind === 'rest' || b.kind === 'break') &&
+          b.start24 !== undefined && b.end24 !== undefined &&
+          Math.abs(b.start24 - newBlock.start24) < 0.05 &&
+          Math.abs(b.end24 - newBlock.end24) < 0.05) {
+        replaced = true;
+        return newBlock;
+      }
+      return b;
+    });
+    if (!replaced) currentBlocks.push(newBlock);
+    currentBlocks.sort(function(a, b) {
+      return (a.start24 !== undefined ? a.start24 : 99) - (b.start24 !== undefined ? b.start24 : 99);
+    });
+    state.examFullDayOverrides[dayObj.id] = currentBlocks;
+  }
+
   function applyGeminiPatchObject(patch) {
     if (!patch || typeof patch !== 'object') return false;
     takeSnapshot();
@@ -7793,16 +7871,22 @@ ${buildFullAppContext()}
       changes.push('تحديث مؤقت Goodtime (' + gtCfg.work + 'د / ' + gtCfg.short + 'د)');
     }
 
+    var allDaysList = (typeof getAllDays === 'function')
+      ? getAllDays()
+      : ((typeof state !== 'undefined' && Array.isArray(state.days)) ? state.days : []);
+
     if (Array.isArray(patch.addTimetableSlots)) {
-      var activeDayObj = (typeof state !== 'undefined' && Array.isArray(state.days))
-        ? (state.days.find(function(d) { return d.id === state.activeDayId; }) || state.days[0])
+      var activeDayObj = (typeof state !== 'undefined')
+        ? (allDaysList.find(function(d) { return d.id === state.activeDayId; }) || allDaysList[0] || null)
         : null;
-      patch.addTimetableSlots.forEach(function(s) {
+      patch.addTimetableSlots.forEach(function(s, idx) {
+        var st = s.start || '09:00';
+        var en = s.end || '10:30';
         ttList.push({
-          id: 'tt_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          id: 'tt_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 999),
           day: s.day !== undefined ? Number(s.day) : selectedTTDay,
-          start: s.start || '09:00',
-          end: s.end || '10:30',
+          start: st,
+          end: en,
           subject: s.subject || 'Study',
           type: s.type || 'Study',
           done: false
@@ -7810,29 +7894,66 @@ ${buildFullAppContext()}
         if (activeDayObj) {
           activeDayObj.tasks = activeDayObj.tasks || [];
           activeDayObj.tasks.push({
-            id: 'gem_tt_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-            text: (s.subject || 'Study') + ' (' + (s.start || '09:00') + '–' + (s.end || '10:30') + ')',
+            id: 'gem_tt_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 999),
+            text: (s.subject || 'Study') + ' (' + st + '–' + en + ')',
             subject: s.subject || 'General',
             kind: 'study',
             done: false
           });
+          var s24 = parseHHMM24(st, 9.0);
+          var e24 = parseHHMM24(en, Math.min(24, s24 + 1.5));
+          if (e24 <= s24) e24 = Math.min(24, s24 + 0.5);
+          var minsDur = Math.max(15, Math.round((e24 - s24) * 60));
+          var timeLbl = (typeof formatHour24ToArabic === 'function')
+            ? (formatHour24ToArabic(s24) + ' – ' + formatHour24ToArabic(e24))
+            : (st + ' – ' + en);
+          upsertDayBlockInSchedule(activeDayObj, {
+            id: 'gem_blk_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 999),
+            time: timeLbl,
+            duration: minsDur + ' دقيقة',
+            start24: s24,
+            end24: e24,
+            kind: 'study',
+            subjects: [s.subject || 'Study'],
+            text: (s.subject || 'Study') + (s.type ? ' • ' + s.type : '')
+          });
         }
       });
       saveTT(ttList);
-      changes.push('Updated Timetable & Next Up (' + patch.addTimetableSlots.length + ' slot)');
+      changes.push('Updated Timetable, Today Schedule & Next Up (' + patch.addTimetableSlots.length + ' slot)');
     }
 
-    if (Array.isArray(patch.addTasks) && typeof state !== 'undefined' && Array.isArray(state.days)) {
-      var targetDay = state.days.find(function(d) { return d.id === (patch.dayId || state.activeDayId); }) || state.days[0];
+    if (Array.isArray(patch.addTasks) && typeof state !== 'undefined') {
+      var targetDay = allDaysList.find(function(d) { return d.id === (patch.dayId || state.activeDayId); }) || allDaysList[0];
       if (targetDay) {
-        patch.addTasks.forEach(function(t) {
+        patch.addTasks.forEach(function(t, idx) {
+          var tText = typeof t === 'string' ? t : (t.text || t.title || 'مهمة جديدة');
+          var tSubj = (typeof t === 'object' && t.subject) ? t.subject : 'General';
           targetDay.tasks = targetDay.tasks || [];
           targetDay.tasks.push({
-            id: 'gem_' + Date.now() + '_' + Math.floor(Math.random() * 999),
-            text: typeof t === 'string' ? t : (t.text || t.title || 'مهمة جديدة'),
-            subject: (typeof t === 'object' && t.subject) ? t.subject : 'General',
+            id: 'gem_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 999),
+            text: tText,
+            subject: tSubj,
             kind: 'study',
             done: false
+          });
+          var rangeM = String(tText).match(/(\d{1,2}:\d{2})\s*[–\-]\s*(\d{1,2}:\d{2})/);
+          var s24 = (typeof t === 'object' && t.start) ? parseHHMM24(t.start, 20.0) : (rangeM ? parseHHMM24(rangeM[1], 20.0) : Math.min(23, new Date().getHours() + 0.5));
+          var e24 = (typeof t === 'object' && t.end) ? parseHHMM24(t.end, Math.min(24, s24 + 1.0)) : (rangeM ? parseHHMM24(rangeM[2], Math.min(24, s24 + 1.0)) : Math.min(24, s24 + 1.0));
+          if (e24 <= s24) e24 = Math.min(24, s24 + 0.5);
+          var minsDur = Math.max(15, Math.round((e24 - s24) * 60));
+          var timeLbl = (typeof formatHour24ToArabic === 'function')
+            ? (formatHour24ToArabic(s24) + ' – ' + formatHour24ToArabic(e24))
+            : 'وقت إضافي';
+          upsertDayBlockInSchedule(targetDay, {
+            id: 'gem_task_blk_' + Date.now() + '_' + idx + '_' + Math.floor(Math.random() * 999),
+            time: timeLbl,
+            duration: minsDur + ' دقيقة',
+            start24: s24,
+            end24: e24,
+            kind: 'study',
+            subjects: [tSubj],
+            text: tText
           });
         });
         changes.push('إضافة ' + patch.addTasks.length + ' مهمة لليوم');
@@ -7948,61 +8069,6 @@ ${buildFullAppContext()}
     });
   }
 
-  var chatUrlInp = document.getElementById('gem-chat-url-input');
-  var saveChatUrlBtn = document.getElementById('btn-gem-save-chat-url');
-  try {
-    var savedUrl = localStorage.getItem('gemini_chat_url') || '';
-    if (chatUrlInp && savedUrl) {
-      chatUrlInp.value = savedUrl;
-      var lnk = document.getElementById('gem-android-launch-link');
-      if (lnk) lnk.href = savedUrl;
-    }
-  } catch (e) {}
-  if (saveChatUrlBtn && chatUrlInp) {
-    saveChatUrlBtn.addEventListener('click', function() {
-      var u = (chatUrlInp.value || '').trim();
-      try {
-        if (u) localStorage.setItem('gemini_chat_url', u);
-        else localStorage.removeItem('gemini_chat_url');
-      } catch (e) {}
-      var lnk = document.getElementById('gem-android-launch-link');
-      if (lnk) lnk.href = u || 'https://gemini.google.com/app';
-      showGemStatus(u ? '💬 Chat URL saved! Open Gemini App will open this conversation.' : 'Reset to default Gemini App.', false);
-    });
-  }
-
-  var btnAndroid = document.getElementById('btn-gem-open-android');
-  if (btnAndroid) {
-    btnAndroid.addEventListener('click', function() {
-      var req = (document.getElementById('gem-edit-request').value || '').trim();
-      if (!req) { showGemStatus('اكتب طلب التعديل الأول!', true); return; }
-      var activeId = (typeof state !== 'undefined' && state.activeDayId) ? state.activeDayId : 'day1';
-      var promptText =
-        'عدّل تطبيق Study الخاص بي بناءً على الطلب ده:\n' +
-        '"' + req + '"\n\n' +
-        'Current Next Up & Timetable: activeDay=' + activeId + ', tasks=' + JSON.stringify(((typeof state!=='undefined'&&state.days)?(state.days.find(function(d){return d.id===activeId;})||{}).tasks||[]:[]).map(function(t){return {text:t.text,done:!!t.done};}).slice(0,8)) + ', weeklySlots=' + JSON.stringify(ttList.slice(0,10)) + ', goodtime=' + JSON.stringify(gtCfg) + '\n' +
-        'رد عليّ بـ JSON فقط داخل ```json ... ``` بالصيغة دي:\n' +
-        '{\n' +
-        '  "theme": "light" | "dark",\n' +
-        '  "goodtime": { "work": 25, "short": 5, "long": 15 },\n' +
-        '  "addTasks": ["اسم المهمة"],\n' +
-        '  "addTimetableSlots": [{ "day": 6, "start": "09:00", "end": "10:30", "subject": "Pharmacology", "type": "Study" }],\n' +
-        '  "addExams": [{ "name": "Pharmacology", "examDate": "2026-12-22" }]\n' +
-        '}';
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(promptText).catch(function() {});
-      }
-      showGemStatus('📋 تم نسخ الطلب! جاري فتح Gemini — لو مفتحش تلقائياً اضغط الرابط اللي تحت الزرار.', false);
-      var linkEl = document.getElementById('gem-android-launch-link');
-      if (linkEl) {
-        linkEl.click();
-      } else {
-        window.open('https://gemini.google.com/app', '_blank');
-      }
-    });
-  }
-
   function extractJsonFromText(raw) {
     if (!raw) return null;
     var m = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
@@ -8083,40 +8149,6 @@ ${buildFullAppContext()}
       applyGeminiPatchObject(patch);
     });
   }
-
-  var btnApi = document.getElementById('btn-gem-run-api');
-  if (btnApi) {
-    btnApi.addEventListener('click', async function() {
-      var req = (document.getElementById('gem-edit-request').value || '').trim();
-      if (!req) { showGemStatus('اكتب طلب التعديل الأول!', true); return; }
-      var key = '';
-      try {
-        key = (document.getElementById('gem-inline-api-key')?.value || localStorage.getItem('gemini_master_api_key') || '').trim();
-      } catch (e) {}
-      if (!key) {
-        showGemStatus('الصق Gemini API Key في الخانة فوق الأول، أو استخدم زر الأوفلاين / تطبيق Gemini.', true);
-        return;
-      }
-      showGemStatus('⏳ جاري التنفيذ عبر Gemini...', false);
-      try {
-        var res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: 'Return ONLY a JSON object with optional keys theme ("light"|"dark"), goodtime ({work,short,long}), addTasks ([string]), addTimetableSlots ([{day,start,end,subject,type}]), addExams ([{name,examDate}]). Request: ' + req }] }]
-          })
-        });
-        var data = await res.json();
-        var outTxt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '';
-        var patch = extractJsonFromText(outTxt);
-        if (patch) applyGeminiPatchObject(patch);
-        else showGemStatus('Gemini مرجعش JSON مفهوم — جرب مرة تانية.', true);
-      } catch (err) {
-        showGemStatus('خطأ اتصال: ' + err.message, true);
-      }
-    });
-  }
-
 
   // ---- E. Creative Timetable Sub-Tabs & Icon-Only Display Tool ----
   var activeTTSubtab = 'weekly';
