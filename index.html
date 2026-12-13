@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#F5F0E8" />
+  <meta name="theme-color" content="#141210" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060911'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E🔥%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060911'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E🔥%3C/text%3E%3C/svg%3E" />
@@ -532,7 +532,7 @@
           <span>⚡</span><span>Next Up</span>
         </button>
         <button type="button" data-app-tab="exam-planner" class="app-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 transition flex items-center gap-1.5">
-          <span>📅</span><span>Timetable</span>
+          <span>📊</span><span>Stats</span>
         </button>
         <button type="button" data-app-tab="subjects" class="app-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 transition flex items-center gap-1.5">
           <span>📚</span><span>Subjects</span>
@@ -550,9 +550,9 @@
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
     <div data-app-section="today" class="app-section space-y-4">
     <!-- Rotating Motivation Quote at Top of Next Up -->
-    <section id="sd-top-quote-banner" class="sd-card rounded-2xl border px-4 py-2.5 shadow-sm flex items-center gap-2.5">
-      <span class="w-2 h-2 rounded-full bg-[#C2410C] shrink-0"></span>
-      <p id="sd-top-quote-text" class="text-xs sm:text-sm font-bold leading-snug line-clamp-2 opacity-90" dir="ltr">"Nothing in life is to be feared, it is only to be understood." — Marie Curie</p>
+    <section id="sd-top-quote-banner" dir="ltr" class="sd-card rounded-2xl border px-4 py-2.5 shadow-sm flex items-center gap-2.5 text-left">
+      <span class="w-2 h-2 rounded-full bg-[#C2410C] dark:bg-[#EA580C] shrink-0"></span>
+      <p id="sd-top-quote-text" class="text-xs sm:text-sm font-bold leading-snug opacity-90 text-left flex-1" dir="ltr">"Nothing in life is to be feared, it is only to be understood." — Marie Curie</p>
     </section>
 
     <!-- StudyDesk "Next Up" Decision-Free Card + Streak/XP + Smart Roulette -->
@@ -1256,7 +1256,7 @@
     <!-- Creative StudyDesk Timetable Sub-Nav + Icon-Only Display Tool -->
     <div class="sd-card rounded-2xl border p-2 flex flex-wrap items-center justify-between gap-2 shadow-sm">
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" data-tt-subtab="weekly" class="tt-subtab-btn px-3.5 py-2 rounded-xl text-xs font-black bg-[#C2410C] text-white transition shrink-0">📅 الجدول الأسبوعي</button>
+        <button type="button" data-tt-subtab="weekly" class="tt-subtab-btn px-3.5 py-2 rounded-xl text-xs font-black bg-[#C2410C] text-white transition shrink-0">🔥 الإحصائيات والـ Streak</button>
         <button type="button" data-tt-subtab="exams" class="tt-subtab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-[#DFD5C5] dark:border-[#332D26] transition shrink-0">🎯 الامتحانات والأولويات</button>
         <button type="button" data-tt-subtab="pdf" class="tt-subtab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold border border-[#DFD5C5] dark:border-[#332D26] transition shrink-0">📄 محلل PDF</button>
       </div>
@@ -1266,67 +1266,113 @@
     </div>
 
     <div data-tt-pane="weekly">
-    <!-- StudyDesk (F-Droid) Weekly Timetable & Options -->
-    <section id="studydesk-timetable-section" class="sd-card rounded-3xl border p-4 sm:p-6 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#C2410C]/12 text-[#C2410C] dark:text-[#EA580C]">StudyDesk • Timetable</span>
-          <h2 class="sd-serif text-xl font-extrabold mt-1">📅 الجدول الأسبوعي (StudyDesk)</h2>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="btn-sd-view-day" class="px-3 py-1.5 rounded-xl bg-[#C2410C] text-white text-xs font-black">عرض اليوم</button>
-          <button type="button" id="btn-sd-view-week" class="px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-xs font-extrabold">عرض الأسبوع كامل</button>
-          <button type="button" id="btn-sd-tt-options" class="px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-xs font-extrabold hover:opacity-80">⚙️ خيارات</button>
-          <button type="button" onclick="switchAppSection('roadmap')" class="px-3 py-1.5 rounded-xl bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80] text-xs font-extrabold">🗺️ 14 يوم</button>
-        </div>
-      </div>
+    <!-- Streak (F-Droid) Statistics & Subject Analysis (Organized into Sections) -->
+    <div id="streak-stats-section" class="space-y-4">
 
-      <div id="sd-tt-options-drawer" class="hidden p-3.5 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/70 dark:bg-[#27231F] space-y-3 text-xs">
-        <div class="font-black">⚙️ خيارات StudyDesk Timetable</div>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <label class="block">
-            <span class="text-[10px] opacity-75">بداية الأسبوع</span>
-            <select id="sd-opt-weekstart" class="w-full mt-0.5 px-2 py-1.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] font-bold">
-              <option value="6">السبت</option>
-              <option value="0">الأحد</option>
-              <option value="1">الإثنين</option>
-            </select>
-          </label>
-          <label class="block">
-            <span class="text-[10px] opacity-75">مدة الحصة الافتراضية</span>
-            <select id="sd-opt-slotmins" class="w-full mt-0.5 px-2 py-1.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] font-bold">
-              <option value="45">45 دقيقة</option>
-              <option value="50">50 دقيقة</option>
-              <option value="60" selected>60 دقيقة</option>
-              <option value="90">90 دقيقة</option>
-            </select>
-          </label>
-          <label class="flex items-center gap-1.5 pt-4 cursor-pointer"><input id="sd-opt-autosort" type="checkbox" checked class="accent-[#C2410C]" /><span>ترتيب تلقائي بالوقت</span></label>
-          <label class="flex items-center gap-1.5 pt-4 cursor-pointer"><input id="sd-opt-showroom" type="checkbox" checked class="accent-[#C2410C]" /><span>إظهار القاعة/النوع</span></label>
+      <!-- Section 1: Header, Subject Filter Pills & Year Switcher -->
+      <section class="sd-card rounded-3xl border p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#C2410C]/12 text-[#C2410C] dark:text-[#EA580C]">Streak • Statistics</span>
+            <h2 class="sd-serif text-xl font-extrabold mt-1">📊 الإحصائيات والتحليل اليومي</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-streak-year-prev" aria-label="Previous Year" class="w-8 h-8 rounded-full border border-[#DFD5C5] dark:border-[#332D26] flex items-center justify-center text-xs font-black hover:bg-[#C2410C]/10 transition">‹</button>
+            <span id="streak-year-label" class="sd-mono text-sm font-black px-2">2026</span>
+            <button type="button" id="btn-streak-year-next" aria-label="Next Year" class="w-8 h-8 rounded-full border border-[#DFD5C5] dark:border-[#332D26] flex items-center justify-center text-xs font-black hover:bg-[#C2410C]/10 transition">›</button>
+          </div>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" id="btn-sd-tt-saveopts" class="px-3 py-1.5 rounded-xl bg-[#C2410C] text-white font-black">حفظ الخيارات</button>
-          <button type="button" id="btn-sd-tt-export" class="px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] font-bold">📤 نسخ الجدول JSON</button>
+
+        <!-- Subject Filter Chips (All | Study | Subjects...) -->
+        <div id="streak-filter-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <!-- Section 2: Interactive Activity Heatmap + Selected Day Details -->
+      <section class="sd-card rounded-3xl border p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black">🗓️ خريطة الإنجاز اليومي (اضغط على أي يوم)</h3>
+            <p class="text-[11px] opacity-70">كل مربع يمثل يوم — اضغط على اليوم لعرض تفاصيل المهام والتركيز</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10px] font-bold opacity-75 shrink-0 px-1">
+            <span>أقل</span>
+            <span class="w-3 h-3 rounded-[3px] bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26]"></span>
+            <span class="w-3 h-3 rounded-[3px] bg-[#C2410C]/30"></span>
+            <span class="w-3 h-3 rounded-[3px] bg-[#C2410C]/55"></span>
+            <span class="w-3 h-3 rounded-[3px] bg-[#C2410C]/80"></span>
+            <span class="w-3 h-3 rounded-[3px] bg-[#C2410C]"></span>
+            <span>أكثر</span>
+          </div>
         </div>
-      </div>
 
-      <div id="sd-tt-day-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+        <!-- Heatmap Grid -->
+        <div id="streak-heatmap-scroll" class="overflow-x-auto pb-2" dir="ltr">
+          <div id="streak-heatmap-grid" class="inline-block min-w-full"></div>
+        </div>
 
-      <div id="sd-tt-add-form" class="grid grid-cols-2 sm:grid-cols-6 gap-2 p-3 rounded-2xl bg-[#EFE8DC]/60 dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] text-xs">
-        <input id="sd-slot-subject" type="text" placeholder="المادة (مثلاً Pharmacology)" class="col-span-2 sm:col-span-2 px-3 py-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] font-bold" />
-        <select id="sd-slot-type" class="px-2.5 py-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] font-bold">
-          <option value="Lecture">📖 محاضرة</option>
-          <option value="Lab">🧪 عملي / سكشن</option>
-          <option value="Study">🎯 مذاكرة</option>
-          <option value="Review">🔁 مراجعة</option>
-        </select>
-        <input id="sd-slot-start" type="time" value="09:00" class="px-2.5 py-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] sd-mono font-bold" />
-        <input id="sd-slot-end" type="time" value="10:30" class="px-2.5 py-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] sd-mono font-bold" />
-        <button type="button" id="btn-sd-add-slot" class="px-3 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white font-black">+ إضافة</button>
-      </div>
+        <!-- Selected Day Inspector Card -->
+        <div id="streak-day-detail" class="p-3.5 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/55 dark:bg-[#27231F]/80 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" id="btn-streak-day-prev" class="w-7 h-7 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-xs font-black hover:bg-[#C2410C]/10">‹</button>
+              <div id="streak-selected-day-title" class="text-xs sm:text-sm font-black">اليوم</div>
+              <button type="button" id="btn-streak-day-next" class="w-7 h-7 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-xs font-black hover:bg-[#C2410C]/10">›</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="streak-selected-day-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#C2410C]/15 text-[#C2410C] dark:text-[#EA580C]">0 / 0 مهام</span>
+              <button type="button" id="btn-streak-day-today" class="px-2.5 py-1 rounded-lg bg-[#C2410C] text-white text-[10px] font-black">اليوم</button>
+            </div>
+          </div>
+          <div id="streak-selected-day-list" class="space-y-1.5 text-xs"></div>
+        </div>
+      </section>
 
-      <div id="sd-tt-slots-list" class="space-y-2"></div>
-    </section>
+      <!-- Section 3: 4 Core Streak KPI Cards (2x2 Grid like Streak F-Droid) -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="sd-card rounded-3xl border p-4 shadow-sm space-y-2">
+          <div class="w-9 h-9 rounded-full bg-[#6D28D9]/15 text-[#8B5CF6] flex items-center justify-center font-black text-base">#</div>
+          <div id="streak-kpi-completions" class="sd-mono text-2xl sm:text-3xl font-black">0</div>
+          <div class="text-xs font-bold opacity-75">Completions • المهام المنجزة</div>
+        </div>
+        <div class="sd-card rounded-3xl border p-4 shadow-sm space-y-2">
+          <div class="w-9 h-9 rounded-full bg-[#2F6F4E]/15 text-[#4ADE80] flex items-center justify-center font-black text-base">🏆</div>
+          <div id="streak-kpi-best" class="sd-mono text-2xl sm:text-3xl font-black">0</div>
+          <div class="text-xs font-bold opacity-75">Best streak • أطول سلسلة</div>
+        </div>
+        <div class="sd-card rounded-3xl border p-4 shadow-sm space-y-2">
+          <div class="w-9 h-9 rounded-full bg-[#D97706]/15 text-[#FBBF24] flex items-center justify-center font-black text-base">🔥</div>
+          <div id="streak-kpi-current" class="sd-mono text-2xl sm:text-3xl font-black">0</div>
+          <div class="text-xs font-bold opacity-75">Current streak • السلسلة الحالية</div>
+        </div>
+        <div class="sd-card rounded-3xl border p-4 shadow-sm space-y-2">
+          <div class="w-9 h-9 rounded-full bg-[#2563EB]/15 text-[#60A5FA] flex items-center justify-center font-black text-base">%</div>
+          <div id="streak-kpi-rate" class="sd-mono text-2xl sm:text-3xl font-black">0%</div>
+          <div class="text-xs font-bold opacity-75">Completion rate • نسبة الإنجاز</div>
+        </div>
+      </section>
+
+      <!-- Section 4: Subjects Analysis & Times Completed -->
+      <section class="sd-card rounded-3xl border p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-black">📚 تحليل المواد (Times Completed)</h3>
+            <p class="text-[11px] opacity-70">اضغط على أي مادة لفلترة الخريطة والإحصائيات عليها</p>
+          </div>
+          <span id="streak-subjects-summary" class="text-[11px] font-extrabold opacity-75"></span>
+        </div>
+        <div id="streak-subjects-analysis" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- Section 5: Weekly Rhythm & Focus Consistency -->
+      <section class="sd-card rounded-3xl border p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-black">⚡ ملخص الالتزام الأسبوعي والتركيز</h3>
+          <span id="streak-focus-total-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80]">0 د تركيز</span>
+        </div>
+        <div id="streak-weekly-bars" class="grid grid-cols-7 gap-1.5 items-end pt-2"></div>
+      </section>
+
+    </div>
 
     <!-- NEW: Exam Schedule Upload, Priority Matrix & Schedule Auto-Rebuilder -->
     </div>
@@ -2077,8 +2123,8 @@
         <span>Next Up</span>
       </button>
       <button type="button" data-mobile-nav="exam-planner" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[11px] gap-0.5">
-        <i data-lucide="calendar-days" class="w-4 h-4"></i>
-        <span>Timetable</span>
+        <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+        <span>Stats</span>
       </button>
       <button type="button" data-mobile-nav="subjects" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 font-bold text-[11px] gap-0.5">
         <i data-lucide="layers" class="w-4 h-4"></i>
@@ -2100,7 +2146,7 @@
     </div>
 
     <div class="text-center my-auto">
-      <div id="ypt-fs-task" class="hidden"></div>
+      <div id="ypt-fs-task" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#27231F] border border-[#332D26] text-xs sm:text-sm font-extrabold text-[#F5EFE6] mb-4 max-w-[90vw] truncate">📚 General Study</div>
       <div id="ypt-fs-time" class="sd-mono text-7xl sm:text-9xl font-black tracking-tight text-[#EA580C]">25:00</div>
       <div id="ypt-fs-phase" class="hidden"></div>
     </div>
@@ -2859,6 +2905,7 @@
 
       saveState();
       renderAll();
+      if (window.renderStreakStats) window.renderStreakStats();
       const updatedAll = getAllDays();
       const last = updatedAll[updatedAll.length - 1];
       showToast(`تم توليد ${numDays} أيام جديدة بجدول صيدلة واقعي لحد ${last.dateNum} ${last.month}!`);
@@ -3589,7 +3636,7 @@
 
                 <div class="flex flex-wrap items-center gap-2 mt-2.5">
                   ${b.kind === 'study' ? `
-                    <button data-action="start-pomo" data-text="${b.text.replace(/"/g, '&quot;')}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#C2410C]/15 hover:bg-[#C2410C]/25 text-[#C2410C] transition">
+                    <button data-action="start-pomo" data-mins="60" data-subject="${((b.subjects && b.subjects[0]) || '').replace(/"/g, '&quot;')}" data-text="${b.text.replace(/"/g, '&quot;')}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#C2410C]/15 hover:bg-[#C2410C]/25 text-[#C2410C] transition">
                       <i data-lucide="play" class="w-3 h-3"></i>
                       ابدأ YPT (60 د)
                     </button>
@@ -3992,8 +4039,14 @@
         }
 
         if (action === 'start-pomo') {
-          const mins = actionEl.dataset.mins ? parseInt(actionEl.dataset.mins, 10) : null;
-          startTaskInPomo(actionEl.dataset.text, mins);
+          const mins = actionEl.dataset.mins ? parseInt(actionEl.dataset.mins, 10) : 60;
+          const subj = actionEl.dataset.subject || '';
+          const txt = actionEl.dataset.text || '';
+          if (typeof window.startGoodtimeFocus === 'function') {
+            window.startGoodtimeFocus(mins, subj, txt);
+          } else {
+            startTaskInPomo(txt, mins);
+          }
           return;
         }
 
@@ -6670,8 +6723,10 @@ ${buildFullAppContext()}
   'use strict';
 
   try {
-    if (!localStorage.getItem('theme')) {
+    if (localStorage.getItem('theme') === 'light') {
       document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
     }
   } catch (e) {}
 
@@ -7052,7 +7107,22 @@ ${buildFullAppContext()}
       '"Let me tell you the secret that has led me to my goal: my strength lies solely in my tenacity." — Louis Pasteur',
       '"Science and everyday life cannot and should not be separated." — Rosalind Franklin',
       '"Learning never exhausts the mind." — Leonardo da Vinci',
-      '"Simplicity is the ultimate sophistication." — Leonardo da Vinci'
+      '"Simplicity is the ultimate sophistication." — Leonardo da Vinci',
+      '"One sometimes finds what one is not looking for." — Alexander Fleming',
+      '"The knowledge of anything, since all things have causes, is not acquired or complete unless it is known by its causes." — Ibn Sina (Avicenna)',
+      '"Wherever the art of medicine is loved, there is also a love of humanity." — Hippocrates',
+      '"Somewhere, something incredible is waiting to be known." — Carl Sagan',
+      '"Intelligence is the ability to adapt to change." — Stephen Hawking',
+      '"However difficult life may seem, there is always something you can do and succeed at." — Stephen Hawking',
+      '"You cannot teach a man anything; you can only help him find it within himself." — Galileo Galilei',
+      '"The best way to have a good idea is to have a lot of ideas." — Linus Pauling',
+      '"Hope lies in dreams, in imagination, and in the courage of those who dare to make dreams into reality." — Jonas Salk',
+      '"The dose makes the poison." — Paracelsus',
+      '"We can only see a short distance ahead, but we can see plenty there that needs to be done." — Alan Turing',
+      '"When you change the way you look at things, the things you look at change." — Max Planck',
+      '"Imagination is the Discovering Faculty, pre-eminently." — Ada Lovelace',
+      '"A man who dares to waste one hour of time has not discovered the value of life." — Charles Darwin',
+      '"The important thing is not to stop questioning." — Albert Einstein'
     ];
     var qEl = document.getElementById('sd-top-quote-text');
     if (qEl) {
@@ -7444,12 +7514,18 @@ ${buildFullAppContext()}
 
   function saveGTDaily() {
     try {
+      var todayIso = getTodayIsoLocal();
       localStorage.setItem(GT_DAILY_KEY, JSON.stringify({
-        date: getTodayIsoLocal(),
+        date: todayIso,
         todayFocusMins: gtState.todayFocusMins,
         completedSessions: gtState.completedSessions,
         breakBudgetMins: gtState.breakBudgetMins
       }));
+      var histRaw = localStorage.getItem('studydesk_daily_focus_log_v1');
+      var hist = histRaw ? JSON.parse(histRaw) : {};
+      hist[todayIso] = { focusMins: gtState.todayFocusMins || 0, sessions: gtState.completedSessions || 0 };
+      localStorage.setItem('studydesk_daily_focus_log_v1', JSON.stringify(hist));
+      if (window.renderStreakStats) window.renderStreakStats();
     } catch (e) {}
   }
 
@@ -7520,6 +7596,14 @@ ${buildFullAppContext()}
     var timeStr = gtState.phase === 'flow' ? formatMMSS(gtState.flowElapsed) : formatMMSS(gtState.secondsLeft);
     disp.textContent = timeStr;
     if (fsDisp) fsDisp.textContent = timeStr;
+    var fsTaskEl = document.getElementById('ypt-fs-task');
+    if (fsTaskEl) {
+      var lblSel = document.getElementById('gt-label-select');
+      var subjLabel = (lblSel && lblSel.value) ? lblSel.value : 'General Study';
+      var extraTask = window.gtActiveTaskText ? (' • ' + window.gtActiveTaskText) : '';
+      fsTaskEl.textContent = '📚 ' + subjLabel + extraTask;
+      fsTaskEl.classList.remove('hidden');
+    }
 
     var ratio = 0;
     if (gtState.phase === 'flow') {
@@ -7714,6 +7798,51 @@ ${buildFullAppContext()}
   document.querySelectorAll('.gt-phase-btn').forEach(function(b) {
     b.addEventListener('click', function() { setGoodtimePhase(b.dataset.gtPhase); });
   });
+
+  window.startGoodtimeFocus = function(mins, subjectName, taskText) {
+    var focusMins = (mins && !isNaN(mins) && mins > 0) ? mins : 60;
+    if (gtState.timerId) {
+      clearInterval(gtState.timerId);
+      gtState.timerId = null;
+      gtState.running = false;
+    }
+    gtCfg.work = focusMins;
+    gtState.phase = 'work';
+    gtState.totalSeconds = focusMins * 60;
+    gtState.secondsLeft = focusMins * 60;
+    window.gtActiveTaskText = taskText || '';
+
+    var sel = document.getElementById('gt-label-select');
+    if (sel && subjectName) {
+      var found = Array.from(sel.options).some(function(o) {
+        if (o.value.toLowerCase() === subjectName.toLowerCase() || subjectName.toLowerCase().indexOf(o.value.toLowerCase()) !== -1) {
+          sel.value = o.value;
+          return true;
+        }
+        return false;
+      });
+      if (!found) {
+        var opt = document.createElement('option');
+        opt.value = subjectName;
+        opt.textContent = subjectName;
+        sel.appendChild(opt);
+        sel.value = subjectName;
+      }
+    }
+    renderGoodtimeUI();
+    toggleGoodtimeTimer();
+    var panel = document.getElementById('goodtime-pomo-panel');
+    if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (typeof showToast === 'function') showToast('تم ضبط البومودورو على ' + focusMins + ' دقيقة (' + (subjectName || 'Focus') + ') ⏱️');
+  };
+
+  var gtLblSel = document.getElementById('gt-label-select');
+  if (gtLblSel) {
+    gtLblSel.addEventListener('change', function() {
+      window.gtActiveTaskText = '';
+      renderGoodtimeUI();
+    });
+  }
 
   var nextUpBtn = document.getElementById('btn-sd-start-nextup');
   if (nextUpBtn) {
@@ -8225,6 +8354,436 @@ ${buildFullAppContext()}
   updateGemKeyBadge();
   var skb = document.getElementById('btn-gem-save-key');
   if (skb) skb.addEventListener('click', function() { setTimeout(updateGemKeyBadge, 50); });
+
+
+  // ---- F. Streak (F-Droid) Statistics, Interactive Heatmap & Subject Analysis ----
+  (function initStreakStatsEngine() {
+    var streakYear = new Date().getFullYear();
+    if (streakYear < 2026) streakYear = 2026;
+    var streakFilter = 'all'; // 'all', 'study', or exact subject name
+    var selectedDayIso = getTodayIsoLocal();
+
+    function getFocusHistory() {
+      try {
+        var raw = localStorage.getItem('studydesk_daily_focus_log_v1');
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) { return {}; }
+    }
+
+    function getAllKnownSubjects() {
+      var set = {};
+      var days = (typeof getAllDays === 'function') ? getAllDays() : (typeof state !== 'undefined' && state.days ? state.days : []);
+      days.forEach(function(d) {
+        var blocks = (typeof getDayBlocks === 'function') ? getDayBlocks(d) : (d.blocks || []);
+        blocks.forEach(function(b) {
+          (b.subjects || []).forEach(function(s) {
+            if (s && s.trim()) set[s.trim()] = true;
+          });
+        });
+      });
+      if (typeof state !== 'undefined' && Array.isArray(state.examSchedule)) {
+        state.examSchedule.forEach(function(ex) {
+          if (ex && ex.subject && ex.subject.trim()) set[ex.subject.trim()] = true;
+        });
+      }
+      if (typeof state !== 'undefined' && Array.isArray(state.subjects)) {
+        state.subjects.forEach(function(sub) {
+          var nm = typeof sub === 'string' ? sub : (sub && (sub.name || sub.title));
+          if (nm && nm.trim()) set[nm.trim()] = true;
+        });
+      }
+      return Object.keys(set);
+    }
+
+    function matchFilter(block, filterVal) {
+      if (filterVal === 'all') return true;
+      if (filterVal === 'study') return block.kind === 'study';
+      var subs = (block.subjects || []).map(function(x) { return String(x).toLowerCase(); });
+      var fLow = String(filterVal).toLowerCase();
+      return subs.some(function(s) { return s.indexOf(fLow) !== -1 || fLow.indexOf(s) !== -1; }) ||
+             (String(block.text || '').toLowerCase().indexOf(fLow) !== -1);
+    }
+
+    function buildDayMap(filterVal) {
+      var map = {}; // isoDate -> { planned: [], done: [], focusMins: 0, sessions: 0 }
+      var days = (typeof getAllDays === 'function') ? getAllDays() : (typeof state !== 'undefined' && state.days ? state.days : []);
+      var completedMap = (typeof state !== 'undefined' && state.completedBlocks) ? state.completedBlocks : {};
+      var focusHist = getFocusHistory();
+
+      days.forEach(function(d) {
+        var iso = d.isoDate;
+        if (!iso) return;
+        if (!map[iso]) map[iso] = { iso: iso, dayObj: d, planned: [], done: [], focusMins: 0, sessions: 0 };
+        var blocks = (typeof getDayBlocks === 'function') ? getDayBlocks(d) : (d.blocks || []);
+        blocks.forEach(function(b) {
+          if (!matchFilter(b, filterVal)) return;
+          // Exclude rest/break from completion denominators unless filter is 'all' and it was checked
+          var isWorkOrStudy = (b.kind === 'study' || b.kind === 'uni' || b.kind === 'work');
+          if (filterVal === 'all' && !isWorkOrStudy && !completedMap[b.id]) return;
+          map[iso].planned.push(b);
+          if (completedMap[b.id]) map[iso].done.push(b);
+        });
+      });
+
+      Object.keys(focusHist).forEach(function(iso) {
+        if (!map[iso]) map[iso] = { iso: iso, dayObj: null, planned: [], done: [], focusMins: 0, sessions: 0 };
+        map[iso].focusMins = focusHist[iso].focusMins || 0;
+        map[iso].sessions = focusHist[iso].sessions || 0;
+      });
+
+      // Include live today Goodtime stats
+      var todayIso = getTodayIsoLocal();
+      if (!map[todayIso]) map[todayIso] = { iso: todayIso, dayObj: null, planned: [], done: [], focusMins: 0, sessions: 0 };
+      if (typeof gtState !== 'undefined') {
+        map[todayIso].focusMins = Math.max(map[todayIso].focusMins, gtState.todayFocusMins || 0);
+        map[todayIso].sessions = Math.max(map[todayIso].sessions, gtState.completedSessions || 0);
+      }
+      return map;
+    }
+
+    function computeStreaks(dayMap, year) {
+      var completions = 0;
+      var totalPlanned = 0;
+      var activeDates = [];
+      Object.keys(dayMap).forEach(function(iso) {
+        if (year && iso.indexOf(String(year) + '-') !== 0) return;
+        var entry = dayMap[iso];
+        completions += entry.done.length;
+        totalPlanned += entry.planned.length;
+        if (entry.done.length > 0 || (streakFilter === 'all' && entry.sessions > 0)) {
+          activeDates.push(iso);
+        }
+      });
+      activeDates.sort();
+
+      var bestStreak = 0;
+      var run = 0;
+      var prevDate = null;
+      activeDates.forEach(function(iso) {
+        var cur = new Date(iso + 'T12:00:00');
+        if (prevDate) {
+          var diffDays = Math.round((cur - prevDate) / 86400000);
+          run = (diffDays === 1) ? (run + 1) : 1;
+        } else {
+          run = 1;
+        }
+        if (run > bestStreak) bestStreak = run;
+        prevDate = cur;
+      });
+
+      // Current streak up to today or yesterday
+      var todayIso = getTodayIsoLocal();
+      var currentStreak = 0;
+      var checkDate = new Date(todayIso + 'T12:00:00');
+      var activeSet = {};
+      activeDates.forEach(function(x) { activeSet[x] = true; });
+      if (!activeSet[todayIso]) {
+        checkDate.setDate(checkDate.getDate() - 1);
+      }
+      while (true) {
+        var cIso = checkDate.getFullYear() + '-' + String(checkDate.getMonth() + 1).padStart(2, '0') + '-' + String(checkDate.getDate()).padStart(2, '0');
+        if (activeSet[cIso]) {
+          currentStreak++;
+          checkDate.setDate(checkDate.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+
+      var rate = totalPlanned > 0 ? Math.round((completions / totalPlanned) * 100) : 0;
+      return { completions: completions, bestStreak: bestStreak, currentStreak: currentStreak, rate: rate };
+    }
+
+    function renderFilterPills() {
+      var el = document.getElementById('streak-filter-pills');
+      if (!el) return;
+      var subjects = getAllKnownSubjects();
+      var pills = [{ id: 'all', label: 'All' }, { id: 'study', label: 'Study' }].concat(
+        subjects.map(function(s) { return { id: s, label: s }; })
+      );
+      el.innerHTML = pills.map(function(p) {
+        var active = streakFilter === p.id;
+        return '<button type="button" data-streak-filter="' + String(p.id).replace(/"/g, '&quot;') + '" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ' +
+          (active ? 'bg-[#6D28D9] text-white shadow-sm' : 'border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/60 dark:bg-[#27231F] opacity-85 hover:opacity-100') + '">' +
+          String(p.label).replace(/</g, '&lt;') + '</button>';
+      }).join('');
+    }
+
+    function renderHeatmap(dayMap) {
+      var gridEl = document.getElementById('streak-heatmap-grid');
+      var yearLbl = document.getElementById('streak-year-label');
+      if (!gridEl) return;
+      if (yearLbl) yearLbl.textContent = String(streakYear);
+
+      // Full 12 months (Jan..Dec) for every year
+      var startMonth = 0;
+      var endMonth = 11;
+      var startDate = new Date(streakYear, startMonth, 1);
+      // Align to Sunday
+      var startDow = startDate.getDay();
+      startDate.setDate(startDate.getDate() - startDow);
+      var endDate = new Date(streakYear, endMonth + 1, 0);
+
+      var weeks = [];
+      var cur = new Date(startDate);
+      while (cur <= endDate) {
+        var col = [];
+        for (var r = 0; r < 7; r++) {
+          var iso = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+          col.push({ iso: iso, month: cur.getMonth(), inRange: cur.getFullYear() === streakYear && cur.getMonth() >= startMonth && cur.getMonth() <= endMonth });
+          cur.setDate(cur.getDate() + 1);
+        }
+        weeks.push(col);
+      }
+
+      var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      var monthHeader = '<div class="flex gap-[4px] mb-1.5 text-[10px] font-bold opacity-70">';
+      var lastM = -1;
+      weeks.forEach(function(col) {
+        var firstIn = col.find(function(c) { return c.inRange; });
+        var m = firstIn ? firstIn.month : -1;
+        var lbl = (m !== -1 && m !== lastM) ? MONTHS_EN[m] : '';
+        if (m !== -1) lastM = m;
+        monthHeader += '<div class="w-[14px] shrink-0 text-left">' + lbl + '</div>';
+      });
+      monthHeader += '</div>';
+
+      var rowsHtml = '<div class="flex gap-[4px]">';
+      var todayIso = getTodayIsoLocal();
+      weeks.forEach(function(col) {
+        rowsHtml += '<div class="flex flex-col gap-[4px]">';
+        col.forEach(function(cell) {
+          if (!cell.inRange) {
+            rowsHtml += '<div class="w-[14px] h-[14px] rounded-[3px] opacity-0"></div>';
+            return;
+          }
+          var entry = dayMap[cell.iso];
+          var cnt = entry ? (entry.done.length + (streakFilter === 'all' ? entry.sessions : 0)) : 0;
+          var bgCls = 'bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5]/70 dark:border-[#332D26]';
+          if (cnt === 1) bgCls = 'bg-[#C2410C]/35 border border-[#C2410C]/40';
+          else if (cnt === 2) bgCls = 'bg-[#C2410C]/60 border border-[#C2410C]/65';
+          else if (cnt === 3) bgCls = 'bg-[#C2410C]/85 border border-[#C2410C]/90';
+          else if (cnt >= 4) bgCls = 'bg-[#C2410C] border border-[#EA580C]';
+
+          var ringCls = '';
+          if (cell.iso === selectedDayIso) ringCls = ' ring-2 ring-[#6D28D9] dark:ring-[#A78BFA] scale-110 z-10';
+          else if (cell.iso === todayIso) ringCls = ' ring-1 ring-[#2F6F4E] dark:ring-[#4ADE80]';
+
+          rowsHtml += '<button type="button" data-streak-day="' + cell.iso + '" title="' + cell.iso + ' (' + cnt + ')" class="w-[14px] h-[14px] rounded-[3px] transition cursor-pointer ' + bgCls + ringCls + '"></button>';
+        });
+        rowsHtml += '</div>';
+      });
+      rowsHtml += '</div>';
+
+      gridEl.innerHTML = '<div class="px-1.5">' + monthHeader + rowsHtml + '</div>';
+      var scroller = document.getElementById('streak-heatmap-scroll');
+      if (scroller) {
+        setTimeout(function() {
+          if (streakYear === 2026) scroller.scrollLeft = scroller.scrollWidth;
+          else scroller.scrollLeft = 0;
+        }, 20);
+      }
+    }
+
+    function renderSelectedDayDetail(dayMap) {
+      var titleEl = document.getElementById('streak-selected-day-title');
+      var badgeEl = document.getElementById('streak-selected-day-badge');
+      var listEl = document.getElementById('streak-selected-day-list');
+      if (!titleEl || !listEl) return;
+
+      var dObj = new Date(selectedDayIso + 'T12:00:00');
+      var dayNamesAr = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      var monthsAr = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      var label = dayNamesAr[dObj.getDay()] + ' ' + dObj.getDate() + ' ' + monthsAr[dObj.getMonth()] + ' ' + dObj.getFullYear();
+      if (selectedDayIso === getTodayIsoLocal()) label += ' (اليوم)';
+      titleEl.textContent = label;
+
+      var entry = dayMap[selectedDayIso] || { planned: [], done: [], focusMins: 0, sessions: 0 };
+      if (badgeEl) {
+        badgeEl.textContent = entry.done.length + ' / ' + entry.planned.length + ' مهام • ' + (entry.focusMins || 0) + ' د تركيز';
+      }
+
+      if (!entry.planned.length) {
+        listEl.innerHTML = '<div class="text-center py-3 opacity-65">مفيش مهام مسجلة في اليوم ده' + (entry.focusMins ? ' • سجل تركيز: ' + entry.focusMins + ' دقيقة' : '') + '</div>';
+        return;
+      }
+
+      var completedMap = (typeof state !== 'undefined' && state.completedBlocks) ? state.completedBlocks : {};
+      listEl.innerHTML = entry.planned.map(function(b) {
+        var isDone = !!completedMap[b.id];
+        var sub = (b.subjects && b.subjects[0]) ? b.subjects[0] : (b.kind || 'Study');
+        var color = getSubjColor(sub);
+        return '<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white/75 dark:bg-[#141210]/70" style="border-inline-start: 4px solid ' + color + ';">' +
+          '<div class="min-w-0">' +
+            '<div class="font-extrabold truncate ' + (isDone ? 'line-through opacity-55' : '') + '">' + String(b.text || '').replace(/</g, '&lt;') + '</div>' +
+            '<div class="text-[10px] opacity-70">' + (b.time || '') + (sub ? ' • ' + sub : '') + '</div>' +
+          '</div>' +
+          '<button type="button" data-streak-toggle-block="' + b.id + '" class="shrink-0 w-6 h-6 rounded-md border-2 flex items-center justify-center text-xs font-black transition ' +
+            (isDone ? 'bg-[#2F6F4E] border-[#2F6F4E] text-white' : 'border-[#6B6257]/60 dark:border-[#A89F91]/60') + '">' + (isDone ? '✓' : '') + '</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function renderSubjectsAnalysis() {
+      var el = document.getElementById('streak-subjects-analysis');
+      var sumEl = document.getElementById('streak-subjects-summary');
+      if (!el) return;
+
+      var subjects = getAllKnownSubjects();
+      var days = (typeof getAllDays === 'function') ? getAllDays() : (typeof state !== 'undefined' && state.days ? state.days : []);
+      var completedMap = (typeof state !== 'undefined' && state.completedBlocks) ? state.completedBlocks : {};
+
+      var rows = subjects.map(function(subj) {
+        var total = 0, done = 0;
+        days.forEach(function(d) {
+          var blocks = (typeof getDayBlocks === 'function') ? getDayBlocks(d) : (d.blocks || []);
+          blocks.forEach(function(b) {
+            if (matchFilter(b, subj)) {
+              total++;
+              if (completedMap[b.id]) done++;
+            }
+          });
+        });
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        return { name: subj, total: total, done: done, pct: pct, color: getSubjColor(subj) };
+      }).sort(function(a, b) { return b.done - a.done || b.total - a.total; });
+
+      if (sumEl) sumEl.textContent = rows.length + ' مواد';
+
+      if (!rows.length) {
+        el.innerHTML = '<div class="col-span-full text-center py-4 text-xs opacity-65">أضف مواد من تبويب Subjects عشان يظهر تحليلها هنا.</div>';
+        return;
+      }
+
+      el.innerHTML = rows.map(function(r) {
+        var isActive = streakFilter === r.name;
+        return '<button type="button" data-streak-filter="' + String(r.name).replace(/"/g, '&quot;') + '" class="text-right p-3.5 rounded-2xl border transition space-y-2 ' +
+          (isActive ? 'border-[#6D28D9] bg-[#6D28D9]/10' : 'border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/45 dark:bg-[#27231F]/65 hover:border-[#C2410C]/60') + '">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:' + r.color + ';"></span>' +
+              '<span class="text-xs font-black truncate">' + String(r.name).replace(/</g, '&lt;') + '</span>' +
+            '</div>' +
+            '<span class="sd-mono text-[11px] font-black" style="color:' + r.color + ';">' + r.pct + '%</span>' +
+          '</div>' +
+          '<div class="w-full h-1.5 rounded-full bg-[#DFD5C5] dark:bg-[#332D26] overflow-hidden">' +
+            '<div class="h-full rounded-full transition-all" style="width:' + r.pct + '%; background:' + r.color + ';"></div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between text-[10px] font-bold opacity-75">' +
+            '<span>Times completed: ' + r.done + '</span>' +
+            '<span>' + r.done + ' / ' + r.total + ' بلوك</span>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function renderWeeklyRhythm(dayMap) {
+      var barsEl = document.getElementById('streak-weekly-bars');
+      var badgeEl = document.getElementById('streak-focus-total-badge');
+      if (!barsEl) return;
+
+      var dowTotals = [0, 0, 0, 0, 0, 0, 0];
+      var totalFocus = 0;
+      Object.keys(dayMap).forEach(function(iso) {
+        var entry = dayMap[iso];
+        totalFocus += (entry.focusMins || 0);
+        var d = new Date(iso + 'T12:00:00');
+        dowTotals[d.getDay()] += entry.done.length;
+      });
+      if (badgeEl) badgeEl.textContent = totalFocus + ' د تركيز مسجل';
+
+      var maxVal = Math.max.apply(null, dowTotals.concat([1]));
+      var order = [
+        { id: 6, lbl: 'سبت' },
+        { id: 0, lbl: 'أحد' },
+        { id: 1, lbl: 'إثنين' },
+        { id: 2, lbl: 'ثلاثاء' },
+        { id: 3, lbl: 'أربعاء' },
+        { id: 4, lbl: 'خميس' },
+        { id: 5, lbl: 'جمعة' }
+      ];
+
+      barsEl.innerHTML = order.map(function(o) {
+        var v = dowTotals[o.id];
+        var hPct = Math.max(12, Math.round((v / maxVal) * 100));
+        return '<div class="flex flex-col items-center gap-1">' +
+          '<span class="sd-mono text-[10px] font-bold opacity-75">' + v + '</span>' +
+          '<div class="w-full h-16 rounded-xl bg-[#EFE8DC]/60 dark:bg-[#27231F] flex items-end p-1">' +
+            '<div class="w-full rounded-lg transition-all ' + (v > 0 ? 'bg-[#C2410C]' : 'bg-[#DFD5C5] dark:bg-[#332D26]') + '" style="height:' + hPct + '%;"></div>' +
+          '</div>' +
+          '<span class="text-[10px] font-extrabold opacity-80">' + o.lbl + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
+    window.renderStreakStats = function() {
+      renderFilterPills();
+      var dayMap = buildDayMap(streakFilter);
+      var kpis = computeStreaks(dayMap, streakYear);
+
+      var elComp = document.getElementById('streak-kpi-completions');
+      var elBest = document.getElementById('streak-kpi-best');
+      var elCur = document.getElementById('streak-kpi-current');
+      var elRate = document.getElementById('streak-kpi-rate');
+      if (elComp) elComp.textContent = String(kpis.completions);
+      if (elBest) elBest.textContent = String(kpis.bestStreak);
+      if (elCur) elCur.textContent = String(kpis.currentStreak);
+      if (elRate) elRate.textContent = String(kpis.rate) + '%';
+
+      renderHeatmap(dayMap);
+      renderSelectedDayDetail(dayMap);
+      renderSubjectsAnalysis();
+      renderWeeklyRhythm(dayMap);
+    };
+
+    document.addEventListener('click', function(e) {
+      var fBtn = e.target.closest('[data-streak-filter]');
+      if (fBtn) {
+        streakFilter = fBtn.dataset.streakFilter || 'all';
+        window.renderStreakStats();
+        return;
+      }
+      var dBtn = e.target.closest('[data-streak-day]');
+      if (dBtn) {
+        selectedDayIso = dBtn.dataset.streakDay;
+        window.renderStreakStats();
+        return;
+      }
+      var tBtn = e.target.closest('[data-streak-toggle-block]');
+      if (tBtn) {
+        var bid = tBtn.dataset.streakToggleBlock;
+        if (typeof toggleBlockComplete === 'function') {
+          toggleBlockComplete(bid);
+        } else if (typeof state !== 'undefined' && state.completedBlocks) {
+          state.completedBlocks[bid] = !state.completedBlocks[bid];
+          if (typeof saveState === 'function') saveState();
+          if (typeof renderAll === 'function') renderAll();
+        }
+        setTimeout(window.renderStreakStats, 30);
+        return;
+      }
+    });
+
+    var yPrev = document.getElementById('btn-streak-year-prev');
+    var yNext = document.getElementById('btn-streak-year-next');
+    if (yPrev) yPrev.addEventListener('click', function() { streakYear--; window.renderStreakStats(); });
+    if (yNext) yNext.addEventListener('click', function() { streakYear++; window.renderStreakStats(); });
+
+    var dPrev = document.getElementById('btn-streak-day-prev');
+    var dNext = document.getElementById('btn-streak-day-next');
+    var dToday = document.getElementById('btn-streak-day-today');
+    function shiftSelectedDay(delta) {
+      var dt = new Date(selectedDayIso + 'T12:00:00');
+      dt.setDate(dt.getDate() + delta);
+      selectedDayIso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+      window.renderStreakStats();
+    }
+    if (dPrev) dPrev.addEventListener('click', function() { shiftSelectedDay(-1); });
+    if (dNext) dNext.addEventListener('click', function() { shiftSelectedDay(1); });
+    if (dToday) dToday.addEventListener('click', function() { selectedDayIso = getTodayIsoLocal(); window.renderStreakStats(); });
+
+    setTimeout(window.renderStreakStats, 120);
+  })();
 
   setTimeout(function() {
     renderTimetable();
