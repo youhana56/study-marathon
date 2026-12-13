@@ -1,4 +1,4 @@
-const CACHE_NAME = 'studydesk-goodtime-v20261213-16';
+const CACHE_NAME = 'studydesk-goodtime-v20261213-18';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

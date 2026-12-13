@@ -608,22 +608,27 @@
       </details>
     </section>
 
-    <!-- Daily Coach Check-In & Accountability Card -->
-    <section id="sd-coach-checkin-card" class="sd-card rounded-3xl border p-3.5 sm:p-4 shadow-sm space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="text-base">🎯</span>
-          <div>
-            <div class="text-xs font-black">متابعة الكوتش اليومية — عملت إيه النهاردة؟</div>
-            <div id="sd-coach-msg" class="text-[11px] opacity-75">بداية جديدة من النهاردة (13 ديسمبر) • مفيش أيام فايتة!</div>
+    <!-- Daily Coach Check-In & Accountability Card (Compact with Display Tool) -->
+    <section id="sd-coach-checkin-card" class="sd-card rounded-3xl border px-4 py-2.5 sm:p-4 shadow-sm space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base shrink-0">🎯</span>
+          <div class="min-w-0">
+            <div class="text-xs font-black truncate">متابعة الكوتش اليومية — عملت إيه النهاردة؟</div>
+            <div id="sd-coach-msg" class="hidden text-[11px] opacity-75">بداية جديدة من النهاردة (13 ديسمبر) • مفيش أيام فايتة!</div>
           </div>
         </div>
-        <button type="button" id="btn-sd-copy-checkin" class="px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-black hover:border-[#C2410C] transition">📋 انسخ تقرير اليوم لـ Gemini</button>
+        <button type="button" id="btn-toggle-coach-display" title="Display Tool" aria-label="Display Tool" class="p-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/70 dark:bg-[#27231F] text-[#C2410C] dark:text-[#EA580C] hover:opacity-80 transition flex items-center justify-center shrink-0">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
       </div>
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" data-coach-mood="done" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80] text-[11px] font-black hover:opacity-85">✅ قفلت تارجت اليوم</button>
-        <button type="button" data-coach-mood="half" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#C2410C]/12 text-[#C2410C] dark:text-[#EA580C] text-[11px] font-black hover:opacity-85">⚡ عملت نصه (عاش!)</button>
-        <button type="button" data-coach-mood="tired" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-black hover:border-[#C2410C]">😮‍💨 يوم شغل تقيل (25د بس)</button>
+      <div id="sd-coach-body" class="hidden space-y-2.5 pt-1">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-coach-mood="done" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80] text-[11px] font-black hover:opacity-85">✅ قفلت تارجت اليوم</button>
+          <button type="button" data-coach-mood="half" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#C2410C]/12 text-[#C2410C] dark:text-[#EA580C] text-[11px] font-black hover:opacity-85">⚡ عملت نصه (عاش!)</button>
+          <button type="button" data-coach-mood="tired" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-black hover:border-[#C2410C]">😮‍💨 يوم شغل تقيل (25د بس)</button>
+        </div>
+        <button type="button" id="btn-sd-copy-checkin" class="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-black hover:border-[#C2410C] transition">📋 انسخ تقرير اليوم لـ Gemini</button>
       </div>
     </section>
 
@@ -644,38 +649,49 @@
 
       <!-- Active Day Schedule (7-8 cols) -->
       <div class="lg:col-span-7 xl:col-span-8 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 sm:p-6 shadow-sm relative overflow-hidden">
-        <!-- Day Header -->
-        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
-          <div class="space-y-1.5">
+        <!-- Day Header (Schedule-First Clean Layout) -->
+        <div class="pb-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="active-day-title" class="sd-serif text-2xl sm:text-3xl font-black tracking-tight">الأحد 13 ديسمبر</h2>
+                <span id="active-live-badge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">اليوم</span>
+              </div>
+              <p id="active-day-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate">تركيز 100% على عملي Microbiology</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-prev-day" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="اليوم السابق">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button id="btn-next-day" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="اليوم التالي">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="btn-toggle-day-meta" title="Display Tool" aria-label="Display Tool" class="p-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/70 dark:bg-[#27231F] text-[#C2410C] dark:text-[#EA580C] hover:opacity-80 transition flex items-center justify-center">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="day-meta-controls-drawer" class="hidden space-y-2.5 pt-1">
             <div class="flex flex-wrap items-center gap-2">
               <span id="active-week-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">الأسبوع الأول</span>
               <span id="active-type-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">Off 1</span>
-              <span id="active-live-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 animate-pulse">اليوم الحالي</span>
               <span id="active-shifted-badge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25">مواعيد معدلة حسب الصحيان</span>
             </div>
-            <h2 id="active-day-title" class="text-xl sm:text-2xl font-black tracking-tight">الجمعة 4 ديسمبر</h2>
-            <p id="active-day-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">إنهاء العملي بالكامل + قفل محاضرات (10 و 9)</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-prev-day" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="اليوم السابق">
-              <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
-            <button id="btn-next-day" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="اليوم التالي">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i>
-            </button>
-            <button id="btn-toggle-day-off" title="لو خدت إجازة في اليوم ده، حوّله لنظام يوم Off أوتوماتيك" class="px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20">
-              <i data-lucide="palmtree" class="w-3.5 h-3.5"></i>
-              <span id="text-day-off-btn">حول لإجازة (Off)</span>
-            </button>
-            <button id="btn-rollover-day" title="مقفول عشان متستسلمش وتأجل! افتحه للضرورة القصوى فقط" class="px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 border">
-              <i data-lucide="lock" class="w-3.5 h-3.5" id="icon-rollover-lock"></i>
-              <span id="text-rollover-btn">ترحيل المتبقي (مقفول)</span>
-            </button>
-            <button id="btn-toggle-day-complete" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-md">
-              <span id="btn-day-x-icon" class="inline-flex items-center"><i data-lucide="award" class="w-4 h-4"></i></span>
-              <span id="btn-day-x-text">إتمام اليوم</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-toggle-day-off" title="لو خدت إجازة في اليوم ده، حوّله لنظام يوم Off أوتوماتيك" class="px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20">
+                <i data-lucide="palmtree" class="w-3.5 h-3.5"></i>
+                <span id="text-day-off-btn">حول لإجازة (Off)</span>
+              </button>
+              <button id="btn-rollover-day" title="مقفول عشان متستسلمش وتأجل! افتحه للضرورة القصوى فقط" class="px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 border">
+                <i data-lucide="lock" class="w-3.5 h-3.5" id="icon-rollover-lock"></i>
+                <span id="text-rollover-btn">ترحيل المتبقي (مقفول)</span>
+              </button>
+              <button id="btn-toggle-day-complete" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-md">
+                <span id="btn-day-x-icon" class="inline-flex items-center"><i data-lucide="award" class="w-4 h-4"></i></span>
+                <span id="btn-day-x-text">إتمام اليوم</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1033,15 +1049,27 @@
             </button>
           </div>
 
-          <!-- Offline Web Audio Ambient Sound Mixer -->
-          <div class="mt-3 p-2 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/55 dark:bg-[#27231F]/70 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-            <div class="flex items-center gap-1">
-              <button type="button" data-sd-amb="off" class="sd-amb-btn px-2 py-1 rounded-lg font-black bg-[#C2410C] text-white">🔇 Off</button>
-              <button type="button" data-sd-amb="rain" class="sd-amb-btn px-2 py-1 rounded-lg font-bold border border-[#DFD5C5] dark:border-[#332D26]">🌧️ Rain</button>
-              <button type="button" data-sd-amb="brown" class="sd-amb-btn px-2 py-1 rounded-lg font-bold border border-[#DFD5C5] dark:border-[#332D26]">🌊 Deep</button>
-              <button type="button" data-sd-amb="cafe" class="sd-amb-btn px-2 py-1 rounded-lg font-bold border border-[#DFD5C5] dark:border-[#332D26]">☕ Cafe</button>
+          <!-- Offline Web Audio Ambient Sound Mixer + Winter Whale Cafe Slot -->
+          <div class="mt-3 p-2.5 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/55 dark:bg-[#27231F]/70 space-y-2 text-[11px]">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1">
+                <button type="button" data-sd-amb="off" class="sd-amb-btn px-2 py-1 rounded-lg font-black bg-[#C2410C] text-white">🔇 Off</button>
+                <button type="button" data-sd-amb="rain" class="sd-amb-btn px-2 py-1 rounded-lg font-bold border border-[#DFD5C5] dark:border-[#332D26]">🌧️ Rain</button>
+                <button type="button" data-sd-amb="brown" class="sd-amb-btn px-2 py-1 rounded-lg font-bold border border-[#DFD5C5] dark:border-[#332D26]">🌊 Deep</button>
+                <button type="button" data-sd-amb="cafe" class="sd-amb-btn px-2 py-1 rounded-lg font-bold border border-[#DFD5C5] dark:border-[#332D26]">☕ Cafe</button>
+              </div>
+              <input id="sd-amb-vol" type="range" min="0.05" max="0.8" step="0.05" value="0.35" class="w-16 accent-[#C2410C]" title="Ambient Volume" />
             </div>
-            <input id="sd-amb-vol" type="range" min="0.05" max="0.6" step="0.05" value="0.25" class="w-16 accent-[#C2410C]" title="Ambient Volume" />
+            <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[#DFD5C5]/60 dark:border-[#332D26]/80 text-[10px]">
+              <span id="sd-cafe-track-label" class="font-bold opacity-80 truncate">☕ Winter Whale • Coffee Shop Ambience</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <label class="cursor-pointer px-2 py-0.5 rounded-lg bg-[#C2410C]/15 text-[#C2410C] dark:text-[#EA580C] font-black hover:opacity-85">
+                  📂 اختر ملف صوت
+                  <input id="sd-cafe-file-input" type="file" accept="audio/*" class="hidden" />
+                </label>
+                <a href="https://www.youtube.com/watch?v=rttpd20Jo84" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] font-bold hover:border-[#C2410C]">▶ YouTube</a>
+              </div>
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2 mt-3 text-center">
@@ -2139,14 +2167,19 @@
 
   <!-- Goodtime Pure Icon-Only Distraction-Free Fullscreen (ZERO words) -->
   <div id="ypt-fullscreen-overlay" class="hidden fixed inset-0 z-50 bg-[#141210] text-[#F5EFE6] flex flex-col items-center justify-between p-6 select-none">
-    <div class="w-full max-w-2xl flex items-center justify-end">
-      <button type="button" id="btn-exit-ypt-fullscreen" aria-label="Exit" class="p-3 rounded-2xl bg-[#27231F] hover:opacity-80 text-[#F5EFE6] border border-[#332D26] transition">
-        <i data-lucide="minimize-2" class="w-5 h-5"></i>
-      </button>
+    <div class="w-full max-w-2xl flex items-center justify-between gap-2">
+      <div id="ypt-fs-task" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#27231F]/80 border border-[#332D26] text-[11px] font-bold text-[#F5EFE6]/80 max-w-[65vw] truncate">📚 General Study</div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btn-toggle-fs-subject" title="إظهار / إخفاء اسم المادة" aria-label="Toggle Subject Name" class="p-2.5 rounded-2xl bg-[#27231F] hover:opacity-80 text-[#F5EFE6]/80 border border-[#332D26] transition">
+          <i data-lucide="eye" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="btn-exit-ypt-fullscreen" aria-label="Exit" class="p-3 rounded-2xl bg-[#27231F] hover:opacity-80 text-[#F5EFE6] border border-[#332D26] transition">
+          <i data-lucide="minimize-2" class="w-5 h-5"></i>
+        </button>
+      </div>
     </div>
 
     <div class="text-center my-auto">
-      <div id="ypt-fs-task" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#27231F] border border-[#332D26] text-xs sm:text-sm font-extrabold text-[#F5EFE6] mb-4 max-w-[90vw] truncate">📚 General Study</div>
       <div id="ypt-fs-time" class="sd-mono text-7xl sm:text-9xl font-black tracking-tight text-[#EA580C]">25:00</div>
       <div id="ypt-fs-phase" class="hidden"></div>
     </div>
@@ -3601,52 +3634,53 @@
           `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${getSubjectBadgeClasses(s)}">${s}</span>`
         ).join('');
 
+        const accentBarColor = b.kind === 'study' ? '#C2410C' : b.kind === 'uni' ? '#6D28D9' : b.kind === 'work' ? '#D97706' : b.kind === 'break' ? '#0891B2' : '#2F6F4E';
         return `
-          <div ${isNextTarget ? 'data-sd-next-block="true"' : ''} class="group rounded-2xl border p-3.5 sm:p-4 transition-all ${
+          <div ${isNextTarget ? 'data-sd-next-block="true"' : ''} style="border-inline-start: 5px solid ${isDone ? '#2F6F4E' : accentBarColor};" class="group rounded-3xl border p-4 sm:p-5 shadow-sm transition-all ${
             isDone
-              ? 'bg-emerald-500/5 border-emerald-500/30 dark:bg-emerald-950/20 dark:border-emerald-800/50'
+              ? 'bg-emerald-500/8 border-emerald-500/30 dark:bg-emerald-950/25 dark:border-emerald-800/50'
               : isCurrentBlock
-                ? 'bg-[#C2410C]/5 border-[#C2410C]/50 ring-2 ring-[#C2410C]/20'
+                ? 'bg-[#C2410C]/10 border-[#C2410C]/60 ring-2 ring-[#C2410C]/25 shadow-md'
                 : b.kind === 'break'
                   ? 'bg-cyan-500/5 border-cyan-500/25 dark:bg-cyan-950/15'
-                  : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                  : 'bg-slate-50/85 dark:bg-[#1E1A16]/90 border-slate-200 dark:border-[#332D26] hover:border-[#C2410C]/50'
           }">
-            <div class="flex items-start gap-3">
-              <button data-action="toggle-block" data-id="${b.id}" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${
+            <div class="flex items-start gap-3.5">
+              <button data-action="toggle-block" data-id="${b.id}" class="mt-0.5 w-7 h-7 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${
                 isDone
-                  ? 'bg-emerald-500 border-emerald-500 text-white'
+                  ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
                   : 'border-slate-300 dark:border-slate-600 hover:border-[#C2410C]'
               }">
                 ${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
               </button>
 
-              <div class="flex-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span class="inline-flex items-center gap-1.5 text-xs font-extrabold num-font px-2.5 py-0.5 rounded-lg ${meta.color}">
-                    <i data-lucide="${meta.icon}" class="w-3.5 h-3.5"></i>
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black num-font px-3 py-1 rounded-xl ${meta.color}">
+                    <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
                     ${b.time}
                   </span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300">${b.duration}</span>
-                  ${b.rolledFrom ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-600 dark:text-amber-300">مرحّل من ${b.rolledFrom}</span>` : ''}
-                  ${isCurrentBlock ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#C2410C] text-white">شغال دلوقتي</span>' : ''}
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-slate-200/75 dark:bg-slate-700/75 text-slate-700 dark:text-slate-200">${b.duration}</span>
+                  ${b.rolledFrom ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-600 dark:text-amber-300">مرحّل من ${b.rolledFrom}</span>` : ''}
+                  ${isCurrentBlock ? '<span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-[#C2410C] text-white">🔥 شغال دلوقتي</span>' : ''}
                   ${subjectPills}
                 </div>
 
-                <p class="text-sm font-semibold leading-relaxed ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${b.text}</p>
+                <p class="text-base sm:text-lg font-extrabold leading-relaxed ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-900 dark:text-[#F5EFE6]'}">${b.text}</p>
 
-                <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
                   ${b.kind === 'study' ? `
-                    <button data-action="start-pomo" data-mins="60" data-subject="${((b.subjects && b.subjects[0]) || '').replace(/"/g, '&quot;')}" data-text="${b.text.replace(/"/g, '&quot;')}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#C2410C]/15 hover:bg-[#C2410C]/25 text-[#C2410C] transition">
-                      <i data-lucide="play" class="w-3 h-3"></i>
+                    <button data-action="start-pomo" data-mins="60" data-subject="${((b.subjects && b.subjects[0]) || '').replace(/"/g, '&quot;')}" data-text="${b.text.replace(/"/g, '&quot;')}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black bg-[#C2410C]/15 hover:bg-[#C2410C]/25 text-[#C2410C] dark:text-[#EA580C] transition">
+                      <i data-lucide="play" class="w-3.5 h-3.5"></i>
                       ابدأ YPT (60 د)
                     </button>
                   ` : ''}
-                  <button data-action="toggle-flag" data-id="${b.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                  <button data-action="toggle-flag" data-id="${b.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                     isFlagged
                       ? 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30'
-                      : 'bg-slate-200/60 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-amber-500'
+                      : 'bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-amber-500'
                   }">
-                    <i data-lucide="bookmark" class="w-3 h-3"></i>
+                    <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
                     ${isFlagged ? 'متعلمة للمراجعة' : 'علّم للمراجعة'}
                   </button>
                 </div>
@@ -7068,10 +7102,112 @@ ${buildFullAppContext()}
   document.querySelectorAll('.sd-amb-btn').forEach(function(b) {
     b.addEventListener('click', function() { startAmbient(b.dataset.sdAmb); });
   });
+  var customCafeAudio = null;
+  var customCafeUrl = null;
+  function openCafeAudioDB(cb) {
+    try {
+      var req = indexedDB.open('studydesk_cafe_audio_db', 1);
+      req.onupgradeneeded = function(e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains('tracks')) db.createObjectStore('tracks');
+      };
+      req.onsuccess = function(e) { cb(null, e.target.result); };
+      req.onerror = function(e) { cb(e); };
+    } catch (err) { cb(err); }
+  }
+  function loadSavedCafeTrack(cb) {
+    openCafeAudioDB(function(err, db) {
+      if (err || !db) return cb(null);
+      try {
+        var tx = db.transaction('tracks', 'readonly');
+        var getReq = tx.objectStore('tracks').get('winter_whale_cafe');
+        getReq.onsuccess = function() { cb(getReq.result || null); };
+        getReq.onerror = function() { cb(null); };
+      } catch (e) { cb(null); }
+    });
+  }
+  function saveCafeTrack(fileObj, cb) {
+    openCafeAudioDB(function(err, db) {
+      if (err || !db) return cb && cb(false);
+      try {
+        var tx = db.transaction('tracks', 'readwrite');
+        tx.objectStore('tracks').put({ name: fileObj.name, blob: fileObj }, 'winter_whale_cafe');
+        tx.oncomplete = function() { cb && cb(true); };
+      } catch (e) { cb && cb(false); }
+    });
+  }
+  function stopCustomCafeAudio() {
+    if (customCafeAudio) {
+      try { customCafeAudio.pause(); customCafeAudio.currentTime = 0; } catch (e) {}
+    }
+  }
+  var origStopAmbient = stopAmbient;
+  stopAmbient = function() {
+    stopCustomCafeAudio();
+    origStopAmbient();
+  };
+  var origStartAmbient = startAmbient;
+  startAmbient = function(mode) {
+    if (mode === 'cafe') {
+      loadSavedCafeTrack(function(rec) {
+        if (rec && rec.blob) {
+          stopAmbient();
+          if (customCafeUrl) URL.revokeObjectURL(customCafeUrl);
+          customCafeUrl = URL.createObjectURL(rec.blob);
+          customCafeAudio = new Audio(customCafeUrl);
+          customCafeAudio.loop = true;
+          var vEl = document.getElementById('sd-amb-vol');
+          customCafeAudio.volume = Math.min(1, parseFloat((vEl && vEl.value) || '0.35'));
+          customCafeAudio.play().catch(function() {});
+          ambMode = 'cafe';
+          document.querySelectorAll('.sd-amb-btn').forEach(function(b) {
+            var act = b.dataset.sdAmb === 'cafe';
+            b.className = 'sd-amb-btn px-2 py-1 rounded-lg ' + (act ? 'font-black bg-[#C2410C] text-white' : 'font-bold border border-[#DFD5C5] dark:border-[#332D26]');
+          });
+          var lbl = document.getElementById('sd-cafe-track-label');
+          if (lbl && rec.name) lbl.textContent = '☕ ' + rec.name;
+          return;
+        }
+        origStartAmbient('cafe');
+      });
+      return;
+    }
+    origStartAmbient(mode);
+  };
+  loadSavedCafeTrack(function(rec) {
+    var lbl = document.getElementById('sd-cafe-track-label');
+    if (lbl && rec && rec.name) lbl.textContent = '☕ ' + rec.name + ' (محفوظ أوفلاين)';
+  });
+  var cafeFileInp = document.getElementById('sd-cafe-file-input');
+  if (cafeFileInp) {
+    cafeFileInp.addEventListener('change', function() {
+      var f = cafeFileInp.files && cafeFileInp.files[0];
+      if (!f) return;
+      saveCafeTrack(f, function() {
+        startAmbient('cafe');
+        if (typeof showToast === 'function') showToast('تم حفظ صوت ' + f.name + ' أوفلاين ✅');
+      });
+    });
+  }
+
   var ambVol = document.getElementById('sd-amb-vol');
   if (ambVol) {
     ambVol.addEventListener('input', function() {
-      if (ambGain) ambGain.gain.value = Number(ambVol.value || 0.25);
+      var v = parseFloat(ambVol.value || '0.35');
+      if (ambGain && ambCtx) ambGain.gain.setValueAtTime(v, ambCtx.currentTime);
+      if (customCafeAudio) customCafeAudio.volume = Math.min(1, v);
+    });
+  }
+
+  var toggleFsSubjBtn = document.getElementById('btn-toggle-fs-subject');
+  if (toggleFsSubjBtn) {
+    toggleFsSubjBtn.addEventListener('click', function() {
+      var cur = true;
+      try { cur = localStorage.getItem('goodtime_show_fs_subject') !== '0'; } catch (e) {}
+      var next = !cur;
+      try { localStorage.setItem('goodtime_show_fs_subject', next ? '1' : '0'); } catch (e) {}
+      if (typeof renderGoodtimeUI === 'function') renderGoodtimeUI();
+      if (typeof showToast === 'function') showToast(next ? 'تم إظهار اسم المادة 👁️' : 'تم إخفاء اسم المادة 🙈');
     });
   }
 
@@ -7598,11 +7734,14 @@ ${buildFullAppContext()}
     if (fsDisp) fsDisp.textContent = timeStr;
     var fsTaskEl = document.getElementById('ypt-fs-task');
     if (fsTaskEl) {
+      var showSubj = true;
+      try { showSubj = localStorage.getItem('goodtime_show_fs_subject') !== '0'; } catch (e) {}
       var lblSel = document.getElementById('gt-label-select');
       var subjLabel = (lblSel && lblSel.value) ? lblSel.value : 'General Study';
       var extraTask = window.gtActiveTaskText ? (' • ' + window.gtActiveTaskText) : '';
       fsTaskEl.textContent = '📚 ' + subjLabel + extraTask;
-      fsTaskEl.classList.remove('hidden');
+      fsTaskEl.classList.toggle('opacity-0', !showSubj);
+      fsTaskEl.classList.toggle('pointer-events-none', !showSubj);
     }
 
     var ratio = 0;
@@ -8783,6 +8922,31 @@ ${buildFullAppContext()}
     if (dToday) dToday.addEventListener('click', function() { selectedDayIso = getTodayIsoLocal(); window.renderStreakStats(); });
 
     setTimeout(window.renderStreakStats, 120);
+  })();
+
+
+  // ---- G. Display Tools for Coach Check-in & Day Header Meta ----
+  (function initCompactDisplayTools() {
+    var coachBtn = document.getElementById('btn-toggle-coach-display');
+    var coachBody = document.getElementById('sd-coach-body');
+    var coachMsg = document.getElementById('sd-coach-msg');
+    if (coachBtn && coachBody) {
+      coachBtn.addEventListener('click', function() {
+        var isHidden = coachBody.classList.toggle('hidden');
+        if (coachMsg) coachMsg.classList.toggle('hidden', isHidden);
+        coachBtn.classList.toggle('bg-[#C2410C]', !isHidden);
+        coachBtn.classList.toggle('text-white', !isHidden);
+      });
+    }
+    var dayMetaBtn = document.getElementById('btn-toggle-day-meta');
+    var dayMetaDrawer = document.getElementById('day-meta-controls-drawer');
+    if (dayMetaBtn && dayMetaDrawer) {
+      dayMetaBtn.addEventListener('click', function() {
+        var isHidden = dayMetaDrawer.classList.toggle('hidden');
+        dayMetaBtn.classList.toggle('bg-[#C2410C]', !isHidden);
+        dayMetaBtn.classList.toggle('text-white', !isHidden);
+      });
+    }
   })();
 
   setTimeout(function() {
