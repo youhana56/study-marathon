@@ -1,13 +1,13 @@
 {
-  "name": "Study",
+  "name": "Study • StudyDesk & Goodtime",
   "short_name": "Study",
   "description": "Smart Pharmacy Study Planner, Exam Priority Engine & YPT Focus Timer",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#090b10",
-  "theme_color": "#FF6B00",
+  "background_color": "#F5F0E8",
+  "theme_color": "#F5F0E8",
   "icons": [
     {
       "src": "icon-192.png",
