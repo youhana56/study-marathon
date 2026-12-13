@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#141210" />
+  <meta name="theme-color" content="#FBF8F3" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060911'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E🔥%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060911'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E🔥%3C/text%3E%3C/svg%3E" />
@@ -563,6 +563,7 @@
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80]">StudyDesk • Next Up</span>
             <span id="sd-now-clock" class="sd-mono text-xs font-bold opacity-75"></span>
             <span id="sd-xp-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#C2410C]/12 text-[#C2410C] dark:text-[#EA580C]">⚡ 0 XP • 🔥 1d</span>
+            <button type="button" onclick="document.getElementById('ypt-study-room-card')?.scrollIntoView({behavior:'smooth',block:'center'})" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#6D28D9]/15 text-[#A78BFA] hover:opacity-80 transition">🔥 <span id="ypt-room-top-count">9</span> بتذاكر دلوقتي</button>
           </div>
           <h2 id="sd-nextup-title" class="sd-serif text-lg sm:text-xl font-extrabold leading-snug">جاري تحديد أهم خطوة دلوقتي...</h2>
           <p id="sd-nextup-sub" class="text-xs opacity-75">بيقرأ من جدولك الأسبوعي ومهام اليوم والامتحانات</p>
@@ -990,6 +991,7 @@
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" id="btn-gt-settings-toggle" class="p-1.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] hover:opacity-80 transition text-xs font-bold" title="Goodtime Settings">⚙️</button>
+              <button type="button" id="btn-ypt-fullroom-2" title="YPT Full Room" class="px-2 py-1 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-[10px] font-black hover:border-[#C2410C] transition">🖥️ Room</button>
               <button type="button" id="btn-ypt-fullscreen" class="p-1.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-[#C2410C] dark:text-[#EA580C] hover:opacity-80 transition" title="Distraction-Free Fullscreen">
                 <i data-lucide="maximize-2" class="w-4 h-4"></i>
               </button>
@@ -1128,6 +1130,51 @@
             <button id="btn-ypt-fullscreen-2"></button>
             <select id="select-nature-sound"><option value="water">Water</option></select>
             <button id="btn-pomo-ambient"><span id="text-ambient">Play</span></button>
+          </div>
+        </div>
+
+        <!-- Creative YPT Study Room (Yeolpumta Style) -->
+        <div id="ypt-study-room-card" class="mt-5 sd-card rounded-3xl border p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#C2410C]/15 text-[#C2410C] dark:text-[#EA580C]">YPT • Study Room</span>
+                <span id="ypt-room-online-badge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80]">🟢 9/12 بتذاكر</span>
+              </div>
+              <h3 class="sd-serif text-base sm:text-lg font-black mt-1">🔥 غرفة المذاكرة الجماعية</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-ypt-fullroom" class="px-2.5 py-1.5 rounded-xl bg-[#C2410C] text-white text-[10px] font-black hover:opacity-90 transition">🖥️ Full Room</button>
+              <button type="button" id="btn-ypt-room-view" class="px-2.5 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-[10px] font-black hover:border-[#C2410C] transition">🏆 الترتيب</button>
+              <button type="button" id="btn-toggle-ypt-room" title="Display Tool" aria-label="Display Tool" class="p-2 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/70 dark:bg-[#27231F] text-[#C2410C] dark:text-[#EA580C] hover:opacity-80 transition">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Youssef Fady Live Rank & Motivation Strip -->
+          <div id="ypt-room-rank-banner" class="p-3 rounded-2xl border border-[#C2410C]/30 bg-gradient-to-l from-[#C2410C]/12 via-transparent to-[#6D28D9]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="ypt-my-rank-pill" class="px-2.5 py-1 rounded-xl bg-[#C2410C] text-white sd-mono text-[11px] font-black shrink-0">#12</span>
+              <div class="min-w-0">
+                <div class="font-black truncate flex items-center gap-1.5"><span>Youhana</span><span class="px-1.5 py-0.5 rounded-full bg-[#C2410C]/20 text-[#C2410C] dark:text-[#EA580C] text-[9px] font-black">ME</span><span>•</span><span id="ypt-my-live-time" class="sd-mono text-[#C2410C] dark:text-[#EA580C]">00:00:00</span></div>
+                <div id="ypt-my-gap-msg" class="text-[10px] opacity-80 truncate">ابدأ جلسة تركيز عشان تنافس Nour وباقي الجروب!</div>
+              </div>
+            </div>
+            <button type="button" id="btn-ypt-join-focus" class="px-3 py-1.5 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-[11px] font-black shrink-0 transition">🔥 ادخل ذاكر</button>
+          </div>
+
+          <div id="ypt-room-body" class="space-y-3">
+            <!-- YPT Desk Grid (3 cols mobile, 3-4 cols desktop) -->
+            <div id="ypt-desk-grid" class="grid grid-cols-3 gap-2"></div>
+
+            <!-- Leaderboard View (toggled via 🏆 الترتيب) -->
+            <div id="ypt-leaderboard-list" class="hidden space-y-1.5"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#DFD5C5]/50 dark:border-[#332D26]/70 text-[10px] opacity-75">
+              <span>اضغط على أي مكتب لإرسال تشجيع 🔥 • تحفيز أوفلاين</span>
+              <a href="https://yeolpumta.com" target="_blank" rel="noopener noreferrer" class="font-black text-[#C2410C] dark:text-[#EA580C] hover:underline">افتح YPT ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2166,22 +2213,41 @@
   </nav>
 
   <!-- Goodtime Pure Icon-Only Distraction-Free Fullscreen (ZERO words) -->
-  <div id="ypt-fullscreen-overlay" class="hidden fixed inset-0 z-50 bg-[#141210] text-[#F5EFE6] flex flex-col items-center justify-between p-6 select-none">
+  <div id="ypt-fullscreen-overlay" class="hidden fixed inset-0 z-50 bg-black text-[#F5EFE6] flex flex-col items-center justify-between p-6 select-none">
     <div class="w-full max-w-2xl flex items-center justify-between gap-2">
-      <div id="ypt-fs-task" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#27231F]/80 border border-[#332D26] text-[11px] font-bold text-[#F5EFE6]/80 max-w-[65vw] truncate">📚 General Study</div>
+      <div id="ypt-fs-task" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#141414] border border-[#262626] text-[11px] font-bold text-[#F5EFE6]/85 max-w-[65vw] truncate">📚 General Study</div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btn-toggle-fs-subject" title="إظهار / إخفاء اسم المادة" aria-label="Toggle Subject Name" class="p-2.5 rounded-2xl bg-[#27231F] hover:opacity-80 text-[#F5EFE6]/80 border border-[#332D26] transition">
+        <button type="button" id="btn-toggle-fs-peers" title="Display Tool • إظهار/إخفاء المذاكرين" aria-label="Toggle Live Peers" class="p-2.5 rounded-2xl bg-[#EA580C] hover:opacity-85 text-white border border-[#EA580C] transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="btn-toggle-fs-subject" title="إظهار / إخفاء اسم المادة" aria-label="Toggle Subject Name" class="p-2.5 rounded-2xl bg-[#141414] hover:opacity-80 text-[#F5EFE6]/85 border border-[#262626] transition">
           <i data-lucide="eye" class="w-4 h-4"></i>
         </button>
-        <button type="button" id="btn-exit-ypt-fullscreen" aria-label="Exit" class="p-3 rounded-2xl bg-[#27231F] hover:opacity-80 text-[#F5EFE6] border border-[#332D26] transition">
+        <button type="button" id="btn-exit-ypt-fullscreen" aria-label="Exit" class="p-3 rounded-2xl bg-[#141414] hover:opacity-80 text-[#F5EFE6] border border-[#262626] transition">
           <i data-lucide="minimize-2" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <div class="text-center my-auto">
-      <div id="ypt-fs-time" class="sd-mono text-7xl sm:text-9xl font-black tracking-tight text-[#EA580C]">25:00</div>
-      <div id="ypt-fs-phase" class="hidden"></div>
+    <div class="text-center my-auto space-y-6 w-full max-w-2xl px-2">
+      <div>
+        <div id="ypt-fs-time" class="sd-mono text-7xl sm:text-9xl font-black tracking-tight text-[#EA580C]">25:00</div>
+        <div id="ypt-fs-phase" class="hidden"></div>
+      </div>
+
+      <!-- Creative Live Study Peers Strip inside Black Fullscreen Pomodoro -->
+      <div id="ypt-fs-peers-strip" class="mx-auto max-w-xl rounded-3xl bg-[#0A0A0A] border border-[#222222] p-3 space-y-2.5 transition-all">
+        <div class="flex items-center justify-between gap-2 text-[10px] font-black text-[#F5EFE6]/75 px-1">
+          <div class="flex items-center gap-2">
+            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#EA580C] animate-pulse"></span>شغالين معاك دلوقتي</span>
+            <button type="button" id="btn-fs-strip-display" title="Display Tool • إخفاء / إظهار المذاكرين" aria-label="Toggle Peers Strip" class="p-1.5 rounded-lg bg-[#1A1A1A] border border-[#2E2E2E] text-[#FB923C] hover:bg-[#EA580C] hover:text-white transition">
+              <i data-lucide="sliders-horizontal" class="w-3 h-3"></i>
+            </button>
+          </div>
+          <span id="ypt-fs-peers-rank" class="sd-mono text-[#FB923C]">#12</span>
+        </div>
+        <div id="ypt-fs-peers-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
     </div>
 
     <div class="flex items-center gap-4 pb-4">
@@ -2190,10 +2256,51 @@
         <svg id="fs-icon-pause" class="w-7 h-7 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
         <span id="text-ypt-fs-toggle" class="hidden"></span>
       </button>
-      <button type="button" id="btn-ypt-fs-reset" aria-label="Reset" class="w-14 h-14 rounded-full bg-[#27231F] hover:opacity-80 text-[#F5EFE6] border border-[#332D26] flex items-center justify-center transition">
+      <button type="button" id="btn-ypt-fs-reset" aria-label="Reset" class="w-14 h-14 rounded-full bg-[#141414] hover:opacity-80 text-[#F5EFE6] border border-[#262626] flex items-center justify-center transition">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       </button>
       <button type="button" id="btn-ypt-fs-ambient" class="hidden"></button>
+    </div>
+  </div>
+
+
+  <!-- YPT Full Room Overlay (Pomodoro + Live Study Room Desks Together) -->
+  <div id="ypt-fullroom-overlay" class="hidden fixed inset-0 z-50 bg-[#FBF8F3] dark:bg-[#141210] text-[#1C1917] dark:text-[#F5EFE6] flex flex-col overflow-y-auto p-4 sm:p-6 select-none">
+    <div class="w-full max-w-4xl mx-auto space-y-4">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="ypt-fr-subj" class="px-3 py-1 rounded-full bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-bold truncate">📚 Microbiology</span>
+          <span id="ypt-fr-online" class="px-2.5 py-1 rounded-full bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80] text-[11px] font-black shrink-0">🟢 10/12</span>
+          <span id="ypt-fr-rank" class="px-2.5 py-1 rounded-full bg-[#C2410C]/15 text-[#C2410C] dark:text-[#EA580C] sd-mono text-[11px] font-black shrink-0">#12</span>
+        </div>
+        <button type="button" id="btn-exit-ypt-fullroom" aria-label="Exit Full Room" class="p-2.5 rounded-2xl bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] hover:opacity-80 transition shrink-0">
+          <i data-lucide="minimize-2" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Integrated YPT Pomodoro Strip -->
+      <div class="sd-card rounded-3xl border p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div id="ypt-fr-phase" class="text-[11px] font-black text-[#C2410C] dark:text-[#EA580C]">تركيز (25 د)</div>
+          <div id="ypt-fr-time" class="sd-mono text-5xl sm:text-6xl font-black tracking-tight text-[#C2410C] dark:text-[#EA580C]">25:00</div>
+          <div id="ypt-fr-gap" class="text-[11px] opacity-75 font-bold">ابدأ المؤقت عشان مكتبك ينوّر مع الجروب!</div>
+        </div>
+        <div class="flex flex-col items-end gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-ypt-fr-toggle" class="px-5 py-3 rounded-2xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-sm font-black shadow-md transition">▶ ابدأ</button>
+            <button type="button" id="btn-ypt-fr-reset" class="p-3 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/70 dark:bg-[#27231F] text-sm font-black hover:opacity-80 transition" title="Reset">↺</button>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10px] font-black">
+            <button type="button" data-fr-mins="25" class="px-2.5 py-1 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] hover:border-[#C2410C]">25m</button>
+            <button type="button" data-fr-mins="50" class="px-2.5 py-1 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] hover:border-[#C2410C]">50m</button>
+            <button type="button" data-fr-mins="60" class="px-2.5 py-1 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] hover:border-[#C2410C]">60m</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Study Room Desk Grid (Live with You + Nour + Youssef Fady + Peers) -->
+      <div id="ypt-fr-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 pb-6"></div>
     </div>
   </div>
 
@@ -6757,10 +6864,10 @@ ${buildFullAppContext()}
   'use strict';
 
   try {
-    if (localStorage.getItem('theme') === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
+    if (localStorage.getItem('theme') === 'dark') {
       document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
     }
   } catch (e) {}
 
@@ -8947,6 +9054,335 @@ ${buildFullAppContext()}
         dayMetaBtn.classList.toggle('text-white', !isHidden);
       });
     }
+  })();
+
+
+  // ---- H. Creative YPT Study Room Engine (Youssef Fady, Nour & Real Egyptian Pharmacy Peers) ----
+  (function initYptStudyRoom() {
+    var peers = [
+      { id: 'p1', name: 'Omar Khaled', subj: 'Med Chem', status: 'study', baseSec: 6 * 3600 + 14 * 60 + 22 },
+      { id: 'p2', name: 'Nour', subj: 'Pharmacology', status: 'study', baseSec: 5 * 3600 + 48 * 60 + 10 },
+      { id: 'p3', name: 'Salma Ahmed', subj: 'Microbiology', status: 'study', baseSec: 5 * 3600 + 22 * 60 + 41 },
+      { id: 'p4', name: 'Ziad Hossam', subj: 'Phytochem', status: 'break', baseSec: 5 * 3600 + 10 * 60 + 0 },
+      { id: 'p5', name: 'Mariam Tarek', subj: 'Biochemistry', status: 'study', baseSec: 4 * 3600 + 55 * 60 + 19 },
+      { id: 'p6', name: 'Hana Mostafa', subj: 'Pharmaceutics', status: 'study', baseSec: 4 * 3600 + 18 * 60 + 44 },
+      { id: 'p7', name: 'Karim Adel', subj: 'Microbiology', status: 'study', baseSec: 3 * 3600 + 49 * 60 + 11 },
+      { id: 'p8', name: 'Farah Sherif', subj: 'Pharmacology', status: 'study', baseSec: 3 * 3600 + 12 * 60 + 50 },
+      { id: 'p9', name: 'Ali Mahmoud', subj: 'Biochemistry', status: 'break', baseSec: 2 * 3600 + 45 * 60 + 0 },
+      { id: 'p10', name: 'Nada Ashraf', subj: 'Chinese II', status: 'study', baseSec: 2 * 3600 + 18 * 60 + 30 },
+      { id: 'p11', name: 'Mostafa Samy', subj: 'Med Chem', status: 'rest', baseSec: 1 * 3600 + 35 * 60 + 0 },
+      { id: 'p12', name: 'Youssef Fady', subj: 'Med Chem', status: 'study', baseSec: 5 * 3600 + 36 * 60 + 15 }
+    ];
+
+    var startEpoch = Math.floor(Date.now() / 1000);
+    // Offset slightly by time of day so peers feel alive when opened at any hour
+    var nowD = new Date();
+    var dayMinuteBoost = Math.min(1800, Math.max(0, (nowD.getHours() * 60 + nowD.getMinutes()) % 45 * 17));
+    peers.forEach(function(p, idx) {
+      if (p.status === 'study') p.baseSec += (dayMinuteBoost + idx * 23) % 900;
+    });
+
+    var viewMode = 'grid'; // 'grid' | 'board'
+
+    function fmtHMS(sec) {
+      var s = Math.max(0, Math.floor(sec));
+      var h = Math.floor(s / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      var r = s % 60;
+      return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function getMyLiveSeconds() {
+      var mins = (typeof gtState !== 'undefined' && gtState.todayFocusMins) ? gtState.todayFocusMins : 0;
+      var activeSec = 0;
+      if (typeof gtState !== 'undefined' && gtState.running && (gtState.phase === 'work' || gtState.phase === 'flow')) {
+        if (gtState.phase === 'flow') activeSec = gtState.flowElapsed || 0;
+        else activeSec = Math.max(0, (gtState.totalSeconds || 0) - (gtState.secondsLeft || 0));
+      }
+      return (mins * 60) + activeSec;
+    }
+
+    function getMySubject() {
+      var sel = document.getElementById('gt-label-select');
+      return (sel && sel.value) ? sel.value : 'Microbiology';
+    }
+
+    function renderYptRoom() {
+      var gridEl = document.getElementById('ypt-desk-grid');
+      var boardEl = document.getElementById('ypt-leaderboard-list');
+      if (!gridEl || !boardEl) return;
+
+      var elapsedSinceOpen = Math.max(0, Math.floor(Date.now() / 1000) - startEpoch);
+      var myStudying = (typeof gtState !== 'undefined' && gtState.running && (gtState.phase === 'work' || gtState.phase === 'flow'));
+      var mySec = getMyLiveSeconds();
+
+      var allMembers = [{
+        id: 'me',
+        name: 'Youhana',
+        isMe: true,
+        subj: getMySubject(),
+        status: myStudying ? 'study' : 'break',
+        sec: mySec
+      }].concat(peers.map(function(p) {
+        return {
+          id: p.id,
+          name: p.name,
+          isMe: false,
+          subj: p.subj,
+          status: p.status,
+          sec: p.status === 'study' ? (p.baseSec + elapsedSinceOpen) : p.baseSec
+        };
+      }));
+
+      var sorted = allMembers.slice().sort(function(a, b) { return b.sec - a.sec; });
+      var myRank = sorted.findIndex(function(x) { return x.isMe; }) + 1;
+      var studyingCount = allMembers.filter(function(x) { return x.status === 'study'; }).length;
+
+      var topCnt = document.getElementById('ypt-room-top-count');
+      var onlBadge = document.getElementById('ypt-room-online-badge');
+      var rankPill = document.getElementById('ypt-my-rank-pill');
+      var myTimeEl = document.getElementById('ypt-my-live-time');
+      var gapEl = document.getElementById('ypt-my-gap-msg');
+
+      if (topCnt) topCnt.textContent = String(studyingCount);
+      if (onlBadge) onlBadge.textContent = '🟢 ' + studyingCount + '/' + allMembers.length + ' بتذاكر';
+      if (rankPill) rankPill.textContent = '#' + myRank;
+      if (myTimeEl) myTimeEl.textContent = fmtHMS(mySec);
+      if (gapEl) {
+        if (myRank === 1) {
+          gapEl.textContent = '👑 إنت الأول على الغرفة دلوقتي! عاش يا وحش!';
+        } else {
+          var above = sorted[myRank - 2];
+          var diffMin = Math.max(1, Math.ceil((above.sec - mySec) / 60));
+          gapEl.textContent = (myStudying ? '🔥 شغال دلوقتي • ' : '') + 'فاضلك ' + diffMin + ' د وتعدي ' + above.name;
+        }
+      }
+
+      if (viewMode === 'grid') {
+        gridEl.classList.remove('hidden');
+        boardEl.classList.add('hidden');
+        // Put Youssef Fady first, then sorted peers
+        var gridList = [allMembers[0]].concat(sorted.filter(function(x) { return !x.isMe; }));
+        gridEl.innerHTML = gridList.map(function(m) {
+          var isStudy = m.status === 'study';
+          var isBreak = m.status === 'break';
+          var cardCls = m.isMe
+            ? (isStudy
+                ? 'border-[#EA580C] bg-[#C2410C]/18 ring-2 ring-[#EA580C]/40'
+                : 'border-[#C2410C]/60 bg-[#C2410C]/10')
+            : (isStudy
+                ? 'border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/60 dark:bg-[#27231F]/90'
+                : 'border-[#DFD5C5]/60 dark:border-[#332D26]/60 bg-[#EFE8DC]/25 dark:bg-[#1E1A16]/55 opacity-75');
+          var lamp = isStudy
+            ? '<span class="inline-block w-2 h-2 rounded-full bg-[#EA580C] animate-pulse"></span>'
+            : isBreak
+              ? '<span class="text-[10px]">☕</span>'
+              : '<span class="text-[10px]">💤</span>';
+          var timeColor = isStudy ? 'text-[#C2410C] dark:text-[#EA580C]' : 'opacity-70';
+          return '<button type="button" data-ypt-cheer="' + String(m.name).replace(/"/g, '&quot;') + '" class="text-center p-2.5 rounded-2xl border transition hover:scale-[1.02] active:scale-95 flex flex-col items-center gap-1 ' + cardCls + '">' +
+            '<div class="w-full flex items-center justify-between text-[9px] font-black">' +
+              lamp +
+              '<span class="truncate max-w-[75%] opacity-75">' + String(m.subj).replace(/</g, '&lt;') + '</span>' +
+            '</div>' +
+            '<div class="text-[11px] font-black truncate w-full">' + (m.isMe ? 'Youhana <span class="px-1 py-0.2 rounded bg-[#C2410C] text-white text-[8px] font-black align-middle">ME</span>' : String(m.name).replace(/</g, '&lt;')) + '</div>' +
+            '<div class="sd-mono text-xs font-black ' + timeColor + '">' + fmtHMS(m.sec) + '</div>' +
+          '</button>';
+        }).join('');
+      } else {
+        gridEl.classList.add('hidden');
+        boardEl.classList.remove('hidden');
+        boardEl.innerHTML = sorted.map(function(m, i) {
+          var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ('#' + (i + 1));
+          return '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ' +
+            (m.isMe ? 'border-[#EA580C] bg-[#C2410C]/15' : 'border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/40 dark:bg-[#27231F]/65') + '">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="sd-mono text-xs font-black w-6 text-center shrink-0">' + medal + '</span>' +
+              '<div class="min-w-0">' +
+                '<div class="text-xs font-black truncate">' + (m.isMe ? 'Youhana <span class="px-1 py-0.2 rounded bg-[#C2410C] text-white text-[8px] font-black align-middle">ME</span>' : String(m.name).replace(/</g, '&lt;')) + '</div>' +
+                '<div class="text-[10px] opacity-70">' + String(m.subj).replace(/</g, '&lt;') + ' • ' + (m.status === 'study' ? '🔥 يذاكر الآن' : m.status === 'break' ? '☕ بريك' : '💤 راحة') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="sd-mono text-xs font-black text-[#C2410C] dark:text-[#EA580C] shrink-0">' + fmtHMS(m.sec) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+      // Sync Live Study Peers Strip inside Distraction-Free Fullscreen Pomodoro
+      var fsOv = document.getElementById('ypt-fullscreen-overlay');
+      var fsPeersStrip = document.getElementById('ypt-fs-peers-strip');
+      var fsPeersList = document.getElementById('ypt-fs-peers-list');
+      var fsPeersRank = document.getElementById('ypt-fs-peers-rank');
+      var fsPeersBtn = document.getElementById('btn-toggle-fs-peers');
+      var showFsPeers = true;
+      try { showFsPeers = localStorage.getItem('goodtime_show_fs_peers') !== '0'; } catch (e) {}
+      if (fsPeersStrip) fsPeersStrip.classList.toggle('hidden', !showFsPeers);
+      if (fsPeersBtn) {
+        fsPeersBtn.classList.toggle('bg-[#EA580C]', showFsPeers);
+        fsPeersBtn.classList.toggle('text-white', showFsPeers);
+        fsPeersBtn.classList.toggle('bg-[#141414]', !showFsPeers);
+        fsPeersBtn.classList.toggle('text-[#F5EFE6]/60', !showFsPeers);
+      }
+      if (fsOv && !fsOv.classList.contains('hidden') && showFsPeers && fsPeersList) {
+        if (fsPeersRank) fsPeersRank.textContent = 'ترتيبك #' + myRank + ' • ' + studyingCount + ' بيذاكروا';
+        var featuredNames = ['Youhana', 'Nour', 'Youssef Fady', 'Omar Khaled'];
+        var featured = featuredNames.map(function(nm) {
+          return allMembers.find(function(x) { return x.name === nm; });
+        }).filter(Boolean);
+        fsPeersList.innerHTML = featured.map(function(m) {
+          var isStudy = m.status === 'study';
+          return '<div class="px-3 py-2.5 rounded-2xl border text-left ' +
+            (m.isMe
+              ? 'border-[#EA580C]/90 bg-[#1A110C] ring-1 ring-[#EA580C]/35'
+              : 'border-[#242424] bg-[#121212]') + '">' +
+            '<div class="flex items-center justify-between gap-1 text-[10px] font-bold text-[#F5EFE6]/85">' +
+              '<span class="truncate flex items-center gap-1">' + m.name + (m.isMe ? '<span class="px-1 rounded bg-[#EA580C] text-white text-[8px] font-black">ME</span>' : '') + '</span>' +
+              '<span class="' + (isStudy ? 'text-[#FB923C]' : 'opacity-50') + '">' + (isStudy ? '🔥' : '☕') + '</span>' +
+            '</div>' +
+            '<div class="sd-mono text-sm font-black tracking-wide ' + (m.isMe ? 'text-[#FB923C]' : 'text-[#F5EFE6]') + ' mt-1">' + fmtHMS(m.sec) + '</div>' +
+            '<div class="text-[9px] text-[#F5EFE6]/55 truncate mt-0.5">' + m.subj + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Sync YPT Full Room Overlay if present
+      var frOv = document.getElementById('ypt-fullroom-overlay');
+      if (frOv && !frOv.classList.contains('hidden')) {
+        var frSubj = document.getElementById('ypt-fr-subj');
+        var frOnl = document.getElementById('ypt-fr-online');
+        var frRank = document.getElementById('ypt-fr-rank');
+        var frTime = document.getElementById('ypt-fr-time');
+        var frPhase = document.getElementById('ypt-fr-phase');
+        var frGap = document.getElementById('ypt-fr-gap');
+        var frTog = document.getElementById('btn-ypt-fr-toggle');
+        var frGrid = document.getElementById('ypt-fr-grid');
+
+        if (frSubj) frSubj.textContent = '📚 ' + getMySubject();
+        if (frOnl) frOnl.textContent = '🟢 ' + studyingCount + '/' + allMembers.length;
+        if (frRank) frRank.textContent = '#' + myRank;
+        if (frTime && typeof gtState !== 'undefined') {
+          var tSec = gtState.phase === 'flow' ? (gtState.flowElapsed || 0) : (gtState.secondsLeft || 0);
+          var mm = String(Math.floor(tSec / 60)).padStart(2, '0');
+          var ss = String(tSec % 60).padStart(2, '0');
+          frTime.textContent = mm + ':' + ss;
+        }
+        if (frPhase && typeof gtState !== 'undefined' && typeof gtCfg !== 'undefined') {
+          var pMap = { work: 'تركيز (' + gtCfg.work + ' د)', short: 'راحة قصيرة (' + gtCfg.short + ' د)', long: 'راحة طويلة (' + gtCfg.long + ' د)', flow: 'Flow Mode ⏳' };
+          frPhase.textContent = pMap[gtState.phase] || 'تركيز';
+        }
+        if (frGap && gapEl) frGap.textContent = gapEl.textContent;
+        if (frTog && typeof gtState !== 'undefined') frTog.textContent = gtState.running ? '⏸ إيقاف مؤقت' : '▶ ابدأ';
+        if (frGrid) {
+          var frList = [allMembers[0]].concat(sorted.filter(function(x) { return !x.isMe; }));
+          frGrid.innerHTML = frList.map(function(m) {
+            var isStudy = m.status === 'study';
+            var isBreak = m.status === 'break';
+            var cardCls = m.isMe
+              ? (isStudy ? 'border-[#EA580C] bg-[#C2410C]/18 ring-2 ring-[#EA580C]/40' : 'border-[#C2410C]/60 bg-[#C2410C]/10')
+              : (isStudy ? 'border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/70 dark:bg-[#27231F]/90' : 'border-[#DFD5C5]/60 dark:border-[#332D26]/60 bg-[#EFE8DC]/30 dark:bg-[#1E1A16]/55 opacity-75');
+            var lamp = isStudy ? '<span class="inline-block w-2 h-2 rounded-full bg-[#EA580C] animate-pulse"></span>' : isBreak ? '<span class="text-[10px]">☕</span>' : '<span class="text-[10px]">💤</span>';
+            var timeColor = isStudy ? 'text-[#C2410C] dark:text-[#EA580C]' : 'opacity-70';
+            return '<button type="button" data-ypt-cheer="' + String(m.name).replace(/"/g, '&quot;') + '" class="text-center p-3 rounded-2xl border transition hover:scale-[1.02] flex flex-col items-center gap-1 ' + cardCls + '">' +
+              '<div class="w-full flex items-center justify-between text-[10px] font-black">' + lamp + '<span class="truncate max-w-[75%] opacity-75">' + String(m.subj).replace(/</g, '&lt;') + '</span></div>' +
+              '<div class="text-xs font-black truncate w-full">' + (m.isMe ? '⭐ أنت' : String(m.name).replace(/</g, '&lt;')) + '</div>' +
+              '<div class="sd-mono text-xs sm:text-sm font-black ' + timeColor + '">' + fmtHMS(m.sec) + '</div>' +
+            '</button>';
+          }).join('');
+        }
+      }
+    }
+
+    function openFullRoom() {
+      var frOv = document.getElementById('ypt-fullroom-overlay');
+      if (frOv) { frOv.classList.remove('hidden'); renderYptRoom(); }
+    }
+    function closeFullRoom() {
+      var frOv = document.getElementById('ypt-fullroom-overlay');
+      if (frOv) frOv.classList.add('hidden');
+    }
+    var btnFR1 = document.getElementById('btn-ypt-fullroom');
+    var btnFR2 = document.getElementById('btn-ypt-fullroom-2');
+    var btnExitFR = document.getElementById('btn-exit-ypt-fullroom');
+    var btnTogFR = document.getElementById('btn-ypt-fr-toggle');
+    var btnRstFR = document.getElementById('btn-ypt-fr-reset');
+    if (btnFR1) btnFR1.addEventListener('click', openFullRoom);
+    if (btnFR2) btnFR2.addEventListener('click', openFullRoom);
+    if (btnExitFR) btnExitFR.addEventListener('click', closeFullRoom);
+    var btnStripDisp = document.getElementById('btn-fs-strip-display');
+    if (btnStripDisp) {
+      btnStripDisp.addEventListener('click', function() {
+        var listEl = document.getElementById('ypt-fs-peers-list');
+        if (!listEl) return;
+        var isHidden = listEl.classList.toggle('hidden');
+        btnStripDisp.classList.toggle('bg-[#EA580C]', !isHidden);
+        btnStripDisp.classList.toggle('text-white', !isHidden);
+        btnStripDisp.classList.toggle('bg-[#1A1A1A]', isHidden);
+        btnStripDisp.classList.toggle('text-[#FB923C]', isHidden);
+      });
+    }
+    var btnFsPeers = document.getElementById('btn-toggle-fs-peers');
+    if (btnFsPeers) {
+      btnFsPeers.addEventListener('click', function() {
+        var cur = true;
+        try { cur = localStorage.getItem('goodtime_show_fs_peers') !== '0'; } catch (e) {}
+        var nxt = !cur;
+        try { localStorage.setItem('goodtime_show_fs_peers', nxt ? '1' : '0'); } catch (e) {}
+        renderYptRoom();
+        if (typeof showToast === 'function') showToast(nxt ? 'تم إظهار المذاكرين في Fullscreen 🔥' : 'تم إخفاء المذاكرين (وضع تركيز صافي)');
+      });
+    }
+    if (btnTogFR) btnTogFR.addEventListener('click', function() { if (typeof toggleGoodtimeTimer === 'function') toggleGoodtimeTimer(); renderYptRoom(); });
+    if (btnRstFR) btnRstFR.addEventListener('click', function() { if (typeof setGoodtimePhase === 'function' && typeof gtState !== 'undefined') setGoodtimePhase(gtState.phase); renderYptRoom(); });
+    document.querySelectorAll('[data-fr-mins]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        var m = parseInt(b.dataset.frMins, 10) || 25;
+        if (typeof gtCfg !== 'undefined' && typeof gtState !== 'undefined' && typeof setGoodtimePhase === 'function') {
+          gtCfg.work = m;
+          setGoodtimePhase('work');
+          renderYptRoom();
+        }
+      });
+    });
+
+    var viewBtn = document.getElementById('btn-ypt-room-view');
+    if (viewBtn) {
+      viewBtn.addEventListener('click', function() {
+        viewMode = viewMode === 'grid' ? 'board' : 'grid';
+        viewBtn.textContent = viewMode === 'grid' ? '🏆 الترتيب' : '🖥️ المكاتب';
+        renderYptRoom();
+      });
+    }
+
+    var toggleRoomBtn = document.getElementById('btn-toggle-ypt-room');
+    var roomBody = document.getElementById('ypt-room-body');
+    if (toggleRoomBtn && roomBody) {
+      toggleRoomBtn.addEventListener('click', function() {
+        var hidden = roomBody.classList.toggle('hidden');
+        toggleRoomBtn.classList.toggle('bg-[#C2410C]', !hidden);
+        toggleRoomBtn.classList.toggle('text-white', !hidden);
+      });
+    }
+
+    var joinBtn = document.getElementById('btn-ypt-join-focus');
+    if (joinBtn) {
+      joinBtn.addEventListener('click', function() {
+        if (typeof toggleGoodtimeTimer === 'function') {
+          if (typeof gtState !== 'undefined' && !gtState.running) toggleGoodtimeTimer();
+          document.getElementById('goodtime-pomo-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    document.addEventListener('click', function(e) {
+      var ch = e.target.closest('[data-ypt-cheer]');
+      if (!ch) return;
+      var nm = ch.dataset.yptCheer;
+      if (typeof showToast === 'function') {
+        if (nm === 'You') showToast('🔥 عاش يا بطل! كمّل تركيز!');
+        else showToast('🔥 بعتّ تشجيع لـ ' + nm + ' — يلا نكمل طحن!');
+      }
+    });
+
+    renderYptRoom();
+    setInterval(renderYptRoom, 1000);
   })();
 
   setTimeout(function() {
