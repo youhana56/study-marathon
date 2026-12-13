@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F5F0E8" />
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%20%22%D9%85%D8%A7%D8%B1%D8%A7%D8%AB%D9%88%D9%86%20%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D8%A9%2014%20%D9%8A%D9%88%D9%85%22%2C%20%22short_name%22%3A%20%22%D9%85%D8%A7%D8%B1%D8%A7%D8%AB%D9%88%D9%86%20%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D8%A9%22%2C%20%22description%22%3A%20%22%D8%AC%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%B9%D9%85%D9%84%D9%8A%20%2B%20%D8%AA%D8%A7%D9%8A%D9%85%D8%B1%20YPT%20%2B%20%D9%85%D8%AD%D9%84%D9%84%20PDF%20%D9%88%D9%83%D9%88%D8%AA%D8%B4%20Gemini%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%23060911%22%2C%20%22theme_color%22%3A%20%22%23060911%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22lang%22%3A%20%22ar%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%253E%253Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2742%27%20fill%3D%27%2523060911%27/%253E%253Ctext%20x%3D%2796%27%20y%3D%27128%27%20font-size%3D%27110%27%20text-anchor%3D%27middle%27%253E%F0%9F%94%A5%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20512%20512%27%253E%253Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%2523060911%27/%253E%253Ctext%20x%3D%27256%27%20y%3D%27340%27%20font-size%3D%27290%27%20text-anchor%3D%27middle%27%253E%F0%9F%94%A5%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060911'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E🔥%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23060911'/%3E%3Ctext x='50' y='66' font-size='56' text-anchor='middle'%3E🔥%3C/text%3E%3C/svg%3E" />
   <title>Study</title>
@@ -404,6 +404,59 @@
     50% { box-shadow: inset 0 0 0 12px var(--sd-accent); }
   }
   body.goodtime-flash { animation: goodtimeFlash 0.65s ease-in-out 3; }
+
+  /* Mobile Touch Polish & Zero Horizontal Overflow (360px - 430px & Android APK) */
+  html, body, main {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  button, a, select, input[type="checkbox"], summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .app-tab-btn,
+  .mobile-nav-btn,
+  .gt-phase-btn,
+  .sd-coach-btn,
+  .tt-subtab-btn,
+  .subj-subtab-btn,
+  #btn-pomo-start,
+  #btn-pomo-reset,
+  #btn-gt-add-1m,
+  #btn-gt-skip,
+  #btn-sd-start-nextup,
+  #btn-sd-roulette,
+  #btn-gem-run-offline,
+  #btn-gem-open-android,
+  #btn-gem-run-api,
+  #btn-gem-apply-clipboard {
+    min-height: 44px;
+  }
+  [data-tt-toggle],
+  [data-action="toggle-block"] {
+    position: relative;
+  }
+  [data-tt-toggle]::after,
+  [data-action="toggle-block"]::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+  .sd-amb-btn {
+    min-height: 38px;
+  }
+  @media (max-width: 480px) {
+    #studydesk-nextup-card,
+    #goodtime-pomo-panel,
+    #sd-coach-checkin-card,
+    #studydesk-timetable-section,
+    #gemini-direct-editor {
+      border-radius: 20px !important;
+    }
+    select, input, textarea {
+      max-width: 100%;
+    }
+  }
 </style>
 
 </head>
@@ -419,7 +472,7 @@
         <div>
           <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight flex items-center gap-2">
             ماراثون الصيدلة
-            <span id="header-date-range" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#C2410C]/15 text-[#C2410C] border border-[#C2410C]/25">4 – 17 ديسمبر</span>
+            <span id="header-date-range" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#C2410C]/15 text-[#C2410C] border border-[#C2410C]/25">13 ديسمبر – 20 يناير</span>
           </h1>
           <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
             <span class="inline-flex items-center gap-1 font-bold text-emerald-600 dark:text-emerald-400">
@@ -547,6 +600,25 @@
           </div>
         </div>
       </details>
+    </section>
+
+    <!-- Daily Coach Check-In & Accountability Card -->
+    <section id="sd-coach-checkin-card" class="sd-card rounded-3xl border p-3.5 sm:p-4 shadow-sm space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🎯</span>
+          <div>
+            <div class="text-xs font-black">متابعة الكوتش اليومية — عملت إيه النهاردة؟</div>
+            <div id="sd-coach-msg" class="text-[11px] opacity-75">بداية جديدة من النهاردة (13 ديسمبر) • مفيش أيام فايتة!</div>
+          </div>
+        </div>
+        <button type="button" id="btn-sd-copy-checkin" class="px-3 py-1.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-black hover:border-[#C2410C] transition">📋 انسخ تقرير اليوم لـ Gemini</button>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" data-coach-mood="done" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80] text-[11px] font-black hover:opacity-85">✅ قفلت تارجت اليوم</button>
+        <button type="button" data-coach-mood="half" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#C2410C]/12 text-[#C2410C] dark:text-[#EA580C] text-[11px] font-black hover:opacity-85">⚡ عملت نصه (عاش!)</button>
+        <button type="button" data-coach-mood="tired" class="sd-coach-btn px-3 py-1.5 rounded-xl bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] text-[11px] font-black hover:border-[#C2410C]">😮‍💨 يوم شغل تقيل (25د بس)</button>
+      </div>
     </section>
 
     <!-- Strict Accountability Consequence Banner (shows when Respect < 100 or rolled tasks exist) -->
@@ -1755,6 +1827,14 @@
         <a id="gem-android-launch-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="font-bold text-[#C2410C] dark:text-[#EA580C] hover:underline">🔗 Open Gemini directly</a>
         <button type="button" id="btn-gem-apply-clipboard" class="px-3 py-1.5 rounded-xl bg-[#EFE8DC] dark:bg-[#27231F] border border-[#DFD5C5] dark:border-[#332D26] font-black hover:border-[#C2410C] transition">📋 Apply Gemini Reply to Next Up</button>
       </div>
+      <div id="gem-json-paste-drawer" class="hidden p-3 rounded-2xl border border-[#C2410C]/40 bg-[#EFE8DC]/75 dark:bg-[#27231F] space-y-2">
+        <div class="flex items-center justify-between text-xs font-black">
+          <span>📋 Paste Gemini JSON Reply</span>
+          <button type="button" id="btn-gem-close-json-box" class="px-2 py-0.5 rounded-lg border border-[#DFD5C5] dark:border-[#332D26] text-[11px]">✕</button>
+        </div>
+        <textarea id="gem-json-paste-input" rows="4" placeholder='Paste { "goodtime": ..., "addTasks": ... } here' class="w-full p-2.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] sd-mono text-xs focus:outline-none focus:border-[#C2410C]" dir="ltr"></textarea>
+        <button type="button" id="btn-gem-apply-json-box" class="w-full py-2.5 px-3 rounded-xl bg-[#2F6F4E] hover:opacity-90 text-white text-xs font-black transition">✅ Apply JSON Now</button>
+      </div>
       <div id="gem-apply-status" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
     </section>
 
@@ -2112,159 +2192,158 @@
     // ==================== DATA: BASE 14-DAY TIMETABLE ====================
     const BASE_DAYS_DATA = [
       {
-        id: 'day-1', week: 1, dateNum: '4', month: 'ديسمبر', dayName: 'الجمعة', isoDate: '2026-12-04',
-        type: 'Off 1', typeCategory: 'off', subtitle: 'إنهاء العملي بالكامل + قفل محاضرات (10 و 9)',
+        id: 'day-1', week: 1, dateNum: '13', month: 'ديسمبر', dayName: 'الأحد', isoDate: '2026-12-13',
+        type: 'ليلة عملي الميكرو', typeCategory: 'uni_work', subtitle: 'تركيز 100% على عملي Microbiology لامتحان بكرة 10:30 ص',
         blocks: [
-          { id: 'd1-b1', time: '12:30 م – 02:30 م', duration: 'ساعتين (120 د)', start24: 12.5, end24: 14.5, kind: 'study', subjects: ['Pharmacology'], text: 'عملي مادة 1 (Pharmacology): نص المنهج + كتابة ملخص التجارب.' },
-          { id: 'd1-b2', time: '02:30 م – 04:30 م', duration: 'ساعتين (غداء + قيلولة 45 د)', start24: 14.5, end24: 16.5, kind: 'rest', subjects: [], text: 'غداء + قيلولة 45 دقيقة (مسموح 15 د موبايل بعد الأكل).' },
-          { id: 'd1-b3', time: '04:30 م – 06:30 م', duration: 'ساعتين (120 د)', start24: 16.5, end24: 18.5, kind: 'study', subjects: ['Pharmacology'], text: 'عملي مادة 1: باقي المنهج + حل أسئلة السكاشن السابقة.' },
-          { id: 'd1-brk1', time: '06:30 م – 06:45 م', duration: 'بريك 15 دقيقة', start24: 18.5, end24: 18.75, kind: 'break', subjects: [], text: 'بريك راحة: اشرب مياه أو قهوة وحرك جسمك (ممنوع سوشيال).' },
-          { id: 'd1-b4', time: '06:45 م – 08:15 م', duration: '90 د (60 د/محاضرة)', start24: 18.75, end24: 20.25, kind: 'study', subjects: ['Pharmacology', 'Pharmaceutics'], text: 'Pharmacology I: Lect 10 + Pharmaceutics III: Lect 8' },
-          { id: 'd1-b5', time: '08:15 م – 11:00 م', duration: 'راحة + كتاب 15 د + نوم', start24: 20.25, end24: 23.0, kind: 'rest', subjects: [], text: 'مكافأة اليوم + مراجعة خفيفة لورق العملي + 15 د قراءة كتاب قبل نوم 11:00 م.' }
+          { id: 'f1-b1', time: '06:00 م – 08:00 م', duration: 'ساعتين', start24: 18.0, end24: 20.0, kind: 'study', subjects: ['Microbiology'], text: 'Microbiology: Practical Labs Full Review' },
+          { id: 'f1-brk1', time: '08:00 م – 08:20 م', duration: 'بريك 20 دقيقة', start24: 20.0, end24: 20.33, kind: 'break', subjects: [], text: 'عشاء خفيف + قهوة/شاي (بدون سوشيال).' },
+          { id: 'f1-b2', time: '08:20 م – 10:20 م', duration: 'ساعتين', start24: 20.33, end24: 22.33, kind: 'study', subjects: ['Microbiology'], text: 'Microbiology: Practical Past Questions & Unknowns' },
+          { id: 'f1-b3', time: '10:30 م – 11:30 م', duration: 'ساعة تثبيت', start24: 22.5, end24: 23.5, kind: 'study', subjects: ['Microbiology'], text: 'Microbiology: Quick Notes Before Sleep + نوم بدري' }
         ]
       },
       {
-        id: 'day-2', week: 1, dateNum: '5', month: 'ديسمبر', dayName: 'السبت', isoDate: '2026-12-05',
-        type: 'Off 2', typeCategory: 'off', subtitle: 'عملي Pharmaceutics و Medicinal + محاضرة 10',
+        id: 'day-2', week: 1, dateNum: '14', month: 'ديسمبر', dayName: 'الإثنين', isoDate: '2026-12-14',
+        type: 'عملي + شغل', typeCategory: 'uni_work', subtitle: 'امتحان عملي Microbiology + بداية Pharmacology I',
         blocks: [
-          { id: 'd2-b1', time: '09:00 ص – 11:30 ص', duration: 'ساعتين ونص (150 د)', start24: 9.0, end24: 11.5, kind: 'study', subjects: ['Pharmaceutics'], text: 'عملي مادة 2 (Pharmaceutics): المنهج بالكامل + مسائل العملي.' },
-          { id: 'd2-brk1', time: '11:30 ص – 11:45 ص', duration: 'بريك 15 دقيقة', start24: 11.5, end24: 11.75, kind: 'break', subjects: [], text: 'بريك فطار خفيف / قهوة + تهوية.' },
-          { id: 'd2-b2', time: '11:45 ص – 01:45 م', duration: 'ساعتين (120 د)', start24: 11.75, end24: 13.75, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'عملي مادة 3 (Medicinal): نص المنهج + الـ Unknowns.' },
-          { id: 'd2-b3', time: '01:45 م – 04:30 م', duration: 'ساعتين و45 د (غداء + قيلولة 45 د)', start24: 13.75, end24: 16.5, kind: 'rest', subjects: [], text: 'غداء + قيلولة 45 دقيقة.' },
-          { id: 'd2-b4', time: '04:30 م – 06:30 م', duration: 'ساعتين (120 د)', start24: 16.5, end24: 18.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'عملي مادة 3: باقي المنهج + حل شيتات العملي.' },
-          { id: 'd2-brk2', time: '06:30 م – 06:45 م', duration: 'بريك 15 دقيقة', start24: 18.5, end24: 18.75, kind: 'break', subjects: [], text: 'بريك شاي/سناك خفيف قبل النظري.' },
-          { id: 'd2-b5', time: '06:45 م – 08:15 م', duration: '90 د (60 د/محاضرة)', start24: 18.75, end24: 20.25, kind: 'study', subjects: ['Medicinal Chemistry', 'Analytical'], text: 'Medicinal Chemistry I: Lect 10 + Biochemistry II: Lect 10' },
-          { id: 'd2-b6', time: '08:15 م – 11:00 م', duration: 'مكافأة + كتاب + نوم', start24: 20.25, end24: 23.0, kind: 'rest', subjects: [], text: 'مكافأة التقفيل + 15 د قراءة كتاب + نوم بدري 11:00 م.' }
+          { id: 'f2-b1', time: '10:30 ص – 12:30 م', duration: 'ساعتين (امتحان)', start24: 10.5, end24: 12.5, kind: 'uni', subjects: ['Microbiology'], text: 'امتحان عملي Pharm. Microbiology (جروب B1).' },
+          { id: 'f2-rest', time: '01:00 م – 04:00 م', duration: '3 ساعات', start24: 13.0, end24: 16.0, kind: 'rest', subjects: [], text: 'غداء + نوم/راحة إجباري بعد الامتحان.' },
+          { id: 'f2-b2', time: '04:30 م – 06:30 م', duration: 'ساعتين', start24: 16.5, end24: 18.5, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Lect 6 & Lect 7' },
+          { id: 'f2-b3', time: '06:45 م – 07:45 م', duration: '60 دقيقة', start24: 18.75, end24: 19.75, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Practical Labs 1–2' },
+          { id: 'f2-work', time: '08:00 م – 07:00 ص', duration: 'شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: راحة أو مراجعة خفيفة في البريك.' }
         ]
       },
       {
-        id: 'day-3', week: 1, dateNum: '6', month: 'ديسمبر', dayName: 'الأحد', isoDate: '2026-12-06',
-        type: 'Off (بداية الفرم)', typeCategory: 'off', subtitle: 'بداية الاستخدام اليوم • يوم إجازة كامل للمذاكرة المكثفة',
+        id: 'day-3', week: 1, dateNum: '15', month: 'ديسمبر', dayName: 'الثلاثاء', isoDate: '2026-12-15',
+        type: 'جامعة + شغل', typeCategory: 'uni_work', subtitle: 'Pharmacology I + Biochemistry II',
         blocks: [
-          { id: 'd3-b1', time: '09:30 ص – 11:30 ص', duration: 'ساعتين (120 د)', start24: 9.5, end24: 11.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 9 & Lect 10' },
-          { id: 'd3-brk1', time: '11:30 ص – 11:45 ص', duration: 'بريك 15 دقيقة', start24: 11.5, end24: 11.75, kind: 'break', subjects: [], text: 'بريك قهوة + مية + فك جسمك (بدون سوشيال).' },
-          { id: 'd3-b2', time: '11:45 ص – 01:45 م', duration: 'ساعتين (120 د)', start24: 11.75, end24: 13.75, kind: 'study', subjects: ['Phytochemistry'], text: 'Phytochemistry I: Lect 9 & Lect 10' },
-          { id: 'd3-b3', time: '01:45 م – 04:00 م', duration: 'غداء + قيلولة 45 د', start24: 13.75, end24: 16.0, kind: 'rest', subjects: [], text: 'غداء + تمشية 5 د + قيلولة 45 دقيقة.' },
-          { id: 'd3-b4', time: '04:00 م – 06:00 م', duration: 'ساعتين (120 د)', start24: 16.0, end24: 18.0, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology / عملي: تجميع السكاشن وحفظ الـ Mechanisms.' },
-          { id: 'd3-b5', time: '06:15 م – 08:00 م', duration: '105 دقيقة', start24: 18.25, end24: 20.0, kind: 'study', subjects: ['Medicinal Chemistry', 'Phytochemistry'], text: 'حل 60–80 سؤال MCQ من الـ Master Guides + مراجعة الغلطات.' },
-          { id: 'd3-b6', time: '08:00 م – 11:00 م', duration: 'مكافأة + نوم بدري', start24: 20.0, end24: 23.0, kind: 'rest', subjects: [], text: 'مكافأة الإنجاز + تجهيز لبكرة + نوم 11:00 م.' }
+          { id: 'f3-rest', time: '07:30 ص – 02:30 م', duration: 'نوم/جامعة', start24: 7.5, end24: 14.5, kind: 'rest', subjects: [], text: 'نوم متواصل + غداء.' },
+          { id: 'f3-b1', time: '03:30 م – 05:30 م', duration: 'ساعتين', start24: 15.5, end24: 17.5, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Lect 8 & Lect 9' },
+          { id: 'f3-b2', time: '05:45 م – 07:15 م', duration: '90 دقيقة', start24: 17.75, end24: 19.25, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Practical Labs 3–5' },
+          { id: 'f3-work', time: '08:00 م – 07:00 ص', duration: 'شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: حل 15 MCQ في البريك.' }
         ]
       },
       {
-        id: 'day-4', week: 1, dateNum: '7', month: 'ديسمبر', dayName: 'الإثنين', isoDate: '2026-12-07',
-        type: 'جامعة + شغل', typeCategory: 'uni_work', subtitle: 'محاضرات وسكاشن + امتحان العملي',
+        id: 'day-4', week: 1, dateNum: '16', month: 'ديسمبر', dayName: 'الأربعاء', isoDate: '2026-12-16',
+        type: 'شغل فقط', typeCategory: 'work', subtitle: 'عملي Biochemistry + بداية Medicinal Chemistry',
         blocks: [
-          { id: 'd4-b1', time: '07:00 ص – 02:00 م', duration: '7 ساعات', start24: 7.0, end24: 14.0, kind: 'uni', subjects: [], text: 'الجامعة: حضور المحاضرات والسكاشن + امتحان العملي (لو بدأ).' },
-          { id: 'd4-b2', time: '02:30 م – 07:15 م', duration: '4.5 ساعات نوم إجباري', start24: 14.5, end24: 19.25, kind: 'rest', subjects: [], text: 'أكل + نوم إجباري (4.5 ساعات).' },
-          { id: 'd4-b3', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: مراجعة ملخص العملي لامتحان بكرة/بعده في البريك.' }
+          { id: 'f4-rest', time: '07:30 ص – 02:30 م', duration: '7 ساعات نوم', start24: 7.5, end24: 14.5, kind: 'rest', subjects: [], text: 'نوم متواصل + غداء.' },
+          { id: 'f4-b1', time: '03:30 م – 05:30 م', duration: 'ساعتين', start24: 15.5, end24: 17.5, kind: 'study', subjects: ['Biochemistry'], text: 'Biochemistry II: Practical Labs 1–3' },
+          { id: 'f4-b2', time: '05:45 م – 07:15 م', duration: '90 دقيقة', start24: 17.75, end24: 19.25, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 5 & Lect 9' },
+          { id: 'f4-work', time: '08:00 م – 07:00 ص', duration: 'شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: مراجعة ورق عملي الفارما.' }
         ]
       },
       {
-        id: 'day-5', week: 1, dateNum: '8', month: 'ديسمبر', dayName: 'الثلاثاء', isoDate: '2026-12-08',
-        type: 'جامعة + شغل', typeCategory: 'uni_work', subtitle: 'امتحانات العملي + قراءة ملخص الأسبوع الـ 11',
+        id: 'day-5', week: 1, dateNum: '17', month: 'ديسمبر', dayName: 'الخميس', isoDate: '2026-12-17',
+        type: 'شغل فقط', typeCategory: 'work', subtitle: 'عملي Biochemistry + Medicinal Chemistry',
         blocks: [
-          { id: 'd5-b1', time: '07:00 ص – 02:00 م', duration: '7 ساعات', start24: 7.0, end24: 14.0, kind: 'uni', subjects: [], text: 'الجامعة: حضور المحاضرات + امتحانات العملي.' },
-          { id: 'd5-b2', time: '02:30 م – 07:15 م', duration: '4.5 ساعات نوم إجباري', start24: 14.5, end24: 19.25, kind: 'rest', subjects: [], text: 'أكل + نوم إجباري (4.5 ساعات).' },
-          { id: 'd5-b3', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: في البريك اقرأ ملخص محاضرات الأسبوع الـ 11 اللي اتشرحت.' }
+          { id: 'f5-rest', time: '07:30 ص – 02:30 م', duration: '7 ساعات نوم', start24: 7.5, end24: 14.5, kind: 'rest', subjects: [], text: 'نوم متواصل + غداء.' },
+          { id: 'f5-b1', time: '03:30 م – 05:30 م', duration: 'ساعتين', start24: 15.5, end24: 17.5, kind: 'study', subjects: ['Biochemistry'], text: 'Biochemistry II: Practical Labs 4–5' },
+          { id: 'f5-b2', time: '05:45 م – 07:15 م', duration: '90 دقيقة', start24: 17.75, end24: 19.25, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Practical Labs 1–3' },
+          { id: 'f5-work', time: '08:00 م – 07:00 ص', duration: 'شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: راحة ذهنية.' }
         ]
       },
       {
-        id: 'day-6', week: 1, dateNum: '9', month: 'ديسمبر', dayName: 'الأربعاء', isoDate: '2026-12-09',
-        type: 'شغل فقط', typeCategory: 'work', subtitle: 'تقفيل عملي Analytical + محاضرات 9',
+        id: 'day-6', week: 1, dateNum: '18', month: 'ديسمبر', dayName: 'الجمعة', isoDate: '2026-12-18',
+        type: 'Off 1', typeCategory: 'off', subtitle: 'ليلة عملي Pharmacology I + عملي Medicinal',
         blocks: [
-          { id: 'd6-b1', time: '07:30 ص – 02:30 م', duration: '7 ساعات نوم متواصل', start24: 7.5, end24: 14.5, kind: 'rest', subjects: [], text: 'نوم متواصل (7 ساعات) أول ما ترجع + غداء خفيف 02:30 – 03:30 م.' },
-          { id: 'd6-b2', time: '03:30 م – 05:30 م', duration: 'ساعتين (120 د)', start24: 15.5, end24: 17.5, kind: 'study', subjects: ['Analytical'], text: 'عملي مادة 4 (Analytical): المنهج بالكامل + مراجعة أي امتحان عملي فاضل.' },
-          { id: 'd6-brk1', time: '05:30 م – 05:45 م', duration: 'بريك 15 دقيقة', start24: 17.5, end24: 17.75, kind: 'break', subjects: [], text: 'بريك قهوة/سناك سريع قبل النظري.' },
-          { id: 'd6-b3', time: '05:45 م – 07:15 م', duration: '90 دقيقة', start24: 17.75, end24: 19.25, kind: 'study', subjects: ['Pharmacology', 'Pharmaceutics'], text: 'Pharmacology I: Lect 8 & Lect 9 + Pharmaceutics III: Lect 7' },
-          { id: 'd6-b4', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: مراجعة ورق الملخص في الباص والبريك.' }
+          { id: 'f6-b1', time: '10:00 ص – 12:30 م', duration: 'ساعتين ونص', start24: 10.0, end24: 12.5, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Practical Full Revision' },
+          { id: 'f6-b2', time: '01:00 م – 02:30 م', duration: '90 دقيقة', start24: 13.0, end24: 14.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Practical Labs 4–5' },
+          { id: 'f6-rest', time: '02:30 م – 04:30 م', duration: 'غداء + قيلولة', start24: 14.5, end24: 16.5, kind: 'rest', subjects: [], text: 'غداء + قيلولة 45 دقيقة.' },
+          { id: 'f6-b3', time: '04:30 م – 06:30 م', duration: 'ساعتين', start24: 16.5, end24: 18.5, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Practical Exam Questions' },
+          { id: 'f6-b4', time: '07:00 م – 09:00 م', duration: 'ساعتين', start24: 19.0, end24: 21.0, kind: 'study', subjects: ['Biochemistry'], text: 'Biochemistry II: Practical Quick Review' }
         ]
       },
       {
-        id: 'day-7', week: 1, dateNum: '10', month: 'ديسمبر', dayName: 'الخميس', isoDate: '2026-12-10',
-        type: 'شغل فقط', typeCategory: 'work', subtitle: 'نهاية الأسبوع الأول: قفل محاضرات 9 ونص الأسبوع الـ 11',
+        id: 'day-7', week: 1, dateNum: '19', month: 'ديسمبر', dayName: 'السبت', isoDate: '2026-12-19',
+        type: 'عملي فارما', typeCategory: 'off', subtitle: 'امتحان عملي Pharmacology + ليلة عملي Biochemistry',
         blocks: [
-          { id: 'd7-b1', time: '07:30 ص – 02:30 م', duration: '7 ساعات نوم متواصل', start24: 7.5, end24: 14.5, kind: 'rest', subjects: [], text: 'نوم متواصل (7 ساعات) + غداء 02:30 – 03:30 م.' },
-          { id: 'd7-b2', time: '03:30 م – 05:30 م', duration: 'ساعتين (60 د/محاضرة)', start24: 15.5, end24: 17.5, kind: 'study', subjects: ['Medicinal Chemistry', 'Analytical'], text: 'Medicinal Chemistry I: Lect 9 + Biochemistry II: Lect 9' },
-          { id: 'd7-brk1', time: '05:30 م – 05:45 م', duration: 'بريك 15 دقيقة', start24: 17.5, end24: 17.75, kind: 'break', subjects: [], text: 'بريك 15 دقيقة: راحة عين + مشروب.' },
-          { id: 'd7-b3', time: '05:45 م – 07:15 م', duration: '90 دقيقة', start24: 17.75, end24: 19.25, kind: 'study', subjects: ['Pharmacology', 'Pharmaceutics'], text: 'Pharmacology I: Lect 11 + Pharmaceutics III: Lect 6' },
-          { id: 'd7-b4', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: حل أسئلة MCQs على الموبايل في البريك.' }
+          { id: 'f7-b1', time: '12:30 م – 02:30 م', duration: 'ساعتين (امتحان)', start24: 12.5, end24: 14.5, kind: 'uni', subjects: ['Pharmacology'], text: 'امتحان عملي Pharmacology I (جروب B2).' },
+          { id: 'f7-rest', time: '02:30 م – 04:30 م', duration: 'ساعتين راحة', start24: 14.5, end24: 16.5, kind: 'rest', subjects: [], text: 'غداء + راحة بعد الامتحان.' },
+          { id: 'f7-b2', time: '04:30 م – 07:30 م', duration: '3 ساعات', start24: 16.5, end24: 19.5, kind: 'study', subjects: ['Biochemistry'], text: 'Biochemistry II: Practical Full Revision' },
+          { id: 'f7-b3', time: '08:00 م – 09:30 م', duration: '90 دقيقة', start24: 20.0, end24: 21.5, kind: 'study', subjects: ['Biochemistry'], text: 'Biochemistry II: Practical Past Questions' }
         ]
       },
       {
-        id: 'day-8', week: 2, dateNum: '11', month: 'ديسمبر', dayName: 'الجمعة', isoDate: '2026-12-11',
-        type: 'Off 1', typeCategory: 'off', subtitle: 'فرم الفارما بالكامل (5–8) + محاضرات Pharmaceutics',
+        id: 'day-8', week: 2, dateNum: '20', month: 'ديسمبر', dayName: 'الأحد', isoDate: '2026-12-20',
+        type: 'عملي بايو', typeCategory: 'uni_work', subtitle: 'امتحان عملي Biochemistry + ليلة عملي Medicinal',
         blocks: [
-          { id: 'd8-b1', time: '09:00 ص – 11:30 ص', duration: 'ساعتين ونص (60 د/محاضرة)', start24: 9.0, end24: 11.5, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Lect 6 & Lect 7' },
-          { id: 'd8-brk1', time: '11:30 ص – 11:45 ص', duration: 'بريك 15 دقيقة', start24: 11.5, end24: 11.75, kind: 'break', subjects: [], text: 'بريك 15 دقيقة: فطار/سناك + مياه.' },
-          { id: 'd8-b2', time: '11:45 ص – 01:45 م', duration: 'ساعتين (60 د/محاضرة)', start24: 11.75, end24: 13.75, kind: 'study', subjects: ['Pharmacology'], text: 'Pharmacology I: Lect 8 & Lect 9' },
-          { id: 'd8-b3', time: '01:45 م – 04:30 م', duration: 'ساعتين و45 د (غداء + قيلولة 45 د)', start24: 13.75, end24: 16.5, kind: 'rest', subjects: [], text: 'غداء + قيلولة 45 دقيقة.' },
-          { id: 'd8-b4', time: '04:30 م – 06:30 م', duration: 'ساعتين (60 د/محاضرة)', start24: 16.5, end24: 18.5, kind: 'study', subjects: ['Pharmaceutics'], text: 'Pharmaceutics III: Lect 5 & Lect 6' },
-          { id: 'd8-brk2', time: '06:30 م – 06:45 م', duration: 'بريك 15 دقيقة', start24: 18.5, end24: 18.75, kind: 'break', subjects: [], text: 'بريك قهوة + راحة 15 دقيقة.' },
-          { id: 'd8-b5', time: '06:45 م – 08:15 م', duration: '90 دقيقة', start24: 18.75, end24: 20.25, kind: 'study', subjects: ['Pharmaceutics'], text: 'Pharmaceutics III: Lect 7' },
-          { id: 'd8-b6', time: '08:15 م – 11:00 م', duration: 'مكافأة + كتاب 15 د + نوم', start24: 20.25, end24: 23.0, kind: 'rest', subjects: [], text: 'مكافأة التقفيل + 15 د قراءة كتاب + نوم بدري 11:00 م.' }
+          { id: 'f8-b1', time: '10:30 ص – 12:30 م', duration: 'ساعتين (امتحان)', start24: 10.5, end24: 12.5, kind: 'uni', subjects: ['Biochemistry'], text: 'امتحان عملي Biochemistry II (جروب B2).' },
+          { id: 'f8-rest', time: '12:30 م – 03:30 م', duration: '3 ساعات راحة', start24: 12.5, end24: 15.5, kind: 'rest', subjects: [], text: 'غداء + قيلولة.' },
+          { id: 'f8-b2', time: '03:30 م – 06:30 م', duration: '3 ساعات', start24: 15.5, end24: 18.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Practical Full Revision' },
+          { id: 'f8-b3', time: '07:00 م – 09:00 م', duration: 'ساعتين', start24: 19.0, end24: 21.0, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Practical Unknowns & Questions' }
         ]
       },
       {
-        id: 'day-9', week: 2, dateNum: '12', month: 'ديسمبر', dayName: 'السبت', isoDate: '2026-12-12',
-        type: 'Off 2', typeCategory: 'off', subtitle: 'تقفيل Pharmaceutics و Medicinal + بداية Analytical',
+        id: 'day-9', week: 2, dateNum: '21', month: 'ديسمبر', dayName: 'الإثنين', isoDate: '2026-12-21',
+        type: 'آخر عملي!', typeCategory: 'uni_work', subtitle: 'امتحان عملي Medicinal + بداية تجهيز أول فاينال (30/12)',
         blocks: [
-          { id: 'd9-b1', time: '09:00 ص – 11:30 ص', duration: 'ساعتين ونص', start24: 9.0, end24: 11.5, kind: 'study', subjects: ['Pharmaceutics'], text: 'Pharmaceutics III: Lect 8' },
-          { id: 'd9-brk1', time: '11:30 ص – 11:45 ص', duration: 'بريك 15 دقيقة', start24: 11.5, end24: 11.75, kind: 'break', subjects: [], text: 'بريك 15 دقيقة: سناك + مشروب.' },
-          { id: 'd9-b2', time: '11:45 ص – 01:45 م', duration: 'ساعتين (60 د/محاضرة)', start24: 11.75, end24: 13.75, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 5 & Lect 9' },
-          { id: 'd9-b3', time: '01:45 م – 04:30 م', duration: 'ساعتين و45 د (غداء + قيلولة 45 د)', start24: 13.75, end24: 16.5, kind: 'rest', subjects: [], text: 'غداء + قيلولة 45 دقيقة.' },
-          { id: 'd9-b4', time: '04:30 م – 06:30 م', duration: 'ساعتين (60 د/محاضرة)', start24: 16.5, end24: 18.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 10 & Lect 11' },
-          { id: 'd9-brk2', time: '06:30 م – 06:45 م', duration: 'بريك 15 دقيقة', start24: 18.5, end24: 18.75, kind: 'break', subjects: [], text: 'بريك 15 دقيقة قبل Analytical.' },
-          { id: 'd9-b5', time: '06:45 م – 08:15 م', duration: '90 دقيقة', start24: 18.75, end24: 20.25, kind: 'study', subjects: ['Analytical'], text: 'Biochemistry II: Lect 5 & Lect 6' },
-          { id: 'd9-b6', time: '08:15 م – 11:00 م', duration: 'مكافأة + كتاب + نوم', start24: 20.25, end24: 23.0, kind: 'rest', subjects: [], text: 'مكافأة نهاية الـ Off + 15 د قراءة كتاب + نوم بدري 11:00 م.' }
+          { id: 'f9-b1', time: '02:30 م – 04:30 م', duration: 'ساعتين (امتحان)', start24: 14.5, end24: 16.5, kind: 'uni', subjects: ['Medicinal Chemistry'], text: 'امتحان عملي Medicinal Chemistry I (جروب B1).' },
+          { id: 'f9-rest', time: '04:30 م – 07:00 م', duration: 'مكافأة', start24: 16.5, end24: 19.0, kind: 'rest', subjects: [], text: 'مكافأة تقفيل كل امتحانات العملي 🎉' },
+          { id: 'f9-b2', time: '07:00 م – 09:00 م', duration: 'ساعتين', start24: 19.0, end24: 21.0, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 5 (أول فاينال 30/12)' }
         ]
       },
       {
-        id: 'day-10', week: 2, dateNum: '13', month: 'ديسمبر', dayName: 'الأحد', isoDate: '2026-12-13',
-        type: 'جامعة + شغل', typeCategory: 'uni_work', subtitle: 'حضور المحاضرة الـ 12 وإنت فاهم المنهج بالكامل',
+        id: 'day-10', week: 2, dateNum: '22', month: 'ديسمبر', dayName: 'الثلاثاء', isoDate: '2026-12-22',
+        type: 'فاينال #1 (30/12)', typeCategory: 'off', subtitle: 'تقفيل Medicinal Chemistry I (أول فاينال)',
         blocks: [
-          { id: 'd10-b1', time: '07:00 ص – 02:00 م', duration: '7 ساعات', start24: 7.0, end24: 14.0, kind: 'uni', subjects: [], text: 'الجامعة: حضور المحاضرة الـ 12 (إنت دلوقتي فاهم كل كلمة لأنك لمّيت المنهج!).' },
-          { id: 'd10-b2', time: '02:30 م – 07:15 م', duration: '4.5 ساعات نوم إجباري', start24: 14.5, end24: 19.25, kind: 'rest', subjects: [], text: 'أكل + نوم إجباري (4.5 ساعات).' },
-          { id: 'd10-b3', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: مراجعة ورق ملخص محاضرة النهاردة في الباص.' }
+          { id: 'f10-b1', time: '10:00 ص – 12:30 م', duration: 'ساعتين ونص', start24: 10.0, end24: 12.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 9' },
+          { id: 'f10-b2', time: '04:00 م – 06:30 م', duration: 'ساعتين ونص', start24: 16.0, end24: 18.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 10' }
         ]
       },
       {
-        id: 'day-11', week: 2, dateNum: '14', month: 'ديسمبر', dayName: 'الإثنين', isoDate: '2026-12-14',
-        type: 'جامعة + شغل', typeCategory: 'uni_work', subtitle: 'المحاضرة الـ 12 لباقي المواد',
+        id: 'day-11', week: 2, dateNum: '23', month: 'ديسمبر', dayName: 'الأربعاء', isoDate: '2026-12-23',
+        type: 'فاينال #1 (30/12)', typeCategory: 'off', subtitle: 'تكملة Medicinal Chemistry I + بداية Phytochemistry',
         blocks: [
-          { id: 'd11-b1', time: '07:00 ص – 02:00 م', duration: '7 ساعات', start24: 7.0, end24: 14.0, kind: 'uni', subjects: [], text: 'الجامعة: حضور المحاضرة الـ 12 لباقي المواد.' },
-          { id: 'd11-b2', time: '02:30 م – 07:15 م', duration: '4.5 ساعات نوم إجباري', start24: 14.5, end24: 19.25, kind: 'rest', subjects: [], text: 'أكل + نوم إجباري (4.5 ساعات).' },
-          { id: 'd11-b3', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: مراجعة سريعة في البريك.' }
+          { id: 'f11-b1', time: '10:00 ص – 12:30 م', duration: 'ساعتين ونص', start24: 10.0, end24: 12.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 11 & Lect 12' },
+          { id: 'f11-b2', time: '04:00 م – 06:30 م', duration: 'ساعتين ونص', start24: 16.0, end24: 18.5, kind: 'study', subjects: ['Phytochemistry'], text: 'Phytochemistry I: Lect 5 & Lect 6 (فاينال 4/1)' }
         ]
       },
       {
-        id: 'day-12', week: 2, dateNum: '15', month: 'ديسمبر', dayName: 'الثلاثاء', isoDate: '2026-12-15',
-        type: 'جامعة + شغل', typeCategory: 'uni_work', subtitle: 'حضور المحاضرات + حل MCQs في الشيفت',
+        id: 'day-12', week: 2, dateNum: '24', month: 'ديسمبر', dayName: 'الخميس', isoDate: '2026-12-24',
+        type: 'تجهيز فاينال #2', typeCategory: 'off', subtitle: 'Phytochemistry I (4/1) + Pharmaceutics III (6/1)',
         blocks: [
-          { id: 'd12-b1', time: '07:00 ص – 02:00 م', duration: '7 ساعات', start24: 7.0, end24: 14.0, kind: 'uni', subjects: [], text: 'الجامعة: حضور المحاضرات.' },
-          { id: 'd12-b2', time: '02:30 م – 07:15 م', duration: '4.5 ساعات نوم إجباري', start24: 14.5, end24: 19.25, kind: 'rest', subjects: [], text: 'أكل + نوم إجباري (4.5 ساعات).' },
-          { id: 'd12-b3', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: حل أسئلة MCQs على الموبايل في البريك.' }
+          { id: 'f12-b1', time: '10:00 ص – 12:30 م', duration: 'ساعتين ونص', start24: 10.0, end24: 12.5, kind: 'study', subjects: ['Phytochemistry'], text: 'Phytochemistry I: Lect 7 & Lect 8' },
+          { id: 'f12-b2', time: '04:00 م – 06:30 م', duration: 'ساعتين ونص', start24: 16.0, end24: 18.5, kind: 'study', subjects: ['Pharmaceutics'], text: 'Pharmaceutics III: Lect 5 & Lect 6 (فاينال 6/1)' }
         ]
       },
       {
-        id: 'day-13', week: 2, dateNum: '16', month: 'ديسمبر', dayName: 'الأربعاء', isoDate: '2026-12-16',
-        type: 'شغل فقط', typeCategory: 'work', subtitle: 'قفل المتراكم في الـ 4 مواد 100% + الأسبوع الـ 12',
+        id: 'day-13', week: 2, dateNum: '25', month: 'ديسمبر', dayName: 'الجمعة', isoDate: '2026-12-25',
+        type: 'تجهيز فاينال #2/#3', typeCategory: 'off', subtitle: 'تقفيل Phytochemistry + Pharmaceutics',
         blocks: [
-          { id: 'd13-b1', time: '07:30 ص – 02:30 م', duration: '7 ساعات نوم متواصل', start24: 7.5, end24: 14.5, kind: 'rest', subjects: [], text: 'نوم متواصل (7 ساعات) + غداء 02:30 – 03:30 م.' },
-          { id: 'd13-b2', time: '03:30 م – 05:30 م', duration: 'ساعتين (60 د/محاضرة)', start24: 15.5, end24: 17.5, kind: 'study', subjects: ['Analytical'], text: 'Biochemistry II: Lect 7 & Lect 8' },
-          { id: 'd13-brk1', time: '05:30 م – 05:45 م', duration: 'بريك 15 دقيقة', start24: 17.5, end24: 17.75, kind: 'break', subjects: [], text: 'بريك 15 دقيقة + قهوة.' },
-          { id: 'd13-b3', time: '05:45 م – 07:15 م', duration: '90 دقيقة', start24: 17.75, end24: 19.25, kind: 'study', subjects: ['Pharmacology', 'Pharmaceutics'], text: 'Pharmacology I: Lect 10 + Pharmaceutics III: Lect 8' },
-          { id: 'd13-b4', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: مراجعة خفيفة.' }
+          { id: 'f13-b1', time: '10:00 ص – 12:30 م', duration: 'ساعتين ونص', start24: 10.0, end24: 12.5, kind: 'study', subjects: ['Phytochemistry'], text: 'Phytochemistry I: Lect 9 & Lect 10' },
+          { id: 'f13-b2', time: '04:00 م – 06:30 م', duration: 'ساعتين ونص', start24: 16.0, end24: 18.5, kind: 'study', subjects: ['Pharmaceutics'], text: 'Pharmaceutics III: Lect 7 & Lect 8' }
         ]
       },
       {
-        id: 'day-14', week: 2, dateNum: '17', month: 'ديسمبر', dayName: 'الخميس', isoDate: '2026-12-17',
-        type: 'شغل فقط', typeCategory: 'work', subtitle: 'ختام الماراثون: قفل الأسبوع 12 + امتحانات سابقة',
+        id: 'day-14', week: 2, dateNum: '26', month: 'ديسمبر', dayName: 'السبت', isoDate: '2026-12-26',
+        type: 'فاينال #1 (30/12)', typeCategory: 'off', subtitle: 'مراجعة Medicinal Chemistry I — الجزء الأول',
         blocks: [
-          { id: 'd14-b1', time: '07:30 ص – 02:30 م', duration: '7 ساعات نوم متواصل', start24: 7.5, end24: 14.5, kind: 'rest', subjects: [], text: 'نوم متواصل (7 ساعات) + غداء 02:30 – 03:30 م.' },
-          { id: 'd14-b2', time: '03:30 م – 05:30 م', duration: 'ساعتين (60 د/محاضرة)', start24: 15.5, end24: 17.5, kind: 'study', subjects: ['Medicinal Chemistry', 'Analytical'], text: 'Medicinal Chemistry I: Lect 12 + Microbiology: Lect 9 & Lect 10' },
-          { id: 'd14-brk1', time: '05:30 م – 05:45 م', duration: 'بريك 15 دقيقة', start24: 17.5, end24: 17.75, kind: 'break', subjects: [], text: 'بريك 15 دقيقة قبل المراجعة الشاملة.' },
-          { id: 'd14-b3', time: '05:45 م – 07:15 م', duration: '90 دقيقة', start24: 17.75, end24: 19.25, kind: 'study', subjects: ['Pharmacology', 'Pharmaceutics', 'Medicinal Chemistry', 'Analytical'], text: 'مراجعة شاملة + حل امتحانات سابقة استعداداً لماراثون مراجعة الفاينال.' },
-          { id: 'd14-b4', time: '08:00 م – 07:00 ص', duration: '11 ساعة شيفت', start24: 20.0, end24: 24.0, kind: 'work', subjects: [], text: 'الشيفت: راحة ذهنية ومراجعة ورق القوانين والميكانيزمات.' }
+          { id: 'f14-b1', time: '10:00 ص – 12:30 م', duration: 'ساعتين ونص', start24: 10.0, end24: 12.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 5 & Lect 9 Revision' },
+          { id: 'f14-b2', time: '04:00 م – 06:30 م', duration: 'ساعتين ونص', start24: 16.0, end24: 18.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: SAR Structures Practice' }
+        ]
+      },
+      {
+        id: 'day-15', week: 3, dateNum: '27', month: 'ديسمبر', dayName: 'الأحد', isoDate: '2026-12-27',
+        type: 'فاينال #1 (30/12)', typeCategory: 'off', subtitle: 'مراجعة Medicinal Chemistry I — الجزء الثاني',
+        blocks: [
+          { id: 'f15-b1', time: '10:00 ص – 12:30 م', duration: 'ساعتين ونص', start24: 10.0, end24: 12.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Lect 10–12 Revision' },
+          { id: 'f15-b2', time: '04:00 م – 06:30 م', duration: 'ساعتين ونص', start24: 16.0, end24: 18.5, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Past Exams & MCQs' }
+        ]
+      },
+      {
+        id: 'day-16', week: 3, dateNum: '28', month: 'ديسمبر', dayName: 'الإثنين', isoDate: '2026-12-28',
+        type: 'قبل الفاينال بيومين', typeCategory: 'off', subtitle: 'تركيز كامل على Medicinal Chemistry I (30/12)',
+        blocks: [
+          { id: 'f16-b1', time: '10:00 ص – 01:00 م', duration: '3 ساعات', start24: 10.0, end24: 13.0, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Full SAR & Mechanisms' },
+          { id: 'f16-b2', time: '04:00 م – 07:00 م', duration: '3 ساعات', start24: 16.0, end24: 19.0, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Final Question Bank' }
+        ]
+      },
+      {
+        id: 'day-17', week: 3, dateNum: '29', month: 'ديسمبر', dayName: 'الثلاثاء', isoDate: '2026-12-29',
+        type: 'ليلة فاينال #1', typeCategory: 'off', subtitle: 'ليلة امتحان Medicinal Chemistry I (غداً 12:00 ظهراً)',
+        blocks: [
+          { id: 'f17-b1', time: '10:00 ص – 01:00 م', duration: '3 ساعات', start24: 10.0, end24: 13.0, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: High-Yield Traps & Structures' },
+          { id: 'f17-b2', time: '04:00 م – 07:00 م', duration: '3 ساعات', start24: 16.0, end24: 19.0, kind: 'study', subjects: ['Medicinal Chemistry'], text: 'Medicinal Chemistry I: Final Quick Scan + نوم بدري' }
         ]
       }
     ];
@@ -2308,7 +2387,7 @@
       subjectItems: {},
       dailyFocusMins: {},
       challengeDays: {},
-      challengeStart: '2026-12-06',
+      challengeStart: '2026-12-13',
       challengeFinish: '2027-03-13',
       respectScore: 100,
       masterFilter: 'all',
@@ -2326,14 +2405,15 @@
       targetWakeTime: '08:00',
       targetSleepTime: '00:00',
       practicalParity: 'odd',
-      ecuProfileVersion: 'fall2026_odd_v3',
+      ecuProfileVersion: 'fall2026_fresh_dec13_v1',
       examPlannerSubjects: [
-        { id: 'ex-phyto', code: 'PG504', group: 'B2', name: 'Phytochemistry I (PG504)', examDate: '2026-12-12', oddDate: '2026-12-12', evenDate: '2026-12-19', slotTime: '8:30–10:30 ص', finalDate: '2026-12-28', lecturesLeft: 6, sectionsLeft: 5, difficulty: 'high' },
-        { id: 'ex-pharma', code: 'PO502', group: 'B2', name: 'Pharmacology I (PO502)', examDate: '2026-12-19', oddDate: '2026-12-19', evenDate: '2026-12-12', slotTime: '12:30–2:30 م', finalDate: '2026-12-28', lecturesLeft: 4, sectionsLeft: 5, difficulty: 'medium' },
-        { id: 'ex-biochem', code: 'PB503', group: 'B2', name: 'Biochemistry II (PB503)', examDate: '2026-12-20', oddDate: '2026-12-20', evenDate: '2026-12-13', slotTime: '10:30 ص–12:30 م', finalDate: '2026-12-28', lecturesLeft: 6, sectionsLeft: 5, difficulty: 'high' },
-        { id: 'ex-ceutics', code: 'PT505', group: 'B2', name: 'Pharmaceutics III (PT505)', examDate: '2026-12-13', oddDate: '2026-12-13', evenDate: '2026-12-20', slotTime: '2:30–4:30 م', finalDate: '2026-12-28', lecturesLeft: 4, sectionsLeft: 5, difficulty: 'high' },
-        { id: 'ex-micro', code: 'PM502', group: 'B1', name: 'Pharmaceutical Microbiology (PM502)', examDate: '2026-12-14', oddDate: '2026-12-14', evenDate: '2026-12-21', slotTime: '10:30 ص–12:30 م', finalDate: '2026-12-28', lecturesLeft: 5, sectionsLeft: 5, difficulty: 'medium' },
-        { id: 'ex-med', code: 'PC508', group: 'B1', name: 'Medicinal Chemistry I (PC508)', examDate: '2026-12-21', oddDate: '2026-12-21', evenDate: '2026-12-14', slotTime: '2:30–4:30 م', finalDate: '2026-12-28', lecturesLeft: 5, sectionsLeft: 5, difficulty: 'high' }
+        { id: 'ex-med', code: 'PC508', group: 'B1', name: 'Medicinal Chemistry I (PC508)', examDate: '2026-12-30', oddDate: '2026-12-21', evenDate: '2026-12-14', slotTime: '12:00–2:00 م', finalDate: '2026-12-30', lecturesLeft: 5, sectionsLeft: 5, difficulty: 'high' },
+        { id: 'ex-phyto', code: 'PG504', group: 'B2', name: 'Phytochemistry I (PG504)', examDate: '2027-01-04', oddDate: '2026-12-12', evenDate: '2026-12-19', slotTime: '12:00–2:00 م', finalDate: '2027-01-04', lecturesLeft: 6, sectionsLeft: 5, difficulty: 'high' },
+        { id: 'ex-ceutics', code: 'PT505', group: 'B2', name: 'Pharmaceutics III (PT505)', examDate: '2027-01-06', oddDate: '2026-12-13', evenDate: '2026-12-20', slotTime: '12:00–2:00 م', finalDate: '2027-01-06', lecturesLeft: 4, sectionsLeft: 5, difficulty: 'high' },
+        { id: 'ex-pharma', code: 'PO502', group: 'B2', name: 'Pharmacology I (PO502)', examDate: '2027-01-10', oddDate: '2026-12-19', evenDate: '2026-12-12', slotTime: '12:00–2:00 م', finalDate: '2027-01-10', lecturesLeft: 4, sectionsLeft: 5, difficulty: 'medium' },
+        { id: 'ex-chinese', code: 'PU604', group: 'All', name: 'Chinese Language II (PU604)', examDate: '2027-01-11', oddDate: '2027-01-11', evenDate: '2027-01-11', slotTime: '9:00–10:00 ص', finalDate: '2027-01-11', lecturesLeft: 3, sectionsLeft: 0, difficulty: 'low' },
+        { id: 'ex-micro', code: 'PM502', group: 'B1', name: 'Pharmaceutical Microbiology (PM502)', examDate: '2027-01-17', oddDate: '2026-12-14', evenDate: '2026-12-21', slotTime: '12:00–2:00 م', finalDate: '2027-01-17', lecturesLeft: 5, sectionsLeft: 5, difficulty: 'medium' },
+        { id: 'ex-biochem', code: 'PB503', group: 'B2', name: 'Biochemistry II (PB503)', examDate: '2027-01-20', oddDate: '2026-12-20', evenDate: '2026-12-13', slotTime: '12:00–2:00 م', finalDate: '2027-01-20', lecturesLeft: 6, sectionsLeft: 5, difficulty: 'high' }
       ]
     };
 
@@ -2378,8 +2458,8 @@
     ];
 
     defaultState.backlogItems = structuredClone(ECU_REAL_BACKLOG_SEED);
-    defaultState.activeDayId = 'day-4';
-    defaultState.examFullDayOverrides = buildEcuOddMasterPlan();
+    defaultState.activeDayId = 'day-1';
+    defaultState.examFullDayOverrides = {};
 
 
     // ==================== ECU ODD MASTER PLAN (DEC 7 -> DEC 28) & EXAM VIEWER ====================
@@ -2514,13 +2594,14 @@
             </tr>
           `;
         }).join('') + `
-          <tr class="bg-[#C2410C]/10">
-            <td class="px-3 py-2 font-black text-[#C2410C]">بداية امتحانات الفاينال (Finals)</td>
-            <td class="px-3 py-2 font-bold">كل المواد</td>
-            <td class="px-3 py-2 num-font font-black">2026-12-28</td>
-            <td class="px-3 py-2">—</td>
-            <td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#C2410C]/20 text-[#C2410C] font-black">باقي ${daysUntilExam('2026-12-28')} يوم</span></td>
-          </tr>
+          <tr class="bg-[#C2410C]/10"><td class="px-3 py-2 font-black text-[#C2410C]">Final #1 • PC508: Medicinal Chemistry I</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2026-12-30</td><td class="px-3 py-2">12:00–2:00 م</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#C2410C]/20 text-[#C2410C] font-black">باقي ${daysUntilExam('2026-12-30')} يوم</span></td></tr>
+          <tr class="bg-[#C2410C]/5"><td class="px-3 py-2 font-black">Final #2 • PG504: Phytochemistry I</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2027-01-04</td><td class="px-3 py-2">12:00–2:00 م</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#2F6F4E]/15 text-[#2F6F4E] font-black">باقي ${daysUntilExam('2027-01-04')} يوم</span></td></tr>
+          <tr class="bg-[#C2410C]/5"><td class="px-3 py-2 font-black">Final #3 • PT505: Pharmaceutics III</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2027-01-06</td><td class="px-3 py-2">12:00–2:00 م</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#2F6F4E]/15 text-[#2F6F4E] font-black">باقي ${daysUntilExam('2027-01-06')} يوم</span></td></tr>
+          <tr class="bg-[#C2410C]/5"><td class="px-3 py-2 font-black">Final #4 • PO502: Pharmacology I</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2027-01-10</td><td class="px-3 py-2">12:00–2:00 م</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#2F6F4E]/15 text-[#2F6F4E] font-black">باقي ${daysUntilExam('2027-01-10')} يوم</span></td></tr>
+          <tr class="bg-amber-500/10"><td class="px-3 py-2 font-black">Final #5 • PU604: Chinese Language II</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2027-01-11</td><td class="px-3 py-2">9:00–10:00 ص</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 font-black">باقي ${daysUntilExam('2027-01-11')} يوم</span></td></tr>
+          <tr class="bg-[#C2410C]/5"><td class="px-3 py-2 font-black">Final #6 • PO603: Pharmacology II</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2027-01-12</td><td class="px-3 py-2">12:00–2:00 م</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#2F6F4E]/15 text-[#2F6F4E] font-black">باقي ${daysUntilExam('2027-01-12')} يوم</span></td></tr>
+          <tr class="bg-[#C2410C]/5"><td class="px-3 py-2 font-black">Final #7 • PM502: Pharmaceutical Microbiology</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2027-01-17</td><td class="px-3 py-2">12:00–2:00 م</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#2F6F4E]/15 text-[#2F6F4E] font-black">باقي ${daysUntilExam('2027-01-17')} يوم</span></td></tr>
+          <tr class="bg-[#C2410C]/5"><td class="px-3 py-2 font-black">Final #8 • PB503: Biochemistry II</td><td class="px-3 py-2 font-bold">فاينال</td><td class="px-3 py-2 num-font font-black">2027-01-20</td><td class="px-3 py-2">12:00–2:00 م</td><td class="px-3 py-2"><span class="num-font px-2 py-0.5 rounded-full bg-[#2F6F4E]/15 text-[#2F6F4E] font-black">باقي ${daysUntilExam('2027-01-20')} يوم</span></td></tr>
         `;
       }
 
@@ -2581,11 +2662,13 @@
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const merged = { ...structuredClone(defaultState), ...parsed };
-        if (merged.ecuProfileVersion !== 'fall2026_odd_v3') {
-          merged.ecuProfileVersion = 'fall2026_odd_v3';
+        if (merged.ecuProfileVersion !== 'fall2026_fresh_dec13_v1') {
+          merged.ecuProfileVersion = 'fall2026_fresh_dec13_v1';
           merged.workShift = 'shift_1_12';
           merged.practicalParity = 'odd';
-          merged.examFullDayOverrides = buildEcuOddMasterPlan();
+          merged.examFullDayOverrides = {};
+          merged.extraDays = [];
+          merged.challengeStart = '2026-12-13';
           merged.examPlannerSubjects = structuredClone(defaultState.examPlannerSubjects);
           if (!merged.backlogItems || merged.backlogItems.length === 0) {
             merged.backlogItems = structuredClone(ECU_REAL_BACKLOG_SEED);
@@ -2595,7 +2678,7 @@
               if (!existingTitles.has(s.title.toLowerCase())) merged.backlogItems.push(structuredClone(s));
             });
           }
-          merged.activeDayId = 'day-4';
+          merged.activeDayId = 'day-1';
         }
         return merged;
       } catch {
@@ -2614,8 +2697,8 @@
 
     function getFrontierDayIndex() {
       const all = getAllDays();
-      const idx = all.findIndex((d, i) => i >= 2 && !state.completedDays[d.id]);
-      return idx === -1 ? Math.max(2, all.length - 1) : idx;
+      const idx = all.findIndex(d => !state.completedDays[d.id]);
+      return idx === -1 ? Math.max(0, all.length - 1) : idx;
     }
 
     function isDayUnlocked(dayId) {
@@ -3463,11 +3546,13 @@
       document.getElementById('active-day-progress-text').textContent = `${doneBlocks} / ${blocks.length} مهام (${pct}%)`;
 
       const curHour = now.getHours() + now.getMinutes() / 60;
+      const nextPendingStudy = isToday ? blocks.find(b => b.kind === 'study' && !state.completedBlocks[b.id]) : null;
       const listEl = document.getElementById('active-blocks-list');
       listEl.innerHTML = blocks.map(b => {
         const isDone = !!state.completedBlocks[b.id];
         const isFlagged = !!state.flaggedBlocks[b.id];
         const isCurrentBlock = isToday && b.start24 !== undefined && curHour >= b.start24 && curHour < b.end24;
+        const isNextTarget = isToday && (isCurrentBlock || (nextPendingStudy && b.id === nextPendingStudy.id));
         const meta = getKindMeta(b.kind);
 
         const subjectPills = (b.subjects || []).map(s =>
@@ -3475,7 +3560,7 @@
         ).join('');
 
         return `
-          <div class="group rounded-2xl border p-3.5 sm:p-4 transition-all ${
+          <div ${isNextTarget ? 'data-sd-next-block="true"' : ''} class="group rounded-2xl border p-3.5 sm:p-4 transition-all ${
             isDone
               ? 'bg-emerald-500/5 border-emerald-500/30 dark:bg-emerald-950/20 dark:border-emerald-800/50'
               : isCurrentBlock
@@ -6595,7 +6680,14 @@ ${buildFullAppContext()}
 
   window.openGeminiEditorQuick = function() {
     if (typeof switchAppSection === 'function') switchAppSection('coach');
-  
+    setTimeout(function() {
+      var el = document.getElementById('gemini-direct-editor');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var inp = document.getElementById('gem-edit-request');
+      if (inp) inp.focus();
+    }, 100);
+  };
+
   // ---- F. Concrete Course Lecture Map & Startup Enrichment (Zero vague "محاضرتين"!) ----
   window.COURSE_LECTURE_MAP = {
     phytochemistry: ['Lect 5', 'Lect 6', 'Lect 7', 'Lect 8', 'Lect 9', 'Lect 10'],
@@ -6636,6 +6728,101 @@ ${buildFullAppContext()}
     if (changed && typeof saveState === 'function') saveState();
   })();
 
+  // Migrate old Dec-04/Dec-06 cached days cleanly to Fresh-Start Dec-13 schedule & auto-highlight today's isoDate
+  (function migrateAndSelectToday() {
+    if (typeof state === 'undefined') return;
+    var daysList = Array.isArray(state.days) ? state.days : (typeof getAllDays === 'function' ? getAllDays() : []);
+    var hasOldDates = daysList.some(function(d) { return d && d.isoDate && d.isoDate < '2026-12-13'; });
+    var missingDec29 = !daysList.some(function(d) { return d && d.isoDate === '2026-12-29'; });
+    var hasOldOddOverrides = state.examFullDayOverrides && Object.keys(state.examFullDayOverrides).some(function(k) {
+      var arr = state.examFullDayOverrides[k];
+      return Array.isArray(arr) && arr.some(function(b) { return b && b.id && String(b.id).indexOf('odd-') === 0; });
+    });
+    if ((hasOldDates || missingDec29 || hasOldOddOverrides) && typeof BASE_DAYS_DATA !== 'undefined') {
+      state.days = JSON.parse(JSON.stringify(BASE_DAYS_DATA));
+      state.extraDays = [];
+      state.activeDayId = 'day-1';
+      state.examFullDayOverrides = {};
+      state.ecuProfileVersion = 'fall2026_fresh_dec13_v1';
+      if (typeof saveState === 'function') saveState();
+    }
+    var now = new Date();
+    var todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    var allDaysList = typeof getAllDays === 'function' ? getAllDays() : (state.days || []);
+    var todayMatch = allDaysList.find(function(d) { return d.isoDate === todayIso; });
+    if (todayMatch && (typeof isDayUnlocked !== 'function' || isDayUnlocked(todayMatch.id))) {
+      state.activeDayId = todayMatch.id;
+      if (typeof saveState === 'function') saveState();
+    }
+    if (typeof renderAll === 'function') renderAll();
+  })();
+
+  // Daily Coach Check-In handlers + restore today's check-in
+  var COACH_KEY = 'sd_coach_log_v1';
+  (function restoreCoachCheckin() {
+    try {
+      var now = new Date();
+      var todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      var log = JSON.parse(localStorage.getItem(COACH_KEY) || '{}');
+      var mood = log[todayIso];
+      if (!mood) return;
+      var msgEl = document.getElementById('sd-coach-msg');
+      if (msgEl) {
+        if (mood === 'done') msgEl.textContent = '🔥 عاش يا بطل! خدت +50 XP — اقفل اليوم وارتاح عشان بكرة.';
+        else if (mood === 'half') msgEl.textContent = '⚡ نص التارجت في وسط الشغل إنجاز! ركّز 25 دقيقة بس على أهم مهمة.';
+        else msgEl.textContent = '😮‍💨 ولا يهمك — شغّلتلك مؤقت 25 دقيقة واحدة بس نكسر بيها الكسل.';
+      }
+      document.querySelectorAll('.sd-coach-btn').forEach(function(b) {
+        if (b.dataset.coachMood === mood) b.classList.add('ring-2', 'ring-[#C2410C]');
+      });
+    } catch (e) {}
+  })();
+  document.querySelectorAll('.sd-coach-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mood = btn.dataset.coachMood;
+      var msgEl = document.getElementById('sd-coach-msg');
+      var now = new Date();
+      var todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      try {
+        var log = JSON.parse(localStorage.getItem(COACH_KEY) || '{}');
+        log[todayIso] = mood;
+        localStorage.setItem(COACH_KEY, JSON.stringify(log));
+      } catch (e) {}
+      document.querySelectorAll('.sd-coach-btn').forEach(function(b) {
+        b.classList.toggle('ring-2', b === btn);
+        b.classList.toggle('ring-[#C2410C]', b === btn);
+      });
+      if (mood === 'done') {
+        if (msgEl) msgEl.textContent = '🔥 عاش يا بطل! خدت +50 XP — اقفل اليوم وارتاح عشان بكرة.';
+        if (window.addStudyXP) window.addStudyXP(50);
+        if (window.playMicrosoftTasksDing) window.playMicrosoftTasksDing();
+      } else if (mood === 'half') {
+        if (msgEl) msgEl.textContent = '⚡ نص التارجت في وسط الشغل إنجاز! ركّز 25 دقيقة بس على أهم مهمة.';
+        if (window.addStudyXP) window.addStudyXP(25);
+      } else {
+        if (msgEl) msgEl.textContent = '😮‍💨 ولا يهمك — شغّلتلك مؤقت 25 دقيقة واحدة بس نكسر بيها الكسل.';
+        if (typeof gtCfg !== 'undefined') { gtCfg.work = 25; setGoodtimePhase('work'); }
+      }
+    });
+  });
+  var copyCheckinBtn = document.getElementById('btn-sd-copy-checkin');
+  if (copyCheckinBtn) {
+    copyCheckinBtn.addEventListener('click', function() {
+      var dayObj = (typeof state !== 'undefined' && Array.isArray(state.days))
+        ? (state.days.find(function(d) { return d.id === state.activeDayId; }) || state.days[0]) : null;
+      var doneList = [], pendList = [];
+      if (dayObj && typeof getDayBlocks === 'function') {
+        getDayBlocks(dayObj).filter(function(b) { return b.kind === 'study'; }).forEach(function(b) {
+          if (state.completedBlocks && state.completedBlocks[b.id]) doneList.push(b.text);
+          else pendList.push(b.text);
+        });
+      }
+      var rep = 'تقرير النهاردة (' + (dayObj ? dayObj.isoDate : '') + '):\n✅ خلصت: ' + (doneList.length ? doneList.join(' | ') : 'لسه') + '\n⏳ متبقي: ' + (pendList.length ? pendList.join(' | ') : 'كله خلص!') + '\nقولي أعمل إيه دلوقتي؟';
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(rep).catch(function() {});
+      if (typeof showToast === 'function') showToast('تم نسخ تقرير اليوم 📋 ابعتهولي في الشات!');
+    });
+  }
+
   // ---- G. Streak, XP, Progress Bar, Smart Focus Roulette & Scratchpad ----
   var XP_KEY = 'studydesk_xp_state_v1';
   var xpState = (function() {
@@ -6668,19 +6855,37 @@ ${buildFullAppContext()}
     var lbl = document.getElementById('sd-progress-label');
     var pctEl = document.getElementById('sd-progress-pct');
     var bar = document.getElementById('sd-progress-bar');
-    if (!lbl || !bar || typeof state === 'undefined' || !Array.isArray(state.days)) return;
+    if (!lbl || !bar || typeof state === 'undefined') return;
 
-    var dayObj = state.days.find(function(d) { return d.id === state.activeDayId; }) || state.days[0];
+    var allDaysList = typeof getAllDays === 'function' ? getAllDays() : (state.days || []);
+    var dayObj = allDaysList.find(function(d) { return d.id === state.activeDayId; }) || allDaysList[0];
     var blocks = (typeof getDayBlocks === 'function' && dayObj) ? getDayBlocks(dayObj).filter(function(b) { return b.kind === 'study'; }) : [];
     var customTasks = (dayObj && dayObj.tasks) ? dayObj.tasks : [];
-    var total = blocks.length + customTasks.length;
-    var doneCount = blocks.filter(function(b) { return state.completedBlocks && state.completedBlocks[b.id]; }).length + customTasks.filter(function(t) { return t.done; }).length;
+    var todayDow = new Date().getDay();
+    var todayTTSlots = (typeof ttList !== 'undefined' && Array.isArray(ttList))
+      ? ttList.filter(function(s) { return Number(s.day) === todayDow; })
+      : [];
+    var total = blocks.length + customTasks.length + todayTTSlots.length;
+    var doneCount = blocks.filter(function(b) { return state.completedBlocks && state.completedBlocks[b.id]; }).length
+      + customTasks.filter(function(t) { return t.done; }).length
+      + todayTTSlots.filter(function(s) { return s.done; }).length;
     var pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
     lbl.textContent = 'إنجاز اليوم: ' + doneCount + ' / ' + total + ' مهام';
     if (pctEl) pctEl.textContent = pct + '%';
     bar.style.width = pct + '%';
   }
+  window.updateStudyDeskProgress = updateProgressAndXP;
   updateProgressAndXP();
+
+  // Keep Next Up & Progress Bar synced whenever any block or task is toggled
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('[data-action="toggle-block"], [data-action="quick-x-day"], #btn-toggle-day-complete, #btn-bottom-check-all')) {
+      setTimeout(function() {
+        updateProgressAndXP();
+        if (typeof updateNextUpCard === 'function') updateNextUpCard();
+      }, 40);
+    }
+  });
 
   // Smart Focus Roulette Button
   var rouletteBtn = document.getElementById('btn-sd-roulette');
@@ -6818,14 +7023,6 @@ ${buildFullAppContext()}
     });
   }
 
-  setTimeout(function() {
-      var el = document.getElementById('gemini-direct-editor');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      var inp = document.getElementById('gem-edit-request');
-      if (inp) inp.focus();
-    }, 100);
-  };
-
   // Override legacy applyScheduleControlsVisibility so it keeps our icon-only Display Tool clean
   window.applyScheduleControlsVisibility = function() {
     if (typeof state === 'undefined') return;
@@ -6942,9 +7139,10 @@ ${buildFullAppContext()}
         '<div class="min-w-0"><div class="text-sm font-extrabold truncate ' + strikeCls + '">' + String(s.subject || '').replace(/</g, '&lt;') + '</div>' +
         (ttOpts.showRoom ? '<div class="text-[10px] opacity-70 ' + strikeCls + '">' + badge + (showDayTag ? ' • ' + showDayTag : '') + '</div>' : '') + '</div>' +
       '</div>' +
-      '<div class="flex items-center gap-2 shrink-0">' +
-        '<button type="button" data-tt-focus="' + s.id + '" class="px-2.5 py-1 rounded-lg bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80] text-[10px] font-black">▶ ركّز</button>' +
+      '<div class="flex items-center gap-1.5 shrink-0">' +
+        '<button type="button" data-tt-focus="' + s.id + '" class="px-2.5 py-1.5 rounded-lg bg-[#2F6F4E]/15 text-[#2F6F4E] dark:text-[#4ADE80] text-[10px] font-black">▶ ركّز</button>' +
         '<button type="button" data-tt-toggle="' + s.id + '" aria-label="Toggle Complete" class="w-5 h-5 rounded-md border-2 flex items-center justify-center text-[11px] font-black transition ' + boxCls + '">' + (isDone ? '✓' : '') + '</button>' +
+        '<button type="button" data-tt-del="' + s.id + '" aria-label="Delete Slot" class="w-7 h-7 rounded-lg text-[11px] font-bold opacity-50 hover:opacity-100 hover:text-rose-500 transition">✕</button>' +
       '</div>' +
     '</div>';
   }
@@ -7017,19 +7215,38 @@ ${buildFullAppContext()}
       titleEl.textContent = currentOrNext.subject + ' (' + currentOrNext.start + ' – ' + currentOrNext.end + ')';
       subEl.textContent = 'من جدول StudyDesk الأسبوعي • ' + (currentOrNext.type || 'Study');
       if (btnEl) btnEl.dataset.focusLabel = currentOrNext.subject;
-    } else if (typeof state !== 'undefined' && state.days && state.activeDayId) {
-      var dayObj = state.days.find(function(d) { return d.id === state.activeDayId; });
+      return;
+    }
+
+    if (typeof state !== 'undefined') {
+      var allDaysList = typeof getAllDays === 'function' ? getAllDays() : (state.days || []);
+      var dayObj = allDaysList.find(function(d) { return d.id === state.activeDayId; }) || allDaysList[0];
       var nextTask = dayObj && dayObj.tasks ? dayObj.tasks.find(function(t) { return !t.done; }) : null;
       if (nextTask) {
         titleEl.textContent = nextTask.text || nextTask.title || 'مهمة اليوم';
         subEl.textContent = 'المهمة الجاية في جدول اليوم';
         if (btnEl) btnEl.dataset.focusLabel = nextTask.subject || 'General Study';
-      } else {
-        titleEl.textContent = 'يومك فاضي أو مخلص كل مهامك! 🎉';
-        subEl.textContent = 'اضغط "عدّل بـ Gemini" أو أضف جلسة مذاكرة';
-        if (btnEl) btnEl.dataset.focusLabel = 'General Study';
+        return;
+      }
+      var curH = now.getHours() + now.getMinutes() / 60;
+      var dayBlocks = (typeof getDayBlocks === 'function' && dayObj) ? getDayBlocks(dayObj) : [];
+      var activeStudyBlock = dayBlocks.find(function(b) {
+        return b.kind === 'study' && !(state.completedBlocks && state.completedBlocks[b.id]) && b.start24 !== undefined && curH >= b.start24 && curH < b.end24;
+      });
+      var nextStudyBlock = activeStudyBlock || dayBlocks.find(function(b) {
+        return b.kind === 'study' && !(state.completedBlocks && state.completedBlocks[b.id]);
+      });
+      if (nextStudyBlock) {
+        titleEl.textContent = nextStudyBlock.text;
+        subEl.textContent = (activeStudyBlock ? '🔥 شغال دلوقتي • ' : 'البلوك الجاي • ') + (nextStudyBlock.time || '') + (nextStudyBlock.duration ? ' (' + nextStudyBlock.duration + ')' : '');
+        if (btnEl) btnEl.dataset.focusLabel = (nextStudyBlock.subjects && nextStudyBlock.subjects[0]) || 'General Study';
+        return;
       }
     }
+
+    titleEl.textContent = 'يومك فاضي أو مخلص كل مهامك! 🎉';
+    subEl.textContent = 'اضغط "عدّل بـ Gemini" أو أضف جلسة مذاكرة';
+    if (btnEl) btnEl.dataset.focusLabel = 'General Study';
   }
 
   var btnViewDay = document.getElementById('btn-sd-view-day');
@@ -7146,6 +7363,7 @@ ${buildFullAppContext()}
   }
 
   var GT_KEY = 'goodtime_pomo_settings_v1';
+  var GT_DAILY_KEY = 'goodtime_daily_stats_v1';
   var gtCfg = (function() {
     try {
       var r = localStorage.getItem(GT_KEY);
@@ -7154,18 +7372,70 @@ ${buildFullAppContext()}
     return { work: 25, short: 5, long: 15, rounds: 4, autoBreak: true, autoWork: false, flash: true, wakeLock: true };
   })();
 
+  function getTodayIsoLocal() {
+    var n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  }
+
+  var gtDaily = (function() {
+    var todayIso = getTodayIsoLocal();
+    try {
+      var raw = localStorage.getItem(GT_DAILY_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.date === todayIso) return parsed;
+      }
+    } catch (e) {}
+    return { date: todayIso, todayFocusMins: 0, completedSessions: 0, breakBudgetMins: 0 };
+  })();
+
+  function saveGTDaily() {
+    try {
+      localStorage.setItem(GT_DAILY_KEY, JSON.stringify({
+        date: getTodayIsoLocal(),
+        todayFocusMins: gtState.todayFocusMins,
+        completedSessions: gtState.completedSessions,
+        breakBudgetMins: gtState.breakBudgetMins
+      }));
+    } catch (e) {}
+  }
+
   var gtState = {
     phase: 'work',
     running: false,
     secondsLeft: gtCfg.work * 60,
     totalSeconds: gtCfg.work * 60,
     flowElapsed: 0,
-    completedSessions: 0,
-    todayFocusMins: 0,
-    breakBudgetMins: 0,
+    completedSessions: gtDaily.completedSessions || 0,
+    todayFocusMins: gtDaily.todayFocusMins || 0,
+    breakBudgetMins: gtDaily.breakBudgetMins || 0,
     timerId: null,
     wakeLockObj: null
   };
+
+  function syncGTSettingsInputs() {
+    var map = {
+      'gt-opt-work': gtCfg.work,
+      'gt-opt-short': gtCfg.short,
+      'gt-opt-long': gtCfg.long,
+      'gt-opt-rounds': gtCfg.rounds
+    };
+    Object.keys(map).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = map[id];
+    });
+    var chkMap = {
+      'gt-opt-autobreak': !!gtCfg.autoBreak,
+      'gt-opt-autowork': !!gtCfg.autoWork,
+      'gt-opt-flash': !!gtCfg.flash,
+      'gt-opt-wakelock': !!gtCfg.wakeLock
+    };
+    Object.keys(chkMap).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.checked = chkMap[id];
+    });
+  }
+  syncGTSettingsInputs();
 
   function saveGTCfg() {
     try { localStorage.setItem(GT_KEY, JSON.stringify(gtCfg)); } catch (e) {}
@@ -7257,6 +7527,7 @@ ${buildFullAppContext()}
       gtState.todayFocusMins += mins;
       gtState.breakBudgetMins += Math.floor(mins / 5);
       gtState.flowElapsed = 0;
+      saveGTDaily();
     }
     gtState.phase = phase;
     if (phase === 'work') gtState.totalSeconds = gtCfg.work * 60;
@@ -7291,6 +7562,14 @@ ${buildFullAppContext()}
       gtState.completedSessions += 1;
       gtState.todayFocusMins += gtCfg.work;
       gtState.breakBudgetMins += Math.max(1, Math.floor(gtCfg.work / 5));
+      saveGTDaily();
+      if (typeof state !== 'undefined') {
+        state.pomoCount = (state.pomoCount || 0) + 1;
+        state.dailyFocusMins = state.dailyFocusMins || {};
+        state.dailyFocusMins[state.activeDayId] = (state.dailyFocusMins[state.activeDayId] || 0) + gtCfg.work;
+        if (typeof saveState === 'function') saveState();
+        if (typeof renderAllStats === 'function') renderAllStats();
+      }
       var nextPhase = (gtState.completedSessions % gtCfg.rounds === 0) ? 'long' : 'short';
       setGoodtimePhase(nextPhase);
       if (gtCfg.autoBreak) toggleGoodtimeTimer();
@@ -7663,6 +7942,8 @@ ${buildFullAppContext()}
     btnOffline.addEventListener('click', function() {
       var req = (document.getElementById('gem-edit-request').value || '').trim();
       if (!req) { showGemStatus('اكتب طلب التعديل الأول!', true); return; }
+      var directJson = extractJsonFromText(req);
+      if (directJson) { applyGeminiPatchObject(directJson); return; }
       tryLocalOfflineCommand(req);
     });
   }
@@ -7733,22 +8014,53 @@ ${buildFullAppContext()}
   }
 
   
+  var jsonDrawer = document.getElementById('gem-json-paste-drawer');
+  var jsonInput = document.getElementById('gem-json-paste-input');
+  var btnApplyJsonBox = document.getElementById('btn-gem-apply-json-box');
+  var btnCloseJsonBox = document.getElementById('btn-gem-close-json-box');
+
+  if (btnCloseJsonBox && jsonDrawer) {
+    btnCloseJsonBox.addEventListener('click', function() { jsonDrawer.classList.add('hidden'); });
+  }
+  if (btnApplyJsonBox && jsonInput) {
+    btnApplyJsonBox.addEventListener('click', function() {
+      var patch = extractJsonFromText((jsonInput.value || '').trim());
+      if (!patch) {
+        showGemStatus('JSON غير صالح — اتأكد إنك نسخت القوسين { ... } بالكامل.', true);
+        return;
+      }
+      applyGeminiPatchObject(patch);
+      jsonInput.value = '';
+      if (jsonDrawer) jsonDrawer.classList.add('hidden');
+    });
+  }
+
   var btnClipApply = document.getElementById('btn-gem-apply-clipboard');
   if (btnClipApply) {
     btnClipApply.addEventListener('click', async function() {
+      var mainBoxVal = (document.getElementById('gem-edit-request')?.value || '').trim();
+      var mainPatch = extractJsonFromText(mainBoxVal);
+      if (mainPatch) {
+        applyGeminiPatchObject(mainPatch);
+        return;
+      }
       var txt = '';
       if (navigator.clipboard && navigator.clipboard.readText) {
         try { txt = (await navigator.clipboard.readText() || '').trim(); } catch (e) {}
       }
-      if (!txt) {
-        txt = (window.prompt('Paste Gemini JSON reply here:') || '').trim();
-      }
       var patch = extractJsonFromText(txt);
-      if (!patch) {
-        showGemStatus('No valid JSON found in clipboard. Copy Gemini reply and tap again.', true);
+      if (patch) {
+        applyGeminiPatchObject(patch);
         return;
       }
-      applyGeminiPatchObject(patch);
+      if (jsonDrawer) {
+        jsonDrawer.classList.remove('hidden');
+        if (jsonInput) {
+          if (txt) jsonInput.value = txt;
+          jsonInput.focus();
+        }
+        showGemStatus('الصق رد Gemini في المربع تحت واضغط ✅ Apply JSON Now.', false);
+      }
     });
   }
 
@@ -7886,6 +8198,10 @@ ${buildFullAppContext()}
     renderTimetable();
     renderGoodtimeUI();
     if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+    var nextBlockEl = document.querySelector('[data-sd-next-block="true"]');
+    if (nextBlockEl && (!document.querySelector('[data-app-section="today"]')?.classList.contains('hidden'))) {
+      nextBlockEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }, 150);
   setInterval(updateNextUpCard, 30000);
 })();
