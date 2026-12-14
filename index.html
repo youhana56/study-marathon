@@ -686,7 +686,7 @@
               </button>
               <button id="btn-rollover-day" title="مقفول عشان متستسلمش وتأجل! افتحه للضرورة القصوى فقط" class="px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 border">
                 <i data-lucide="lock" class="w-3.5 h-3.5" id="icon-rollover-lock"></i>
-                <span id="text-rollover-btn">ترحيل المتبقي (مقفول)</span>
+                <span id="text-rollover-btn">ترحيل المتبقي لبكرة</span>
               </button>
               <button id="btn-toggle-day-complete" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-md">
                 <span id="btn-day-x-icon" class="inline-flex items-center"><i data-lucide="award" class="w-4 h-4"></i></span>
@@ -1952,6 +1952,22 @@
         <button type="button" id="btn-gem-apply-json-box" class="w-full py-2.5 px-3 rounded-xl bg-[#2F6F4E] hover:opacity-90 text-white text-xs font-black transition">✅ Apply JSON Now</button>
       </div>
       <div id="gem-apply-status" class="hidden text-xs font-bold p-2.5 rounded-xl"></div>
+
+      <details id="live-code-patch-drawer" class="rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/50 dark:bg-[#27231F]/60 p-3">
+        <summary class="cursor-pointer font-black text-xs flex items-center justify-between">
+          <span>🧩 Live Code Patch (No APK Rebuild)</span>
+          <span id="live-patch-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700">Empty</span>
+        </summary>
+        <div class="mt-2.5 space-y-2">
+          <p class="text-[11px] text-[#6B5D4D] dark:text-[#A39382]">Paste any JS patch here and tap Run & Save Patch. It saves locally and auto-runs every time you open the app.</p>
+          <textarea id="live-patch-input" rows="4" placeholder="// Paste JS patch here..." class="w-full p-2.5 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] sd-mono text-xs focus:outline-none focus:border-[#C2410C]" dir="ltr"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-apply-live-patch" class="py-2 px-3 rounded-xl bg-[#2F6F4E] hover:opacity-90 text-white text-xs font-black transition">⚡ Run & Save Patch</button>
+            <button type="button" id="btn-clear-live-patch" class="py-2 px-3 rounded-xl bg-rose-600/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 text-xs font-black transition">🗑️ Clear Patch</button>
+          </div>
+          <div id="live-patch-status" class="hidden text-xs font-bold p-2 rounded-xl"></div>
+        </div>
+      </details>
     </section>
 
     <details id="coach-extras-drawer" class="sd-card rounded-3xl border p-4 shadow-sm">
@@ -2914,7 +2930,7 @@
           type: day.typeCategory === 'off' ? day.type : 'Off (إجازة مخصصة)',
           typeCategory: 'off',
           isOffNow: true,
-          subtitle: day.typeCategory === 'off' ? day.subtitle : `${day.subtitle} • تم التحويل ليوم إجازة كامل`
+          subtitle: day.typeCategory === 'off' ? day.subtitle : `${day.subtitle} • إجازة من الشغل (+ بلوكات حتى 12:00 ص)`
         };
       }
       if (ov === false && day.typeCategory === 'off') {
@@ -2938,15 +2954,49 @@
     function getDayBlocks(day) {
       const shiftHours = state.dayTimeShifts[day.id] || 0;
       const ov = state.dayOffOverrides && state.dayOffOverrides[day.id];
-      const sourceBlocks = (ov === true && day.typeCategory !== 'off') ? [
-        { id: `${day.id}-off-1`, time: '09:00 ص – 11:30 ص', start24: 9.0, end24: 11.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Pharmacology'], text: 'بلوك إجازة 1: مذاكرة وتلخيص محاضرتين متأخرين (60 د لكل محاضرة).' },
-        { id: `${day.id}-off-2`, time: '11:45 ص – 01:45 م', start24: 11.75, end24: 13.75, duration: 'ساعتين', kind: 'study', subjects: ['Pharmaceutics'], text: 'بلوك إجازة 2: تجميع العملي أو مسائل + ورقة ملخص.' },
-        { id: `${day.id}-off-3`, time: '01:45 م – 03:45 م', start24: 13.75, end24: 15.75, duration: 'غداء + قيلولة 45 د', kind: 'rest', subjects: [], text: 'غداء + تمشية 5 د + قيلولة 45 دقيقة.' },
-        { id: `${day.id}-off-4`, time: '04:00 م – 06:30 م', start24: 16.0, end24: 18.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Medicinal Chemistry'], text: 'بلوك إجازة 3: قفل محاضرة + رسم Structures + حل MCQs.' },
-        { id: `${day.id}-off-5`, time: '07:00 م – 09:30 م', start24: 19.0, end24: 21.5, duration: 'ساعتين ونص', kind: 'study', subjects: ['Phytochemistry'], text: 'بلوك إجازة 4: فرم محاضرة أساسية + تجميع مقارنات.' },
-        { id: `${day.id}-off-6`, time: '09:45 م – 11:45 م', start24: 21.75, end24: 23.75, duration: 'ساعتين', kind: 'study', subjects: ['Analytical'], text: 'بلوك إجازة 5 (سهرة): حل 60 MCQ + مراجعة أخطاء اليوم حتى 12:00 ص.' },
-        { id: `${day.id}-off-7`, time: '12:00 ص', start24: 24.0, end24: 24.0, duration: 'نوم', kind: 'rest', subjects: [], text: 'نوم الساعة 12:00 ص عشان تصحى فايق بكرة.' }
-      ] : day.blocks;
+      let sourceBlocks = day.blocks;
+      if (ov === true && day.typeCategory !== 'off') {
+        const keptBlocks = day.blocks.filter(b => b.kind !== 'work');
+        const maxEnd = keptBlocks.reduce((mx, b) => Math.max(mx, b.end24 || 0), 19.75);
+        const startSlot1 = Math.max(20.0, Math.min(22.0, maxEnd + 0.25));
+        const extraOffBlocks = [];
+        if (startSlot1 < 22.0) {
+          extraOffBlocks.push({
+            id: `${day.id}-off-eve1`,
+            time: `${formatHour24ToArabic(startSlot1)} – 10:00 م`,
+            start24: startSlot1,
+            end24: 22.0,
+            duration: `${Math.round((22.0 - startSlot1) * 60)} دقيقة`,
+            kind: 'study',
+            subjects: ['Medicinal Chemistry'],
+            text: 'إضافة إجازة (مساءً): مراجعة محاضرة أساسية + رسم Structures و MCQs.'
+          });
+        }
+        const startSlot2 = Math.max(22.25, startSlot1);
+        if (startSlot2 < 24.0) {
+          extraOffBlocks.push({
+            id: `${day.id}-off-eve2`,
+            time: `${formatHour24ToArabic(startSlot2)} – 12:00 ص`,
+            start24: startSlot2,
+            end24: 24.0,
+            duration: `${Math.round((24.0 - startSlot2) * 60)} دقيقة`,
+            kind: 'study',
+            subjects: ['Phytochemistry'],
+            text: 'إضافة إجازة (سهرة حتى 12:00 ص): حل MCQs + مراجعة أخطاء اليوم.'
+          });
+        }
+        extraOffBlocks.push({
+          id: `${day.id}-off-sleep`,
+          time: '12:00 ص',
+          start24: 24.0,
+          end24: 24.0,
+          duration: 'نوم',
+          kind: 'rest',
+          subjects: [],
+          text: 'نوم الساعة 12:00 ص عشان تصحى فايق لبكرة.'
+        });
+        sourceBlocks = [...keptBlocks, ...extraOffBlocks];
+      }
       const baseMapped = sourceBlocks.map(b => {
         if (!shiftHours || b.start24 === undefined || b.end24 === undefined) return b;
         if (b.kind === 'work') return b;
@@ -3489,10 +3539,12 @@
         movedCount++;
       });
 
+      curBlocks.forEach(b => { state.completedBlocks[b.id] = true; });
+      state.completedDays[curDay.id] = true;
       state.respectScore = Math.max(0, (state.respectScore || 100) - 50);
       saveState();
       renderAll();
-      showToast(`تم ترحيل ${movedCount} مهمة واتخصم 50 Respect!`);
+      showToast(`تم ترحيل ${movedCount} مهمة لبكرة وفتح اليوم التالي! (اتخصم 50 Respect)`);
     }
 
     // ==================== ANALYTICS CHARTS (CHART.JS) ====================
@@ -3690,11 +3742,11 @@
       if (isUnlocked) {
         rollBtn.className = 'px-3 py-2 rounded-xl font-bold text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-600 dark:text-amber-300 border border-amber-500/40 transition flex items-center gap-1.5';
         rollIcon.setAttribute('data-lucide', 'unlock');
-        rollText.textContent = 'ترحيل المتبقي (مفتوح)';
+        rollText.textContent = 'ترحيل المتبقي لبكرة';
       } else {
         rollBtn.className = 'px-3 py-2 rounded-xl font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:border-amber-500/40 transition flex items-center gap-1.5';
         rollIcon.setAttribute('data-lucide', 'lock');
-        rollText.textContent = 'ترحيل المتبقي (مقفول)';
+        rollText.textContent = 'ترحيل المتبقي لبكرة';
       }
 
       document.getElementById('active-day-title').textContent = `${day.dayName} ${day.dateNum} ${day.month}`;
@@ -9398,5 +9450,76 @@ ${buildFullAppContext()}
 })();
 </script>
 
+<script>
+(function() {
+  var STORAGE_KEY = 'sd_live_js_patch';
+  function updateBadge() {
+    var badge = document.getElementById('live-patch-badge');
+    var saved = '';
+    try { saved = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
+    if (badge) {
+      badge.textContent = saved.trim() ? 'Active ✓' : 'Empty';
+      badge.className = saved.trim()
+        ? 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold'
+        : 'text-[10px] px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700';
+    }
+  }
+  function runPatchCode(code, silent) {
+    var st = document.getElementById('live-patch-status');
+    try {
+      (new Function(code))();
+      if (!silent && st) {
+        st.textContent = '✅ Patch applied & saved!';
+        st.className = 'text-xs font-bold p-2 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+        st.classList.remove('hidden');
+      }
+      return true;
+    } catch (err) {
+      if (st) {
+        st.textContent = '❌ Patch error: ' + err.message;
+        st.className = 'text-xs font-bold p-2 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300';
+        st.classList.remove('hidden');
+      }
+      return false;
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    var inp = document.getElementById('live-patch-input');
+    var btnApply = document.getElementById('btn-apply-live-patch');
+    var btnClear = document.getElementById('btn-clear-live-patch');
+    try {
+      var existing = localStorage.getItem(STORAGE_KEY) || '';
+      if (existing.trim()) {
+        if (inp) inp.value = existing;
+        runPatchCode(existing, true);
+      }
+    } catch (e) {}
+    updateBadge();
+    if (btnApply && inp) {
+      btnApply.addEventListener('click', function() {
+        var code = (inp.value || '').trim();
+        if (!code) return;
+        if (runPatchCode(code, false)) {
+          try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+          updateBadge();
+        }
+      });
+    }
+    if (btnClear && inp) {
+      btnClear.addEventListener('click', function() {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        inp.value = '';
+        updateBadge();
+        var st = document.getElementById('live-patch-status');
+        if (st) {
+          st.textContent = '🗑️ Saved patch cleared. Reopen the app to restore defaults.';
+          st.className = 'text-xs font-bold p-2 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200';
+          st.classList.remove('hidden');
+        }
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>
