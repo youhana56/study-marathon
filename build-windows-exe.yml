@@ -1,0 +1,23 @@
+name: Build StudyDesk Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install & Package Electron App
+        run: |
+          npm install
+          npx electron-packager . StudyDesk --platform=win32 --arch=x64 --out=dist --overwrite --ignore="^/\.github"
+      - name: Upload Windows App
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudyDesk-Windows-EXE
+          path: dist/StudyDesk-win32-x64

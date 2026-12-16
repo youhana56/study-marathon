@@ -549,6 +549,33 @@
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
     <div data-app-section="today" class="app-section space-y-4">
+    <!-- Top Zero-Friction Autopilot Command Bar -->
+    <section id="sd-autopilot-bar" class="sd-card rounded-3xl border-2 border-[#C2410C]/45 p-3.5 sm:p-4 shadow-md space-y-2.5 bg-gradient-to-l from-[#C2410C]/10 via-transparent to-emerald-500/5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#C2410C] animate-pulse"></span>
+          <span class="text-xs sm:text-sm font-black tracking-tight">⚡ Autopilot — اكتب حالتك أو الصق الـ Daily JSON</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="btn-ap-woke-now" class="px-2.5 py-1 rounded-xl bg-[#2F6F4E] hover:opacity-90 text-white text-[11px] font-black transition">☀️ صحيت دلوقتي</button>
+          <button type="button" id="btn-ap-what-now" class="px-2.5 py-1 rounded-xl bg-[#C2410C] hover:opacity-90 text-white text-[11px] font-black transition">⚡ أعمل إيه دلوقتي؟</button>
+          <button type="button" id="btn-ap-paste-json" class="px-2.5 py-1 rounded-xl border border-[#DFD5C5] dark:border-[#332D26] bg-[#EFE8DC]/75 dark:bg-[#27231F] text-[11px] font-black hover:border-[#C2410C] transition">📋 لصق JSON</button>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="sd-autopilot-input" type="text" placeholder="اكتب مثلاً: صحيت 14:30 | مفيش جامعة | تعبان | أو الصق Daily JSON..." class="flex-1 px-3.5 py-2.5 rounded-2xl border border-[#DFD5C5] dark:border-[#332D26] bg-white dark:bg-[#141210] text-xs font-bold focus:outline-none focus:border-[#C2410C]" />
+        <button type="button" id="btn-ap-run" class="px-4 py-2.5 rounded-2xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-black shadow-sm transition shrink-0">▶ ظبّطلي يومي فوراً</button>
+      </div>
+      <div id="sd-autopilot-result" class="hidden rounded-2xl border border-[#2F6F4E]/35 bg-[#2F6F4E]/10 p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5 flex-1 min-w-[200px]">
+            <div id="sd-ap-step-title" class="text-xs sm:text-sm font-black text-[#2F6F4E] dark:text-[#4ADE80]"></div>
+            <div id="sd-ap-step-sub" class="text-[11px] font-bold opacity-85"></div>
+          </div>
+          <button type="button" id="btn-ap-start-focus" class="px-3.5 py-2 rounded-xl bg-[#C2410C] hover:bg-[#9A3412] text-white text-xs font-black shadow-sm transition shrink-0">▶ ابدأ دلوقتي</button>
+        </div>
+      </div>
+    </section>
     <!-- Rotating Motivation Quote at Top of Next Up -->
     <section id="sd-top-quote-banner" dir="ltr" class="sd-card rounded-2xl border px-4 py-2.5 shadow-sm flex items-center gap-2.5 text-left">
       <span class="w-2 h-2 rounded-full bg-[#C2410C] dark:bg-[#EA580C] shrink-0"></span>
@@ -1938,7 +1965,7 @@
         </button>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <a id="gem-android-launch-link" href="PASTE_THIS_CHAT_URL_HERE" target="_blank" rel="noopener noreferrer" class="font-bold text-[#C2410C] dark:text-[#EA580C] hover:underline">🔗 Open Gemini directly</a>
+        <a id="gem-android-launch-link" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="font-bold text-[#C2410C] dark:text-[#EA580C] hover:underline">🔗 Open Gemini directly</a>
       </div>
       <div id="gem-json-paste-drawer" class="hidden p-3 rounded-2xl border border-[#C2410C]/40 bg-[#EFE8DC]/75 dark:bg-[#27231F] space-y-2">
         <div class="flex items-center justify-between text-xs font-black">
@@ -9516,6 +9543,182 @@ ${buildFullAppContext()}
           st.className = 'text-xs font-bold p-2 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-200';
           st.classList.remove('hidden');
         }
+      });
+    }
+  });
+})();
+</script>
+
+<script>
+(function() {
+  var EXAM_DATES = [
+    { code: 'PG504', name: 'Phytochemistry I', type: 'Practical', date: '2026-12-19' },
+    { code: 'PO502', name: 'Pharmacology I', type: 'Practical', date: '2026-12-19' },
+    { code: 'PT505', name: 'Pharmaceutics III', type: 'Practical', date: '2026-12-20' },
+    { code: 'PB503', name: 'Biochemistry II', type: 'Practical', date: '2026-12-20' },
+    { code: 'PC508', name: 'Medicinal Chemistry I', type: 'Practical', date: '2026-12-21' },
+    { code: 'PM502', name: 'Pharmaceutical Microbiology', type: 'Practical', date: '2026-12-21' },
+    { code: 'PC508', name: 'Medicinal Chemistry I', type: 'Final', date: '2026-12-30' },
+    { code: 'PG504', name: 'Phytochemistry I', type: 'Final', date: '2027-01-04' },
+    { code: 'PT505', name: 'Pharmaceutics III', type: 'Final', date: '2027-01-06' },
+    { code: 'PO502', name: 'Pharmacology I', type: 'Final', date: '2027-01-10' },
+    { code: 'PM502', name: 'Pharmaceutical Microbiology', type: 'Final', date: '2027-01-17' },
+    { code: 'PB503', name: 'Biochemistry II', type: 'Final', date: '2027-01-20' }
+  ];
+
+  function getNearestExamLabel() {
+    var now = new Date();
+    var todayIso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    var upcoming = EXAM_DATES.filter(function(e) { return e.date >= todayIso; });
+    if (!upcoming.length) return 'كل الامتحانات خلصت';
+    var next = upcoming[0];
+    var diffDays = Math.max(0, Math.round((new Date(next.date + 'T00:00:00') - new Date(todayIso + 'T00:00:00')) / 86400000));
+    var sameDay = upcoming.filter(function(e) { return e.date === next.date; }).map(function(e) { return e.code + ' ' + e.type; }).join(' + ');
+    return 'أقرب امتحان: ' + sameDay + ' (' + next.date + ' — بعد ' + diffDays + ' يوم)';
+  }
+
+  function getFirstUnfinishedTaskTitle() {
+    try {
+      if (typeof getAllDays === 'function' && typeof state !== 'undefined') {
+        var day = getAllDays().find(function(d) { return d.id === state.activeDayId; }) || getAllDays()[0];
+        if (day && Array.isArray(day.blocks)) {
+          var pending = day.blocks.filter(function(b) { return !state.completedBlocks[b.id] && b.kind === 'study'; });
+          if (pending.length) return pending[0].text + ' (باقي ' + pending.length + ' مهام)';
+        }
+      }
+    } catch (e) {}
+    return (document.getElementById('sd-nextup-title') || {}).textContent || 'أول مهمة غير منتهية في جدولك الأصلي';
+  }
+
+  function showAutopilotDecision(prefix, note) {
+    var box = document.getElementById('sd-autopilot-result');
+    var titleEl = document.getElementById('sd-ap-step-title');
+    var subEl = document.getElementById('sd-ap-step-sub');
+    var nextTitle = getFirstUnfinishedTaskTitle();
+    if (box && titleEl && subEl) {
+      titleEl.textContent = (prefix ? prefix + ' ← ' : '🔒 الجدول الأصلي مقفول | المطلوب دلوقتي: ') + nextTitle;
+      subEl.textContent = getNearestExamLabel() + (note ? ' • ' + note : '');
+      box.classList.remove('hidden');
+    }
+  }
+
+  function handleWakeReport(hh, mm) {
+    var hhStr = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    var inp = document.getElementById('input-wakeup-time');
+    if (inp) inp.value = hhStr;
+    var now = new Date();
+    var now24 = now.getHours() + now.getMinutes() / 60;
+    var leftHrs = Math.max(1, (24 - now24)).toFixed(1);
+    showAutopilotDecision(
+      '🔒 جدولك الأصلي زي ما هو (بدون حذف)',
+      'صحيت ' + hhStr + ' • باقي ~' + leftHrs + ' س قبل 12:00 ص — خلّص المهمة دي الأول بنفس الترتيب!'
+    );
+  }
+
+  function parseAndRunAutopilot(rawText) {
+    var txt = (rawText || '').trim();
+    if (!txt) {
+      showAutopilotDecision('', 'التزم بالترتيب الأصلي — متغيرش الجدول');
+      return;
+    }
+
+    var jsonObj = null;
+    try {
+      var m = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      var cand = m ? m[1] : txt;
+      var s = cand.indexOf('{');
+      var e = cand.lastIndexOf('}');
+      if (s !== -1 && e > s) jsonObj = JSON.parse(cand.slice(s, e + 1));
+    } catch (err) { jsonObj = null; }
+
+    if (jsonObj) {
+      var pasteBox = document.getElementById('gem-json-paste-input');
+      var pasteApply = document.getElementById('btn-gem-apply-json-box');
+      if (pasteBox && pasteApply) {
+        pasteBox.value = JSON.stringify(jsonObj);
+        pa = pasteApply;
+        pa.click();
+        showAutopilotDecision('تم إضافة مهام Daily JSON على جدولك', '');
+        return;
+      }
+    }
+
+    var low = txt.toLowerCase();
+    var tm = txt.match(/(\d{1,2})\s*:\s*(\d{2})/) || txt.match(/(?:صحيت|الساعة|ساعة|woke|wake)\D*(\d{1,2})(?!\d)/i);
+    if (tm) {
+      var hh = parseInt(tm[1], 10);
+      var mm = tm[2] ? parseInt(tm[2], 10) : 0;
+      if (/م|pm|عصر|بليل/i.test(low) && hh < 12) hh += 12;
+      if (hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59) {
+        handleWakeReport(hh, mm);
+        return;
+      }
+    }
+
+    if (/تعبان|مرهق|مصدع|tired|sleepy|25/.test(low)) {
+      var pb = document.getElementById('gem-json-paste-input');
+      var pa2 = document.getElementById('btn-gem-apply-json-box');
+      if (pb && pa2) {
+        pb.value = JSON.stringify({ goodtime: { work: 25, short: 5, long: 15 } });
+        pa2.click();
+      }
+      showAutopilotDecision('🔒 الجدول ثابت — بس قسمناها لـ 25د سريعة', 'متلغيش حاجة: اشتغل 25د على نفس المهمة وارتاح 5د');
+      return;
+    }
+
+    var reqBox = document.getElementById('gem-edit-request');
+    var reqBtn = document.getElementById('btn-gem-run-offline');
+    if (reqBox && reqBtn) {
+      reqBox.value = txt;
+      reqBtn.click();
+      showAutopilotDecision('تم التنفيذ', '');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var apInput = document.getElementById('sd-autopilot-input');
+    var btnRun = document.getElementById('btn-ap-run');
+    var btnWokeNow = document.getElementById('btn-ap-woke-now');
+    var btnWhatNow = document.getElementById('btn-ap-what-now');
+    var btnPasteJson = document.getElementById('btn-ap-paste-json');
+    var btnStartFocus = document.getElementById('btn-ap-start-focus');
+
+    if (btnRun && apInput) {
+      btnRun.addEventListener('click', function() { parseAndRunAutopilot(apInput.value); });
+      apInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') { e.preventDefault(); parseAndRunAutopilot(apInput.value); }
+      });
+    }
+    if (btnWokeNow) {
+      btnWokeNow.addEventListener('click', function() {
+        var now = new Date();
+        handleWakeReport(now.getHours(), now.getMinutes());
+      });
+    }
+    if (btnWhatNow) {
+      btnWhatNow.addEventListener('click', function() {
+        showAutopilotDecision('', 'التزم بنفس الترتيب الأصلي');
+      });
+    }
+    if (btnPasteJson && apInput) {
+      btnPasteJson.addEventListener('click', async function() {
+        var clip = '';
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          try { clip = (await navigator.clipboard.readText() || '').trim(); } catch (err) {}
+        }
+        if (clip && clip.indexOf('{') !== -1) {
+          apInput.value = clip;
+          parseAndRunAutopilot(clip);
+        } else {
+          apInput.focus();
+          apInput.placeholder = 'اعمل Paste للـ JSON هنا واضغط Enter...';
+        }
+      });
+    }
+    if (btnStartFocus) {
+      btnStartFocus.addEventListener('click', function() {
+        var mainStart = document.getElementById('btn-sd-start-nextup');
+        if (mainStart) mainStart.click();
       });
     }
   });

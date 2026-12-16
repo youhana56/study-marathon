@@ -1,4 +1,4 @@
-name: Build Android APK (No Android Studio Needed)
+name: Build StudyDesk Android APK
 on:
   workflow_dispatch:
   push:
@@ -11,27 +11,52 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - uses: actions/setup-java@v4
+          node-version: '22'
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Configure Maven Mirror (Avoid 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat << 'EOF' > ~/.gradle/init.d/mirror.gradle
+          allprojects {
+            buildscript {
+              repositories {
+                all { ArtifactRepository repo ->
+                  if (repo instanceof MavenArtifactRepository && repo.url.toString().contains('repo.maven.apache.org')) {
+                    repo.url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+                  }
+                }
+              }
+            }
+            repositories {
+              all { ArtifactRepository repo ->
+                if (repo instanceof MavenArtifactRepository && repo.url.toString().contains('repo.maven.apache.org')) {
+                  repo.url = uri('https://maven-central.storage-download.googleapis.com/maven2/')
+                }
+              }
+            }
+          }
+          EOF
       - name: Prepare www & Capacitor
         run: |
           mkdir -p www
-          cp index.html manifest.json sw.js icon-192.png icon-512.png www/
+          cp index.html manifest.json icon-192.png icon-512.png www/
+          rm -f package.json package-lock.json
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Study" "com.study.app" --web-dir=www
+          npx cap init "StudyDesk" "com.ecu.studydesk" --web-dir=www
           npx cap add android
           npx cap sync android
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon --max-workers=2 -Dorg.gradle.java.home="$JAVA_HOME"
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Study-APK
+          name: StudyDesk-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
